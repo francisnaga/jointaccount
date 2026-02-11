@@ -14,10 +14,10 @@ export default function DeleteWalletButton({ id }: { id: string }) {
     >
         <input type="hidden" name="id" value={id} />
         <SubmitButton 
-            className="p-3 text-red-500/40 hover:text-red-500 hover:bg-red-500/10 rounded-2xl group/del"
+            className="p-3 text-muted-foreground hover:text-red-500 hover:bg-red-500/5 rounded-xl transition-all"
             title="Purge Channel"
         >
-            <Trash2 className="w-6 h-6 group-hover/del:scale-110 transition-transform" />
+            <Trash2 className="w-6 h-6" />
         </SubmitButton>
     </form>
   )

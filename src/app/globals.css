@@ -11,58 +11,68 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-outfit), system-ui, -apple-system, sans-serif;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fbfbfb;
-  --foreground: #020202;
+  --background: #fcfcf9; /* Premium Paper Ivory */
+  --foreground: #0f172a; 
   --card: #ffffff;
-  --card-foreground: #020202;
+  --card-foreground: #0f172a;
   --popover: #ffffff;
-  --popover-foreground: #020202;
-  --primary: #10b981;
+  --popover-foreground: #0f172a;
+  --primary: #1e293b; /* Deep Navy Shell */
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
+  --secondary: #f8f9fa;
   --secondary-foreground: #0f172a;
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
-  --accent: #10b981;
+  --accent: #c5a059; /* Reserve Gold */
   --accent-foreground: #ffffff;
-  --destructive: #ef4444;
-  --destructive-foreground: #f8fafc;
+  --destructive: #9f1239;
+  --destructive-foreground: #ffffff;
   --border: #e2e8f0;
   --input: #e2e8f0;
-  --ring: #10b981;
-  --radius: 1.5rem;
+  --ring: #c5a059;
+  --radius: 0.75rem;
 }
 
 .dark {
-  --background: #000000; /* Vantablack OLED */
+  --background: #000000;
   --foreground: #ffffff;
-  --card: #050505;
+  --card: #000000;
   --card-foreground: #ffffff;
-  --popover: #050505;
+  --popover: #0a0a0a;
   --popover-foreground: #ffffff;
-  --primary: #10b981;
+  --primary: #c5a059;
   --primary-foreground: #000000;
-  --secondary: #0d0d0d;
+  --secondary: #0a0a0a;
   --secondary-foreground: #ffffff;
-  --muted: #0d0d0d;
-  --muted-foreground: #94a3b8;
-  --accent: #10b981;
+  --muted: #0a0a0a;
+  --muted-foreground: #888888;
+  --accent: #c5a059;
   --accent-foreground: #000000;
-  --destructive: #7f1d1d;
+  --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   --border: #1a1a1a;
   --input: #1a1a1a;
-  --ring: #10b981;
+  --ring: #c5a059;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
 }
 
 body {
   background-color: var(--background);
+  opacity: 1;
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -70,15 +80,51 @@ body {
   transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
               color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
               border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow-x: hidden;
-  overscroll-behavior-y: none; /* Prevent iOS elastic scroll on root if needed, or use sparingly */
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  opacity: 0.03; /* Very subtle grain */
+  pointer-events: none;
+  z-index: -1;
+}
+
+
+
+/* Global Input Stability */
+input, select, textarea {
+  font-size: 16px !important; /* Forces prevention of mobile browser zoom */
 }
 
 /* Fluid Typography */
-h1 { font-size: clamp(1.875rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.025em; }
-h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -0.025em; }
-h3 { font-size: clamp(1.25rem, 3vw, 1.875rem); font-weight: 600; letter-spacing: -0.025em; }
-p { font-size: clamp(0.875rem, 2vw, 1rem); line-height: 1.6; }
+h1, h2, h3, .font-heading { 
+  font-family: var(--font-heading);
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.25rem, 4vw, 1.75rem); font-weight: 700; letter-spacing: -0.02em; }
+h3 { font-size: clamp(1rem, 3vw, 1.25rem); font-weight: 600; letter-spacing: -0.01em; }
+p { font-size: 0.9375rem; line-height: 1.6; }
+
+.text-micro {
+  font-size: 7px;
+  letter-spacing: 0.3em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.text-meta {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
 
 /* Mobile Touch Targets & Usability */
 button, 
@@ -91,8 +137,30 @@ textarea {
   touch-action: manipulation;
 }
 
+/* Button Accents & Interactions */
+.premium-button {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: 1px solid var(--primary);
+  box-shadow: 0 4px 0 0 rgba(197, 160, 89, 0.2);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 0 rgba(197, 160, 89, 0.4), 
+              0 10px 20px -5px rgba(197, 160, 89, 0.2);
+}
+
+.premium-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 0 transparent;
+}
+
 input:focus {
   font-size: 16px; /* Prevent iOS zoom on focus */
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.1);
 }
 
 /* Custom Scrollbar */
@@ -110,7 +178,7 @@ input:focus {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #34d399; /* Emerald */
+  background: var(--accent);
 }
 
 /* Glassmorphism utility */
@@ -123,7 +191,7 @@ input:focus {
 
 .dark .glass {
   background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(197, 160, 89, 0.05); /* Gold Hint */
 }
 
 /* Premium Card & Glows */
@@ -137,17 +205,17 @@ input:focus {
 
 .premium-card:hover {
   transform: translateY(-4px) scale(1.01);
-  border-color: rgba(16, 185, 129, 0.3);
+  border-color: var(--accent);
   box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.1);
 }
 
 .dark .premium-card:hover {
-    border-color: rgba(16, 185, 129, 0.5);
+    border-color: var(--accent);
     box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8), 
-                0 0 30px -5px rgba(16, 185, 129, 0.1);
+                0 0 30px -5px rgba(197, 160, 89, 0.1);
 }
 
-/* Emerald Glow Text */
-.glow-emerald {
-    text-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+/* Accent Glow Text */
+.glow-accent {
+    text-shadow: 0 0 15px rgba(197, 160, 89, 0.4);
 }

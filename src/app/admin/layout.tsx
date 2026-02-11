@@ -2,7 +2,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { LayoutDashboard, Wallet, Users, ArrowLeft, LogOut, ShieldCheck } from 'lucide-react'
+import { LayoutDashboard, Landmark, Users, ArrowLeft, LogOut, ShieldCheck, CreditCard } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { NavLink, MobileLink } from '@/components/Navigation'
 import { signOutAction } from '../dashboard/settings/actions'
@@ -39,22 +39,22 @@ export default async function AdminLayout({
     <div className="min-h-screen bg-background transition-colors duration-300">
       {/* Admin Sidebar - Desktop */}
       <aside className="hidden lg:flex w-72 h-screen sticky top-0 border-r border-border p-8 flex-col bg-card/40 backdrop-blur-3xl">
-        <div className="flex items-center gap-3 mb-10 text-emerald-500">
-          <ShieldCheck className="w-8 h-8 drop-shadow-[0_0_15px_rgba(16,185,129,0.4)]" />
-          <span className="font-bold text-xl tracking-tighter uppercase italic text-foreground">Supabase Admin</span>
+        <div className="flex items-center gap-3 mb-10 text-primary">
+          <ShieldCheck className="w-8 h-8" />
+          <span className="font-bold text-xl tracking-widest uppercase text-foreground">Reserve Admin</span>
         </div>
 
         <nav className="flex-1 space-y-1.5">
             <NavLink href="/admin/dashboard" icon={<LayoutDashboard />}>Dashboard</NavLink>
-            <NavLink href="/admin/wallets" icon={<Wallet />}>Wallets</NavLink>
-            <NavLink href="/admin/users" icon={<Users />}>Users</NavLink>
+            <NavLink href="/admin/wallets" icon={<CreditCard />}>Accounts</NavLink>
+            <NavLink href="/admin/users" icon={<Users />}>Clients</NavLink>
         </nav>
 
         <div className="pt-8 border-t border-border space-y-4">
             <ThemeToggle />
-            <Link href="/dashboard" className="flex items-center gap-3 px-4 py-3 text-muted-foreground hover:text-foreground hover:bg-emerald-500/10 rounded-xl transition-all font-medium">
+            <Link href="/dashboard" className="flex items-center gap-3 px-4 py-3 text-muted-foreground hover:text-foreground hover:bg-primary/10 rounded-xl transition-all font-medium">
                 <ArrowLeft className="w-5 h-5" />
-                <span>Exit Admin</span>
+                <span>Client Portal</span>
             </Link>
              <form action={signOutAction}>
                 <button className="flex items-center gap-3 px-4 py-3 text-red-500 hover:text-red-400 hover:bg-red-500/10 rounded-xl transition-all w-full font-medium">
@@ -67,9 +67,9 @@ export default async function AdminLayout({
 
       {/* Mobile Nav Top Bar */}
       <div className="lg:hidden fixed top-0 left-0 right-0 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] bg-background/90 backdrop-blur-md border-b border-border flex items-center justify-between px-6 z-50">
-          <div className="flex items-center gap-2 text-emerald-500">
+          <div className="flex items-center gap-2 text-primary">
             <ShieldCheck className="w-6 h-6" />
-            <span className="font-bold tracking-tight text-sm uppercase italic text-foreground">Supabase</span>
+            <span className="font-bold tracking-widest text-sm uppercase text-foreground">Reserve</span>
           </div>
           <ThemeToggle />
       </div>
@@ -81,9 +81,9 @@ export default async function AdminLayout({
       {/* Mobile Bottom Navigation */}
       <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-xl border-t border-border flex items-center justify-around p-3 z-50 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <MobileLink href="/admin/dashboard" icon={<LayoutDashboard />} label="Stats" />
-          <MobileLink href="/admin/wallets" icon={<Wallet />} label="Wallets" />
-          <MobileLink href="/admin/users" icon={<Users />} label="Users" />
-          <MobileLink href="/dashboard" icon={<ArrowLeft />} label="Exit" />
+          <MobileLink href="/admin/wallets" icon={<CreditCard />} label="Accounts" />
+          <MobileLink href="/admin/users" icon={<Users />} label="Clients" />
+          <MobileLink href="/dashboard" icon={<ArrowLeft />} label="Portal" />
       </nav>
     </div>
   )

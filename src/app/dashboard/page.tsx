@@ -1,7 +1,8 @@
-
 import { createClient } from '@/utils/supabase/server'
-import { Wallet, ArrowUpRight, ArrowDownLeft, TrendingUp, History, Sparkles } from 'lucide-react'
+import { Landmark, ArrowUpRight, ArrowDownLeft, TrendingUp, History, Shield, CreditCard } from 'lucide-react'
 import Link from 'next/link'
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -32,119 +33,122 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-10 pb-20">
       {/* Header */}
-      <section className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <section className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 px-2">
         <div>
-          <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-foreground uppercase italic px-1">
+          <h1 className="text-micro text-muted-foreground/40 hover:opacity-100 transition-opacity">
             Welcome, {displayName}
           </h1>
-          <p className="text-emerald-500/60 mt-2 font-black uppercase tracking-[0.3em] text-[10px] px-1">Financial Intelligence System Activated</p>
         </div>
-        <div className="flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl text-emerald-500 text-sm font-bold shadow-sm">
-            <Sparkles className="w-4 h-4" />
-            <span className="uppercase tracking-widest text-[10px]">Core Member</span>
+        <div className="flex items-center gap-2 px-5 py-2 bg-primary/10 border border-primary/20 rounded-xl text-primary text-micro font-bold shadow-sm shrink-0">
+            <Shield className="w-3.5 h-3.5" />
+            <span className="uppercase tracking-[0.2em]">Platinum Tier</span>
         </div>
       </section>
 
       {/* Main Stats Card */}
-      <section className="relative overflow-hidden bg-card border border-border rounded-[2.5rem] p-8 md:p-12 shadow-2xl shadow-emerald-950/20">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 blur-[100px] rounded-full -mr-20 -mt-20" />
-        <div className="relative z-10">
-            <p className="text-emerald-500/60 uppercase tracking-[0.3em] text-[10px] font-black">Net Liquidity</p>
-            <h2 className="text-6xl md:text-7xl font-black mt-4 tracking-tighter tabular-nums text-foreground">
+      <Card className="relative overflow-hidden border-border rounded-3xl shadow-2xl p-0">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 blur-[100px] rounded-full -mr-20 -mt-20" />
+        <CardContent className="p-8 md:p-12 relative z-10 text-left space-y-4">
+            <p className="text-muted-foreground uppercase tracking-[0.4em] text-micro font-bold opacity-60">Total Available Balance</p>
+            <h2 className="text-5xl md:text-7xl font-bold tracking-tight tabular-nums text-foreground">
                 ${totalBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </h2>
-            <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/dashboard/wallets" className="px-6 py-3 bg-foreground text-background rounded-2xl text-sm font-bold hover:opacity-90 transition-all shadow-lg">
-                    Manage Wallets
-                </Link>
-                <div className="px-6 py-3 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl text-emerald-500 text-sm font-bold">
-                    {wallets?.length || 0} Active Channels
+            <div className="mt-10 flex flex-wrap gap-4 pt-6">
+                <Button asChild size="lg" className="rounded-xl text-micro font-bold uppercase tracking-widest px-8 h-14">
+                    <Link href="/dashboard/wallets">Manage Portfolio</Link>
+                </Button>
+                <div className="px-6 h-14 bg-secondary border border-border rounded-xl text-foreground text-micro font-bold uppercase tracking-widest flex items-center">
+                    {wallets?.length || 0} Registered Accounts
                 </div>
             </div>
-        </div>
-      </section>
+        </CardContent>
+      </Card>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
         {/* Recent Transactions */}
-        <section className="space-y-6">
+        <div className="space-y-6">
             <div className="flex items-center justify-between px-2">
-                <h2 className="text-2xl font-black tracking-tight flex items-center gap-3">
-                    <History className="w-6 h-6 text-emerald-500" />
-                    Activity
+                <h2 className="flex items-center gap-2 text-meta text-muted-foreground">
+                    <History className="w-3.5 h-3.5 text-primary opacity-50" />
+                    Recent Transactions
                 </h2>
-                <Link href="/dashboard/wallets" className="text-sm font-bold text-muted-foreground hover:text-emerald-500 transition-colors uppercase tracking-widest text-[10px]">View All</Link>
+                <Link href="/dashboard/wallets" className="text-meta text-muted-foreground/50 hover:text-primary transition-colors">History</Link>
             </div>
             
-            <div className="bg-card border border-border rounded-[2rem] overflow-hidden shadow-sm">
-                <div className="divide-y divide-border">
-                    {recentTransactions?.map((tx) => (
-                        <Link 
-                            key={tx.id} 
-                            href={`/dashboard/wallets/${tx.wallet_id}/transactions/${tx.id}`}
-                            className="p-6 flex items-center justify-between hover:bg-emerald-500/5 transition-colors group"
-                        >
-                            <div className="flex items-center gap-4">
-                                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110 ${tx.type === 'credit' ? 'bg-emerald-500/10 text-emerald-500' : 'bg-secondary text-muted-foreground'}`}>
-                                    {tx.type === 'credit' ? <ArrowDownLeft className="w-6 h-6" /> : <ArrowUpRight className="w-6 h-6" />}
+            <Card className="border-border rounded-[2rem] overflow-hidden shadow-sm p-0">
+                <CardContent className="p-0">
+                    <div className="divide-y divide-border">
+                        {recentTransactions?.map((tx) => (
+                            <Link 
+                                key={tx.id} 
+                                href={`/dashboard/wallets/${tx.wallet_id}/transactions/${tx.id}`}
+                                className="p-6 flex flex-row items-center justify-between hover:bg-primary/[0.02] transition-colors group gap-4"
+                            >
+                                <div className="flex items-center gap-4 min-w-0">
+                                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-110 ${tx.type === 'credit' ? 'bg-primary/10 text-primary' : 'bg-secondary text-muted-foreground'}`}>
+                                        {tx.type === 'credit' ? <ArrowDownLeft className="w-6 h-6" /> : <ArrowUpRight className="w-6 h-6" />}
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="font-bold text-foreground text-sm md:text-base truncate">{tx.source || 'Payment'}</p>
+                                        <p className="text-micro text-muted-foreground mt-0.5 truncate uppercase tracking-widest font-black opacity-40">
+                                            {tx.wallets?.name} • {new Date(tx.transaction_date).toLocaleDateString()}
+                                        </p>
+                                    </div>
                                 </div>
-                                <div className="min-w-0">
-                                    <p className="font-bold text-foreground truncate">{tx.source || 'Payment'}</p>
-                                    <p className="text-[10px] text-muted-foreground mt-0.5 truncate uppercase tracking-widest font-black opacity-60">
-                                        {tx.wallets?.name} • {new Date(tx.transaction_date).toLocaleDateString()}
+                                <div className="flex items-center gap-4 shrink-0">
+                                    <p className={`text-lg md:text-xl font-bold tabular-nums text-right ${tx.type === 'credit' ? 'text-primary' : 'text-foreground'}`}>
+                                        {tx.type === 'credit' ? '+' : '-'}${Number(tx.amount).toLocaleString()}
                                     </p>
+                                    <ArrowUpRight className="w-4 h-4 text-primary opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0 hidden md:block" />
                                 </div>
+                            </Link>
+                        ))}
+                        {(!recentTransactions || recentTransactions.length === 0) && (
+                            <div className="py-20 text-center text-muted-foreground italic font-black uppercase tracking-widest text-micro opacity-20">
+                                No movements detected.
                             </div>
-                            <div className="text-right ml-4 flex items-center gap-4">
-                                <p className={`text-xl font-black ${tx.type === 'credit' ? 'text-emerald-500' : 'text-foreground'}`}>
-                                    {tx.type === 'credit' ? '+' : '-'}${Number(tx.amount).toLocaleString()}
-                                </p>
-                                <ArrowUpRight className="w-4 h-4 text-emerald-500 opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0" />
-                            </div>
-                        </Link>
-                    ))}
-                    {(!recentTransactions || recentTransactions.length === 0) && (
-                        <div className="py-20 text-center text-muted-foreground italic font-black uppercase tracking-widest text-[10px]">
-                            No movements detected.
-                        </div>
-                    )}
-                </div>
-            </div>
-        </section>
+                        )}
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
 
-        {/* Quick Access Wallets */}
-        <section className="space-y-6">
-             <h2 className="text-2xl font-black tracking-tight flex items-center gap-3 px-2">
-                <Wallet className="w-6 h-6 text-emerald-500" />
-                Channels
+        {/* Portfolio Assets */}
+        <div className="space-y-6">
+             <h2 className="flex items-center gap-2 text-meta text-muted-foreground px-2">
+                <CreditCard className="w-3.5 h-3.5 text-primary opacity-50" />
+                Portfolio Assets
             </h2>
             <div className="grid gap-4">
                 {wallets?.map(wallet => (
                     <Link 
                         key={wallet.id} 
                         href={`/dashboard/wallets/${wallet.id}`}
-                        className="group bg-card border border-border p-8 rounded-[2rem] flex items-center justify-between hover:border-emerald-500/50 premium-card shadow-sm"
+                        className="group"
                     >
-                        <div className="flex items-center gap-6">
-                            <div className="w-14 h-14 bg-secondary rounded-2xl flex items-center justify-center text-muted-foreground group-hover:bg-emerald-500 group-hover:text-white transition-all shadow-inner">
-                                <Wallet className="w-7 h-7" />
+                        <Card className="border-border p-8 rounded-2xl flex items-center justify-between hover:border-primary/50 premium-card shadow-sm transition-all group-hover:-translate-y-1">
+                            <div className="flex items-center gap-6">
+                                <div className="w-14 h-14 bg-secondary rounded-xl flex items-center justify-center text-muted-foreground group-hover:bg-primary group-hover:text-white transition-all shadow-inner shrink-0">
+                                    <CreditCard className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <p className="font-bold text-xl group-hover:text-primary transition-colors tracking-tight text-foreground uppercase">{wallet.name}</p>
+                                    <p className="text-micro text-muted-foreground font-bold uppercase tracking-[0.3em] mt-1 opacity-40">Reserve Account</p>
+                                </div>
                             </div>
-                            <div>
-                                <p className="font-bold text-xl group-hover:text-emerald-500 transition-colors tracking-tight text-foreground">{wallet.name}</p>
-                                <p className="text-[10px] text-muted-foreground font-black uppercase tracking-[0.2em] mt-1">Shared Account</p>
+                            <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all text-muted-foreground shrink-0">
+                                <ArrowUpRight className="w-5 h-5" />
                             </div>
-                        </div>
-                        <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-emerald-500 group-hover:border-emerald-500 group-hover:text-white transition-all text-muted-foreground">
-                            <ArrowUpRight className="w-5 h-5" />
-                        </div>
+                        </Card>
                     </Link>
                 ))}
                  {wallets?.length === 0 && (
-                      <div className="p-16 text-center bg-card rounded-[2rem] border-2 border-dashed border-border">
-                        <p className="text-muted-foreground font-black uppercase tracking-widest text-[10px]">Waiting for admin assignment</p>
-                      </div>
+                      <Card className="p-16 text-center border-dashed border-2 bg-transparent">
+                          <p className="text-muted-foreground font-bold uppercase tracking-widest text-micro opacity-40">Pending Portfolio Assignment</p>
+                      </Card>
                  )}
             </div>
-        </section>
+        </div>
       </div>
     </div>
   )

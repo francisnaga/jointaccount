@@ -1,7 +1,7 @@
-
 import { createClient } from '@/utils/supabase/server'
 import Link from 'next/link'
-import { Wallet, ArrowUpRight, Shield, Activity, User } from 'lucide-react'
+import { CreditCard, ArrowUpRight, Shield, Activity, User, Landmark } from 'lucide-react'
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 
 export default async function ViewerWalletsPage() {
   const supabase = await createClient()
@@ -20,54 +20,63 @@ export default async function ViewerWalletsPage() {
 
   return (
     <div className="space-y-10 pb-20">
-      <div>
-        <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-foreground uppercase italic px-2">Channels</h1>
-        <p className="text-muted-foreground mt-2 font-black uppercase tracking-[0.2em] text-[10px] px-2 opacity-60">Authorized Financial Environments</p>
+      <div className="px-2">
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground uppercase">Accounts</h1>
+        <p className="text-meta text-muted-foreground mt-2 opacity-50">Authorized Portfolio Assets</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {wallets?.map((wallet) => (
-          <Link key={wallet.id} href={`/dashboard/wallets/${wallet.id}`} className="group block">
-            <div className="bg-card border border-border p-8 rounded-[2.5rem] hover:border-emerald-500/50 transition-all shadow-sm premium-card min-h-[250px] flex flex-col justify-between">
-                <div>
-                   <div className="flex justify-between items-start mb-8">
-                        <div className="w-14 h-14 bg-secondary rounded-2xl flex items-center justify-center text-muted-foreground group-hover:bg-emerald-500 group-hover:text-white transition-all shadow-inner">
-                            <Wallet className="w-7 h-7" />
+          <Link key={wallet.id} href={`/dashboard/wallets/${wallet.id}`} className="group">
+            <Card className="border-border p-10 rounded-2xl hover:border-primary transition-all shadow-sm premium-card min-h-[250px] flex flex-col justify-between relative overflow-hidden group/card bg-card">
+                {/* Metallic Accent */}
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-[40px] rounded-full group-hover/card:bg-primary/10 transition-all" />
+                
+                <div className="relative z-10 space-y-10">
+                   <div className="flex justify-between items-start">
+                        <div className="w-16 h-10 bg-gradient-to-br from-secondary to-muted border border-border rounded-lg flex items-center justify-center text-muted-foreground shadow-inner">
+                            <CreditCard className="w-6 h-6" />
                         </div>
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/5 border border-emerald-500/10 rounded-xl text-[10px] font-black uppercase tracking-widest text-emerald-500">
+                        <div className="flex items-center gap-1.5 px-3 py-1 bg-primary/10 border border-primary/20 rounded-lg text-micro text-primary font-bold">
                              <Shield className="w-3 h-3" />
-                             Secure Access
+                             Verified
                         </div>
                    </div>
-                    <h3 className="text-2xl font-black text-foreground tracking-tight group-hover:text-emerald-500 transition-colors uppercase">{wallet.name}</h3>
-                    <p className="text-[10px] text-muted-foreground font-black uppercase tracking-[0.22em] mt-3 flex items-center gap-2">
-                        <User className="w-3 h-3" />
-                        {wallet.wallet_members?.[0]?.count || 0} Connected Members
-                    </p>
+                   <div className="space-y-4">
+                        <h3 className="text-2xl font-bold text-foreground tracking-tight group-hover:text-primary transition-colors uppercase leading-none">{wallet.name}</h3>
+                        <div className="flex items-center gap-2 text-micro text-muted-foreground opacity-40">
+                            <User className="w-3 h-3" />
+                            {wallet.wallet_members?.[0]?.count || 0} Authorized Entities
+                        </div>
+                   </div>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-border flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground group-hover:text-emerald-500 transition-colors">Open Environment</span>
-                    <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-emerald-500 group-hover:border-emerald-500 group-hover:text-white transition-all text-muted-foreground">
-                        <ArrowUpRight className="w-5 h-5" />
+                <div className="mt-8 pt-8 border-t border-border flex items-center justify-between relative z-10 text-micro text-muted-foreground group-hover:text-primary transition-colors font-bold uppercase tracking-widest">
+                     Access Statement
+                    <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all text-muted-foreground shrink-0">
+                        <ArrowUpRight className="w-4 h-4" />
                     </div>
                 </div>
-            </div>
+            </Card>
           </Link>
         ))}
-
-        {wallets?.length === 0 && (
-          <div className="col-span-full py-20 px-12 text-center bg-card rounded-[3rem] border-2 border-dashed border-border shadow-2xl">
-            <div className="w-20 h-20 bg-secondary rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-inner">
-                <Wallet className="w-10 h-10 text-muted-foreground/30" />
-            </div>
-            <h3 className="text-2xl font-black text-foreground mb-3 tracking-tight uppercase italic">Access Restricted</h3>
-            <p className="text-muted-foreground font-black uppercase tracking-widest text-[10px] max-w-sm mx-auto opacity-60">
-                You haven't been assigned to any financial channels yet. Please contact your administrator for authorization.
-            </p>
-          </div>
-        )}
       </div>
+
+      {(!wallets || wallets.length === 0) && (
+        <Card className="col-span-full py-20 px-12 text-center bg-card rounded-3xl border border-border shadow-xl">
+          <CardContent className="space-y-8">
+              <div className="w-20 h-20 bg-secondary rounded-2xl flex items-center justify-center mx-auto shadow-inner">
+                  <Landmark className="w-10 h-10 text-muted-foreground/30" />
+              </div>
+              <div className="space-y-3">
+                  <h3 className="text-2xl font-bold text-foreground tracking-tight uppercase">Access Restricted</h3>
+                  <p className="text-muted-foreground font-medium uppercase tracking-[0.3em] text-micro max-w-sm mx-auto opacity-40">
+                      Awaiting portfolio assignment. Please contact systems administration for authorization.
+                  </p>
+              </div>
+          </CardContent>
+        </Card>
+      )}
     </div>
   )
 }
