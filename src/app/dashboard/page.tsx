@@ -28,6 +28,7 @@ export default async function DashboardPage() {
     .from('transactions')
     .select('*, wallets (name)')
     .order('transaction_date', { ascending: false })
+    .order('created_at', { ascending: false })
     .limit(5)
 
   return (
@@ -35,13 +36,13 @@ export default async function DashboardPage() {
       {/* Header */}
       <section className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 px-2">
         <div>
-          <h1 className="text-micro text-muted-foreground/40 hover:opacity-100 transition-opacity">
+          <h1 className="text-2xl md:text-base font-bold text-foreground hover:text-primary transition-colors tracking-tight">
             Welcome, {displayName}
           </h1>
         </div>
-        <div className="flex items-center gap-2 px-5 py-2 bg-primary/10 border border-primary/20 rounded-xl text-primary text-micro font-bold shadow-sm shrink-0">
+        <div className="flex items-center gap-2.5 px-4 py-2 bg-primary/10 border border-primary/20 rounded-xl text-primary text-[10px] md:text-xs font-bold shadow-sm shrink-0">
             <Shield className="w-3.5 h-3.5" />
-            <span className="uppercase tracking-[0.2em]">Platinum Tier</span>
+            <span className="uppercase tracking-[0.2em] leading-none">Platinum Tier</span>
         </div>
       </section>
 
@@ -89,8 +90,8 @@ export default async function DashboardPage() {
                                         {tx.type === 'credit' ? <ArrowDownLeft className="w-6 h-6" /> : <ArrowUpRight className="w-6 h-6" />}
                                     </div>
                                     <div className="min-w-0">
-                                        <p className="font-bold text-foreground text-sm md:text-base truncate">{tx.source || 'Payment'}</p>
-                                        <p className="text-micro text-muted-foreground mt-0.5 truncate uppercase tracking-widest font-black opacity-40">
+                                        <p className="font-bold text-foreground text-sm md:text-base truncate group-hover:text-primary transition-colors">{tx.source || 'Payment'}</p>
+                                        <p className="text-[10px] md:text-xs text-muted-foreground mt-1 truncate uppercase tracking-widest font-bold opacity-60">
                                             {tx.wallets?.name} • {new Date(tx.transaction_date).toLocaleDateString()}
                                         </p>
                                     </div>

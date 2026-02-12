@@ -13,20 +13,21 @@ export default async function AdminDashboard() {
   const { data: recentTransactions } = await supabase
     .from('transactions')
     .select('*, wallets (name)')
+    .order('transaction_date', { ascending: false })
     .order('created_at', { ascending: false })
     .limit(5)
 
   return (
     <div className="space-y-12 pb-24">
-      <section className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <section className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-border/50">
         <div>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground uppercase">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-foreground uppercase leading-tight">
                 Control Center
             </h1>
-            <p className="text-muted-foreground mt-1 font-medium uppercase tracking-[0.4em] text-micro opacity-40">Reserve Secure Core Operational</p>
+            <p className="text-muted-foreground mt-3 font-bold uppercase tracking-[0.4em] text-[10px] md:text-xs opacity-40">Reserve Secure Core Operational</p>
         </div>
         <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2 px-5 py-2.5 bg-primary/10 border border-primary/20 rounded-xl text-primary text-micro font-bold uppercase tracking-widest shadow-sm">
+            <div className="flex items-center gap-2.5 px-5 py-3 bg-primary/10 border border-primary/20 rounded-xl text-primary text-[10px] md:text-xs font-bold uppercase tracking-widest shadow-sm">
                 <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
                 System Active
             </div>
@@ -143,9 +144,9 @@ function StatCard({ title, value, icon, description }: { title: string, value: s
                 </div>
             </CardHeader>
             <CardContent className="p-0 relative z-10">
-                <p className="text-muted-foreground text-micro font-bold uppercase tracking-[0.3em] opacity-40">{title}</p>
-                <p className="text-5xl font-bold text-foreground mt-2 tracking-tight">{value}</p>
-                <p className="text-micro text-muted-foreground font-medium uppercase tracking-[0.3em] mt-4 opacity-20">{description}</p>
+                <p className="text-muted-foreground text-[11px] md:text-sm font-bold uppercase tracking-[0.3em] opacity-40">{title}</p>
+                <p className="text-5xl md:text-6xl font-bold text-foreground mt-2 tracking-tight">{value}</p>
+                <p className="text-[10px] md:text-sm text-muted-foreground font-medium uppercase tracking-[0.3em] mt-4 opacity-20">{description}</p>
             </CardContent>
         </Card>
     )

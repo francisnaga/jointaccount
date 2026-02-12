@@ -7,6 +7,7 @@ import { deleteTransaction } from './actions'
 import AddMemberForm from './_components/AddMemberForm'
 import BalanceCorrectionForm from './_components/BalanceCorrectionForm'
 import DeleteWalletButton from './_components/DeleteWalletButton'
+import RenameWalletForm from './_components/RenameWalletForm'
 
 export default async function WalletDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   const supabase = await createClient()
@@ -36,6 +37,8 @@ export default async function WalletDetailsPage({ params }: { params: Promise<{ 
     .select('*')
     .eq('wallet_id', id)
     .order('transaction_date', { ascending: false })
+    .order('created_at', { ascending: false })
+    .limit(5)
 
   return (
     <div className="max-w-6xl mx-auto space-y-10 pb-20">
@@ -51,12 +54,12 @@ export default async function WalletDetailsPage({ params }: { params: Promise<{ 
                 <div className="w-20 h-20 bg-primary/10 border border-primary/20 rounded-2xl flex items-center justify-center text-primary shadow-xl">
                     <CreditCard className="w-10 h-10" />
                 </div>
-                 <div>
+                 <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-4">
-                         <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground uppercase">{wallet.name}</h1>
+                         <RenameWalletForm walletId={id} currentName={wallet.name} />
                          <DeleteWalletButton id={id} />
                       </div>
-                      <p className="text-muted-foreground text-[10px] uppercase font-bold tracking-[0.3em] mt-2 block opacity-60">Portfolio ID: {wallet.id.slice(0, 8).toUpperCase()}</p>
+                      <p className="text-muted-foreground text-[10px] uppercase font-bold tracking-[0.3em] mt-2 block opacity-60">Portfolio ID: {wallet.id.toUpperCase()}</p>
                  </div>
             </div>
             
@@ -97,8 +100,8 @@ export default async function WalletDetailsPage({ params }: { params: Promise<{ 
                                     {tx.type === 'credit' ? <ArrowDownLeft className="w-6 h-6 md:w-7 md:h-7" /> : <ArrowUpRight className="w-6 h-6 md:w-7 md:h-7" />}
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="text-foreground text-sm md:text-lg font-bold tracking-tight truncate">{tx.source || 'Authorized Transfer'}</p>
-                                    <div className="flex items-center gap-3 text-[9px] md:text-[10px] text-muted-foreground font-bold uppercase tracking-widest mt-1 opacity-60 flex-wrap">
+                                    <p className="text-foreground text-sm md:text-lg font-bold tracking-tight truncate group-hover:text-primary transition-colors">{tx.source || 'Authorized Transfer'}</p>
+                                    <div className="flex items-center gap-3 text-[10px] md:text-xs text-muted-foreground font-bold uppercase tracking-widest mt-1.5 opacity-60 flex-wrap">
                                         <span>{new Date(tx.transaction_date).toLocaleDateString()}</span>
                                         <span className="w-1 md:w-1.5 h-1 md:h-1.5 bg-border rounded-full" />
                                         <span className={tx.status === 'completed' ? 'text-primary' : ''}>{tx.status}</span>
@@ -127,8 +130,16 @@ export default async function WalletDetailsPage({ params }: { params: Promise<{ 
                             </div>
                         </div>
                     ))}
+                    {transactions && transactions.length > 0 && (
+                        <Link 
+                            href={`/admin/wallets/${wallet.id}/history`}
+                            className="block p-6 text-center text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground hover:text-primary hover:bg-primary/[0.02] transition-all border-t border-border"
+                        >
+                            View Entire Audit History
+                        </Link>
+                    )}
                     {(!transactions || transactions.length === 0) && (
-                        <div className="py-20 text-center text-muted-foreground italic font-black uppercase tracking-widest text-[10px]">
+                        <div className="py-20 text-center text-muted-foreground italic font-black uppercase tracking-widest text-xs">
                             Ledger is currently empty.
                         </div>
                     )}
@@ -153,17 +164,21 @@ export default async function WalletDetailsPage({ params }: { params: Promise<{ 
                     <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-[0.3em] mb-4 opacity-60">Authorized Clients</p>
                     {members?.map((member: any) => (
                         <div key={member.user_id} className="flex items-center justify-between p-4 bg-secondary border border-border rounded-xl group transition-all">
-                            <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 bg-card border border-border rounded-lg flex items-center justify-center text-primary">
+                            <div className="flex items-center gap-3 min-w-0">
+                                <div className="w-10 h-10 bg-card border border-border rounded-lg flex items-center justify-center text-primary shrink-0">
                                     <UserPlus className="w-5 h-5" />
                                 </div>
-                                <div className="min-w-0">
-                                    <p className="text-sm font-bold text-foreground truncate">{member.user_id.slice(0, 12)}...</p>
-                                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest leading-none mt-1 opacity-60">{member.profiles?.role}</p>
+                                <div className="min-w-0 flex-1">
+                                    <p className="text-sm font-bold text-primary truncate leading-tight">
+                                      {member.profiles?.email || 'PENDING SYNC'}
+                                    </p>
+                                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest leading-none mt-1.5 opacity-40">
+                                      {member.profiles?.role} Access
+                                    </p>
                                 </div>
                             </div>
                             {member.profiles?.role === 'admin' && (
-                                <Shield className="w-4 h-4 text-primary/40" />
+                                <Shield className="w-4 h-4 text-primary/40 shrink-0" />
                             )}
                         </div>
                     ))}

@@ -7,6 +7,7 @@ create table public.profiles (
   role text not null check (role in ('admin', 'viewer')) default 'viewer',
   full_name text,
   username text,
+  email text,
   created_at timestamptz default now()
 );
 
@@ -148,8 +149,8 @@ using (
 create or replace function public.handle_new_user() 
 returns trigger as $$
 begin
-  insert into public.profiles (id, role)
-  values (new.id, 'viewer');
+  insert into public.profiles (id, role, email)
+  values (new.id, 'viewer', new.email);
   return new;
 end;
 $$ language plpgsql security definer;

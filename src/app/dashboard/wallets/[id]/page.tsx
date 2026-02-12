@@ -28,6 +28,8 @@ export default async function ViewerWalletDetailsPage({ params }: { params: Prom
     .select('*')
     .eq('wallet_id', id)
     .order('transaction_date', { ascending: false })
+    .order('created_at', { ascending: false })
+    .limit(5)
 
   return (
     <div className="max-w-5xl mx-auto space-y-10 pb-20">
@@ -83,8 +85,8 @@ export default async function ViewerWalletDetailsPage({ params }: { params: Prom
                                     {tx.type === 'credit' ? <ArrowDownLeft className="w-6 h-6 md:w-7 md:h-7" /> : <ArrowUpRight className="w-6 h-6 md:w-7 md:h-7" />}
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="text-foreground text-base md:text-lg font-bold tracking-tight truncate">{tx.source || 'Payment Entry'}</p>
-                                    <div className="flex items-center gap-2 md:gap-3 text-micro text-muted-foreground font-medium uppercase tracking-[0.3em] mt-1 opacity-40 flex-wrap">
+                                    <p className="text-foreground text-base md:text-lg font-bold tracking-tight truncate group-hover:text-primary transition-colors">{tx.source || 'Payment Entry'}</p>
+                                    <div className="flex items-center gap-2 md:gap-3 text-[10px] md:text-xs text-muted-foreground font-bold uppercase tracking-[0.2em] mt-1.5 opacity-60 flex-wrap">
                                         <span>{new Date(tx.transaction_date).toLocaleDateString()}</span>
                                         <span className="w-1 h-1 bg-border rounded-full" />
                                         <span className={tx.status === 'completed' ? 'text-primary font-bold opacity-100' : ''}>{tx.status}</span>
@@ -96,8 +98,16 @@ export default async function ViewerWalletDetailsPage({ params }: { params: Prom
                             </p>
                         </Link>
                     ))}
+                    {transactions && transactions.length > 0 && (
+                        <Link 
+                            href={`/dashboard/wallets/${wallet.id}/history`}
+                            className="block p-6 text-center text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground hover:text-primary hover:bg-primary/[0.02] transition-all border-t border-border"
+                        >
+                            View Full History Log
+                        </Link>
+                    )}
                     {(!transactions || transactions.length === 0) && (
-                        <div className="py-20 text-center text-muted-foreground italic font-black uppercase tracking-widest text-micro opacity-20">
+                        <div className="py-20 text-center text-muted-foreground italic font-black uppercase tracking-widest text-xs opacity-20">
                             No recent activity recorded.
                         </div>
                     )}

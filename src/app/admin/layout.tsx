@@ -36,9 +36,9 @@ export default async function AdminLayout({
   // signOut removed - now using shared signOutAction
 
   return (
-    <div className="min-h-screen bg-background transition-colors duration-300">
+    <div className="min-h-screen bg-background transition-colors duration-300 flex">
       {/* Admin Sidebar - Desktop */}
-      <aside className="hidden lg:flex w-72 h-screen sticky top-0 border-r border-border p-8 flex-col bg-card/40 backdrop-blur-3xl">
+      <aside className="hidden md:flex w-64 lg:w-72 h-screen sticky top-0 border-r border-border p-6 lg:p-8 flex-col bg-card/40 backdrop-blur-3xl shrink-0 z-40">
         <div className="flex items-center gap-3 mb-10 text-primary">
           <ShieldCheck className="w-8 h-8" />
           <span className="font-bold text-xl tracking-widest uppercase text-foreground">Reserve Admin</span>
@@ -66,7 +66,7 @@ export default async function AdminLayout({
       </aside>
 
       {/* Mobile Nav Top Bar */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] bg-background/90 backdrop-blur-md border-b border-border flex items-center justify-between px-6 z-50">
+      <div className="md:hidden fixed top-0 left-0 right-0 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] bg-background/90 backdrop-blur-md border-b border-border flex items-center justify-between px-6 z-50">
           <div className="flex items-center gap-2 text-primary">
             <ShieldCheck className="w-6 h-6" />
             <span className="font-bold tracking-widest text-sm uppercase text-foreground">Reserve</span>
@@ -74,12 +74,12 @@ export default async function AdminLayout({
           <ThemeToggle />
       </div>
 
-      <main className="flex-1 p-6 md:p-10 lg:p-12 mt-16 lg:mt-0 max-w-7xl mx-auto w-full">
+      <main className="flex-1 p-6 md:p-10 lg:p-12 mt-16 md:mt-0 max-w-7xl mx-auto w-full relative overflow-y-auto">
         {children}
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-xl border-t border-border flex items-center justify-around p-3 z-50 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-xl border-t border-border flex items-center justify-around p-3 z-50 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <MobileLink href="/admin/dashboard" icon={<LayoutDashboard />} label="Stats" />
           <MobileLink href="/admin/wallets" icon={<CreditCard />} label="Accounts" />
           <MobileLink href="/admin/users" icon={<Users />} label="Clients" />

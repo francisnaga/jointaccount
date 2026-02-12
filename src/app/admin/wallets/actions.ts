@@ -52,3 +52,28 @@ export async function deleteWallet(formData: FormData) {
     if (error) throw new Error(error.message)
     revalidatePath('/admin/wallets')
 }
+
+export async function updateWallet(formData: FormData) {
+  const supabase = await createClient()
+  const id = formData.get('id') as string
+  const name = formData.get('name') as string
+
+  await checkAdmin()
+  
+  if (!id || !name) {
+    throw new Error('ID and Name are required')
+  }
+
+  const { error } = await supabase
+    .from('wallets')
+    .update({ name })
+    .eq('id', id)
+
+  if (error) {
+    throw new Error(error.message)
+  }
+
+  revalidatePath('/admin/wallets')
+  revalidatePath(`/admin/wallets/${id}`)
+  revalidatePath('/dashboard')
+}
