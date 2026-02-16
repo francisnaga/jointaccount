@@ -3,7 +3,7 @@ create extension if not exists "uuid-ossp";
 
 -- PROFILES TABLE
 create table public.profiles (
-  id uuid references auth.users not null primary key,
+  id uuid references auth.users on delete cascade not null primary key,
   role text not null check (role in ('admin', 'viewer')) default 'viewer',
   full_name text,
   username text,
@@ -31,7 +31,7 @@ using ( auth.uid() = id );
 create table public.wallets (
   id uuid default uuid_generate_v4() primary key,
   name text not null,
-  created_by uuid references public.profiles(id) not null,
+  created_by uuid references public.profiles(id) on delete cascade not null,
   created_at timestamptz default now()
 );
 
@@ -53,7 +53,7 @@ alter table public.wallet_members enable row level security;
 create table public.transactions (
   id uuid default uuid_generate_v4() primary key,
   wallet_id uuid references public.wallets(id) on delete cascade not null,
-  amount numeric not null,
+  amount numeric not null check (amount >= 0),
   type text not null check (type in ('debit', 'credit')),
   status text not null check (status in ('pending', 'processed', 'completed')) default 'pending',
   source text,
