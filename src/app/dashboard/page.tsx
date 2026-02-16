@@ -24,9 +24,12 @@ export default async function DashboardPage() {
   const { data: balances } = await supabase.from('wallet_balance_view').select('balance')
   const totalBalance = balances?.reduce((acc, curr) => acc + Number(curr.balance), 0) || 0
 
+  const walletIds = wallets?.map(w => w.id) || []
+
   const { data: recentTransactions } = await supabase
     .from('transactions')
     .select('*, wallets (name)')
+    .in('wallet_id', walletIds)
     .order('transaction_date', { ascending: false })
     .order('created_at', { ascending: false })
     .limit(5)
@@ -91,9 +94,16 @@ export default async function DashboardPage() {
                                     </div>
                                     <div className="min-w-0">
                                         <p className="font-bold text-foreground text-sm md:text-base truncate group-hover:text-primary transition-colors">{tx.source || 'Payment'}</p>
-                                        <p className="text-[10px] md:text-xs text-muted-foreground mt-1 truncate uppercase tracking-widest font-bold opacity-60">
-                                            {tx.wallets?.name} • {new Date(tx.transaction_date).toLocaleDateString()}
-                                        </p>
+                                        <div className="flex items-center gap-2 mt-1 truncate">
+                                            <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-widest font-bold opacity-60">
+                                                {tx.wallets?.name} • {new Date(tx.transaction_date).toLocaleDateString()}
+                                            </p>
+                                            {tx.status !== 'completed' && (
+                                                <span className="text-[8px] px-1.5 py-0.5 rounded bg-primary/10 text-primary font-black uppercase tracking-tighter animate-pulse shrink-0">
+                                                    {tx.status}
+                                                </span >
+                                            )}
+                                        </div>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-4 shrink-0">

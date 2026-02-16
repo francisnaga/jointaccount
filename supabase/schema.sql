@@ -18,9 +18,9 @@ create unique index one_admin_only on public.profiles (role) where role = 'admin
 alter table public.profiles enable row level security;
 
 -- Profiles RLS
-create policy "Public profiles are viewable by everyone" 
+create policy "Profiles are viewable by owner or admin" 
 on public.profiles for select 
-using ( true );
+using ( auth.uid() = id or public.is_admin() );
 
 create policy "Users can update own profile" 
 on public.profiles for update 
@@ -66,21 +66,17 @@ create table public.transactions (
 alter table public.transactions enable row level security;
 
 -- WALLET BALANCE VIEW (Security Invoker)
-create view public.wallet_balance_view as
+create or replace view public.wallet_balance_view with (security_invoker = true) as
 select 
   w.id as wallet_id,
   w.name as wallet_name,
   coalesce(sum(case when t.type = 'credit' then t.amount else -t.amount end), 0) as balance
 from public.wallets w
 left join public.transactions t on w.id = t.wallet_id and t.status = 'completed'
-where exists (
-  select 1 from public.wallet_members wm 
-  where wm.wallet_id = w.id 
-  and wm.user_id = auth.uid()
-)
+where public.check_if_member(w.id)
 group by w.id;
 
--- HELPER FUNCTION FOR ADMIN CHECK
+-- HELPER FUNCTIONS FOR SECURITY
 create or replace function public.is_admin()
 returns boolean as $$
 begin
@@ -88,6 +84,17 @@ begin
     select 1 from public.profiles
     where id = auth.uid()
     and role = 'admin'
+  );
+end;
+$$ language plpgsql security definer;
+
+create or replace function public.check_if_member(_wallet_id uuid)
+returns boolean as $$
+begin
+  return exists (
+    select 1 from public.wallet_members
+    where wallet_id = _wallet_id
+    and user_id = auth.uid()
   );
 end;
 $$ language plpgsql security definer;
@@ -104,11 +111,7 @@ create policy "Viewers can view assigned wallets"
 on public.wallets
 for select
 using (
-  exists (
-    select 1 from public.wallet_members
-    where wallet_id = id
-    and user_id = auth.uid()
-  )
+  public.check_if_member(id)
 );
 
 -- Wallet Members
@@ -121,11 +124,7 @@ create policy "Viewers can view members of their wallets"
 on public.wallet_members
 for select
 using (
-  exists (
-    select 1 from public.wallet_members wm
-    where wm.wallet_id = wallet_id
-    and wm.user_id = auth.uid()
-  )
+  public.check_if_member(wallet_id)
 );
 
 -- Transactions
@@ -138,11 +137,7 @@ create policy "Viewers can view transactions of their wallets"
 on public.transactions
 for select
 using (
-  exists (
-    select 1 from public.wallet_members wm
-    where wm.wallet_id = wallet_id
-    and wm.user_id = auth.uid()
-  )
+  public.check_if_member(wallet_id)
 );
 
 -- TRIGGER TO HANDLE NEW USER SIGNUP
