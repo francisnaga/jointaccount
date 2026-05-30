@@ -16,6 +16,15 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Reserve Private Bank - Secure Financial Dashboard",
   description: "Elite financial management for private clients.",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Reserve",
+  },
+  icons: {
+    apple: "/icon512_maskable.png",
+  },
 };
 
 export const viewport = {
@@ -43,6 +52,24 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+                if ('serviceWorker' in navigator) {
+                  window.addEventListener('load', function() {
+                    navigator.serviceWorker.register('/sw.js').then(
+                      function(registration) {
+                        console.log('ServiceWorker registration successful');
+                      },
+                      function(err) {
+                        console.log('ServiceWorker registration failed: ', err);
+                      }
+                    );
+                  });
+                }
+              `,
+            }}
+          />
         </ThemeProvider>
       </body>
     </html>

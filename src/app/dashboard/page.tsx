@@ -1,164 +1,135 @@
 import { createClient } from '@/utils/supabase/server'
-import { Landmark, ArrowUpRight, ArrowDownLeft, TrendingUp, History, Shield, CreditCard } from 'lucide-react'
+import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
+import { Plus, ArrowRight, ShoppingCart, Zap, DollarSign, Coffee, Briefcase, Utensils, WalletCards, Sparkles } from 'lucide-react'
+import { cookies } from 'next/headers'
+import { DashboardActions } from '@/components/DashboardActions'
 
 export default async function DashboardPage() {
   const supabase = await createClient()
 
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return null
+  if (!user) redirect('/login')
 
-  // Fetch full_name and username from profile
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('full_name, username')
-    .eq('id', user.id)
-    .single()
+  const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single()
+  const isAdmin = profile?.role === 'admin'
 
-  const displayName = profile?.full_name || profile?.username || user?.email?.split('@')[0]
+  // Get active wallet
+  const cookieStore = await cookies()
+  const activeWalletId = cookieStore.get('active_wallet_id')?.value
 
-  // Fetch wallets and transactions
-  const { data: wallets } = await supabase.from('wallets').select('*').order('created_at', { ascending: false })
-  const { data: balances } = await supabase.from('wallet_balance_view').select('balance')
-  const totalBalance = balances?.reduce((acc, curr) => acc + Number(curr.balance), 0) || 0
+  const { data: wallets } = await supabase.from('wallets')
+    .select('id, name, wallet_members!inner(user_id)')
+    .eq('wallet_members.user_id', user.id)
 
-  const walletIds = wallets?.map(w => w.id) || []
+  const wallet = wallets?.find(w => w.id === activeWalletId) || wallets?.[0]
 
-  const { data: recentTransactions } = await supabase
-    .from('transactions')
-    .select('*, wallets (name)')
-    .in('wallet_id', walletIds)
-    .order('transaction_date', { ascending: false })
-    .order('created_at', { ascending: false })
-    .limit(5)
+  let computedBalance = 0
+  let recentTransactions: any[] = []
+
+  if (wallet) {
+    const { data: txs } = await supabase.from('transactions').select('*').eq('wallet_id', wallet.id).order('transaction_date', { ascending: false })
+    if (txs) {
+      computedBalance = txs.reduce((acc, tx) => acc + (tx.type === 'credit' ? Number(tx.amount) : -Number(tx.amount)), 0)
+      recentTransactions = txs.slice(0, 3)
+    }
+  }
+
+  if (!wallet) {
+    return (
+      <div className="flex flex-col items-center justify-center h-[60vh] text-center px-4 animate-in fade-in slide-in-from-bottom-4">
+        <div className="w-20 h-20 bg-primary/5 rounded-full flex items-center justify-center text-primary mb-6 ring-8 ring-primary/5">
+           <WalletCards className="w-10 h-10" />
+        </div>
+        <h2 className="text-2xl font-bold mb-3 tracking-tight text-foreground">No Portfolios Found</h2>
+        <p className="text-muted-foreground mb-8 max-w-[260px] text-sm leading-relaxed">You don't have access to any joint accounts yet. Create one to get started.</p>
+        {isAdmin && (
+          <Link href="/dashboard/create-account" className="bg-primary text-primary-foreground px-8 py-3.5 rounded-full font-bold shadow-xl shadow-primary/20 hover:scale-105 transition-all flex items-center gap-2">
+            <Plus className="w-5 h-5" />
+            <span>Create Joint Account</span>
+          </Link>
+        )}
+      </div>
+    )
+  }
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount)
+  }
 
   return (
-    <div className="space-y-10 pb-20">
-      {/* Header */}
-      <section className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 px-2">
-        <div>
-          <h1 className="text-2xl md:text-base font-bold text-foreground hover:text-primary transition-colors tracking-tight">
-            Welcome, {displayName}
-          </h1>
-        </div>
-        <div className="flex items-center gap-2.5 px-4 py-2 bg-primary/10 border border-primary/20 rounded-xl text-primary text-[10px] md:text-xs font-bold shadow-sm shrink-0">
-            <Shield className="w-3.5 h-3.5" />
-            <span className="uppercase tracking-[0.2em] leading-none">Platinum Tier</span>
-        </div>
-      </section>
+    <div className="flex flex-col space-y-8 animate-in fade-in slide-in-from-bottom-4">
+      
+      {/* Total Balance Hero */}
+      <div className="flex flex-col items-center mt-4">
+        <span className="text-sm font-medium text-muted-foreground tracking-wide mb-2">Total Balance</span>
+        <h1 className="text-[2.75rem] leading-none font-bold text-foreground mb-8">
+           {formatCurrency(computedBalance)}
+        </h1>
 
-      {/* Main Stats Card */}
-      <Card className="relative overflow-hidden border-border rounded-3xl shadow-2xl p-0">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 blur-[100px] rounded-full -mr-20 -mt-20" />
-        <CardContent className="p-8 md:p-12 relative z-10 text-left space-y-4">
-            <p className="text-muted-foreground uppercase tracking-[0.4em] text-micro font-bold opacity-60">Total Available Balance</p>
-            <h2 className="text-5xl md:text-7xl font-bold tracking-tight tabular-nums text-foreground">
-                ${totalBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-            </h2>
-            <div className="mt-10 flex flex-wrap gap-4 pt-6">
-                <Button asChild size="lg" className="rounded-xl text-micro font-bold uppercase tracking-widest px-8 h-14">
-                    <Link href="/dashboard/wallets">Manage Portfolio</Link>
-                </Button>
-                <div className="px-6 h-14 bg-secondary border border-border rounded-xl text-foreground text-micro font-bold uppercase tracking-widest flex items-center">
-                    {wallets?.length || 0} Registered Accounts
-                </div>
-            </div>
-        </CardContent>
-      </Card>
+        <DashboardActions isAdmin={isAdmin} />
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-        {/* Recent Transactions */}
-        <div className="space-y-6">
-            <div className="flex items-center justify-between px-2">
-                <h2 className="flex items-center gap-2 text-meta text-muted-foreground">
-                    <History className="w-3.5 h-3.5 text-primary opacity-50" />
-                    Recent Transactions
-                </h2>
-                <Link href="/dashboard/wallets" className="text-meta text-muted-foreground/50 hover:text-primary transition-colors">History</Link>
-            </div>
-            
-            <Card className="border-border rounded-[2rem] overflow-hidden shadow-sm p-0">
-                <CardContent className="p-0">
-                    <div className="divide-y divide-border">
-                        {recentTransactions?.map((tx) => (
-                            <Link 
-                                key={tx.id} 
-                                href={`/dashboard/wallets/${tx.wallet_id}/transactions/${tx.id}`}
-                                className="p-6 flex flex-row items-center justify-between hover:bg-primary/[0.02] transition-colors group gap-4"
-                            >
-                                <div className="flex items-center gap-4 min-w-0">
-                                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-110 ${tx.type === 'credit' ? 'bg-primary/10 text-primary' : 'bg-secondary text-muted-foreground'}`}>
-                                        {tx.type === 'credit' ? <ArrowDownLeft className="w-6 h-6" /> : <ArrowUpRight className="w-6 h-6" />}
-                                    </div>
-                                    <div className="min-w-0">
-                                        <p className="font-bold text-foreground text-sm md:text-base truncate group-hover:text-primary transition-colors">{tx.source || 'Payment'}</p>
-                                        <div className="flex items-center gap-2 mt-1 truncate">
-                                            <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-widest font-bold opacity-60">
-                                                {tx.wallets?.name} • {new Date(tx.transaction_date).toLocaleDateString()}
-                                            </p>
-                                            {tx.status !== 'completed' && (
-                                                <span className="text-[8px] px-1.5 py-0.5 rounded bg-primary/10 text-primary font-black uppercase tracking-tighter animate-pulse shrink-0">
-                                                    {tx.status}
-                                                </span >
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-4 shrink-0">
-                                    <p className={`text-lg md:text-xl font-bold tabular-nums text-right ${tx.type === 'credit' ? 'text-primary' : 'text-foreground'}`}>
-                                        {tx.type === 'credit' ? '+' : '-'}${Number(tx.amount).toLocaleString()}
-                                    </p>
-                                    <ArrowUpRight className="w-4 h-4 text-primary opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0 hidden md:block" />
-                                </div>
-                            </Link>
-                        ))}
-                        {(!recentTransactions || recentTransactions.length === 0) && (
-                            <div className="py-20 text-center text-muted-foreground italic font-black uppercase tracking-widest text-micro opacity-20">
-                                No movements detected.
-                            </div>
-                        )}
-                    </div>
-                </CardContent>
-            </Card>
+      {/* Recent Transactions */}
+      <div className="mt-8">
+        <div className="flex items-center justify-between mb-4">
+           <h3 className="text-sm font-bold text-foreground">Recent Transactions</h3>
+           <Link href="/dashboard/transactions" className="text-xs font-bold text-primary hover:underline">
+              View All
+           </Link>
         </div>
 
-        {/* Portfolio Assets */}
-        <div className="space-y-6">
-             <h2 className="flex items-center gap-2 text-meta text-muted-foreground px-2">
-                <CreditCard className="w-3.5 h-3.5 text-primary opacity-50" />
-                Portfolio Assets
-            </h2>
-            <div className="grid gap-4">
-                {wallets?.map(wallet => (
-                    <Link 
-                        key={wallet.id} 
-                        href={`/dashboard/wallets/${wallet.id}`}
-                        className="group"
-                    >
-                        <Card className="border-border p-8 rounded-2xl flex items-center justify-between hover:border-primary/50 premium-card shadow-sm transition-all group-hover:-translate-y-1">
-                            <div className="flex items-center gap-6">
-                                <div className="w-14 h-14 bg-secondary rounded-xl flex items-center justify-center text-muted-foreground group-hover:bg-primary group-hover:text-white transition-all shadow-inner shrink-0">
-                                    <CreditCard className="w-6 h-6" />
-                                </div>
-                                <div>
-                                    <p className="font-bold text-xl group-hover:text-primary transition-colors tracking-tight text-foreground uppercase">{wallet.name}</p>
-                                    <p className="text-micro text-muted-foreground font-bold uppercase tracking-[0.3em] mt-1 opacity-40">Reserve Account</p>
-                                </div>
-                            </div>
-                            <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all text-muted-foreground shrink-0">
-                                <ArrowUpRight className="w-5 h-5" />
-                            </div>
-                        </Card>
+        <div className="space-y-3">
+           {recentTransactions.length === 0 ? (
+              <div className="flex flex-col items-center justify-center text-center p-8 bg-card border border-border rounded-3xl shadow-sm">
+                 <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center text-muted-foreground mb-4">
+                    <Sparkles className="w-6 h-6" />
+                 </div>
+                 <h4 className="font-bold text-foreground text-sm mb-1">It's quiet in here</h4>
+                 <p className="text-xs text-muted-foreground max-w-[200px]">No recent transactions found. Let's make some moves.</p>
+              </div>
+           ) : (
+              recentTransactions.map(tx => {
+                  const isCredit = tx.type === 'credit'
+                 const dateStr = new Date(tx.transaction_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+                 
+                 let txCat = 'General'
+                 let txSource = tx.source
+                 try {
+                   const parsed = JSON.parse(tx.source || '{}')
+                   if (parsed.name) {
+                     txSource = parsed.name
+                     txCat = parsed.category || 'General'
+                   }
+                 } catch {
+                   // Ignore, it's just a regular string source
+                 }
+                 
+                 let Icon = ShoppingCart
+                 if (txCat === 'Utilities') Icon = Zap
+                 else if (txCat === 'Salary' || txCat === 'Deposit' || txCat === 'Refund' || isCredit) Icon = DollarSign
+                 else if (txCat === 'Food & Dining') Icon = Utensils
+                 else if (txCat === 'Coffee') Icon = Coffee
+                 else if (txCat === 'General' || txCat === 'Other') Icon = Briefcase
+
+                 return (
+                    <Link href={`/dashboard/transactions/${tx.id}`} key={tx.id} className="bg-card border border-border rounded-2xl p-4 flex items-center justify-between group hover:border-primary/50 transition-colors">
+                       <div className="flex items-center gap-4">
+                          <div className={`w-12 h-12 rounded-full flex items-center justify-center ${isCredit ? 'bg-[#10B981]/10 text-[#10B981]' : 'bg-primary/10 text-primary'}`}>
+                             <Icon className="w-5 h-5" />
+                          </div>
+                          <div>
+                             <p className="font-bold text-sm text-foreground">{txSource}</p>
+                             <p className="text-xs text-muted-foreground">{dateStr}</p>
+                          </div>
+                       </div>
+                       <span className={`font-bold text-sm ${isCredit ? 'text-[#10B981]' : 'text-foreground'}`}>
+                          {isCredit ? '+' : '-'}${Math.abs(Number(tx.amount)).toFixed(2)}
+                       </span>
                     </Link>
-                ))}
-                 {wallets?.length === 0 && (
-                      <Card className="p-16 text-center border-dashed border-2 bg-transparent">
-                          <p className="text-muted-foreground font-bold uppercase tracking-widest text-micro opacity-40">Pending Portfolio Assignment</p>
-                      </Card>
-                 )}
-            </div>
+                 )
+              })
+           )}
         </div>
       </div>
     </div>

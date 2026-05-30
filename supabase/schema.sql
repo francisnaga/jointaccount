@@ -57,6 +57,10 @@ create table public.transactions (
   type text not null check (type in ('debit', 'credit')),
   status text not null check (status in ('pending', 'processed', 'completed')) default 'pending',
   source text,
+  category text default 'General',
+  payment_method text,
+  reference_id text,
+  notes text,
   transaction_date timestamptz default now(),
   created_by uuid references public.profiles(id) not null,
   created_at timestamptz default now()
