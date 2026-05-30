@@ -70,10 +70,11 @@ export default async function DashboardLayout({
         </div>
 
         <div className="flex items-center gap-4 flex-shrink-0">
-            <button className="w-10 h-10 flex items-center justify-center text-foreground hover:bg-primary/5 rounded-full transition-colors relative">
+            <Link href="/dashboard/notifications" className="w-10 h-10 flex items-center justify-center text-foreground hover:bg-primary/5 rounded-full transition-colors relative">
                 <Bell className="w-5 h-5" />
+                {/* Red dot indicator */}
                 <span className="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full" />
-            </button>
+            </Link>
         </div>
       </div>
 

@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Bell } from 'lucide-react'
 import { cookies } from 'next/headers'
+import { PushPermissionBanner } from '@/components/PushPermissionBanner'
 
 export default async function NotificationsPage() {
   const supabase = await createClient()
@@ -39,6 +40,8 @@ export default async function NotificationsPage() {
          <h1 className="text-lg font-bold">Notifications</h1>
          <button className="text-primary font-bold text-sm">Clear All</button>
       </div>
+
+      <PushPermissionBanner />
 
       <div className="flex flex-col">
          {!notifications || notifications.length === 0 ? (

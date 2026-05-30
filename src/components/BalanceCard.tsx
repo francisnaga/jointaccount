@@ -64,16 +64,6 @@ export function BalanceCard({ balance, walletId, isAdmin }: { balance: number, w
     }
   }, [])
 
-  const handleBellClick = async () => {
-    if (typeof window !== 'undefined' && 'Notification' in window) {
-      const permission = await Notification.requestPermission()
-      if (permission === 'granted') {
-        await subscribeToPush()
-      }
-    }
-    router.push('/dashboard/notifications')
-  }
-
   return (
     <div className="relative overflow-hidden bg-[#0A0A0A] rounded-[2rem] p-6 shadow-2xl text-white">
        {/* Abstract background elements */}
@@ -85,19 +75,7 @@ export function BalanceCard({ balance, walletId, isAdmin }: { balance: number, w
        <div className="relative z-10 flex flex-col h-full min-h-[220px] justify-between">
           
           {/* Top Row */}
-          <div className="flex items-center justify-between">
-             <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-black overflow-hidden relative">
-                   {/* Abstract user icon silhouette */}
-                   <div className="absolute bottom-0 w-8 h-8 bg-[#EAEAEA] rounded-t-full translate-y-2"></div>
-                   <div className="absolute top-1.5 w-4 h-4 bg-[#EAEAEA] rounded-full"></div>
-                </div>
-                <button onClick={handleBellClick} className="w-10 h-10 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center transition-colors relative">
-                   <Bell className="w-4 h-4 text-white" />
-                   <span className="absolute top-2.5 right-2.5 w-1.5 h-1.5 bg-red-500 rounded-full" />
-                </button>
-             </div>
-
+          <div className="flex items-center justify-end">
              <button onClick={handleCopy} className="flex items-center gap-2 bg-[#b6d0e8] hover:bg-[#a5c2dc] text-black px-3 py-1.5 rounded-full text-xs font-bold transition-colors">
                 ID: {shortId}
                 <Copy className="w-3 h-3" />
