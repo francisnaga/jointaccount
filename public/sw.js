@@ -12,6 +12,11 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  // Safari workaround: Do not intercept navigation requests to avoid "Response served by service worker has redirections" error
+  if (event.request.mode === 'navigate') {
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((response) => {
       // Fall back to network
