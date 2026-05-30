@@ -26,6 +26,35 @@ export function NotificationCenter({
   const [notifications, setNotifications] = useState<Notification[]>([])
   const supabase = createClient()
 
+  const showWelcome = () => {
+    setNotifications([{
+        id: 'welcome',
+        title: 'Welcome to Reserve',
+        message: 'Your premium security clearance is active. You will receive live updates here.',
+        type: 'info',
+        created_at: new Date().toISOString(),
+        is_read: false
+    }])
+  }
+
+  const fetchNotifications = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('notifications')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(10)
+      
+      if (data && data.length > 0) {
+        setNotifications(data as Notification[])
+      } else {
+        showWelcome()
+      }
+    } catch (e) {
+      showWelcome()
+    }
+  }
+
   useEffect(() => {
     setMounted(true)
     fetchNotifications()
@@ -69,34 +98,6 @@ export function NotificationCenter({
     }
   }, [isOpen])
 
-  const fetchNotifications = async () => {
-    try {
-      const { data, error } = await supabase
-        .from('notifications')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(10)
-      
-      if (data && data.length > 0) {
-        setNotifications(data as Notification[])
-      } else {
-        showWelcome()
-      }
-    } catch (e) {
-      showWelcome()
-    }
-  }
-
-  const showWelcome = () => {
-    setNotifications([{
-        id: 'welcome',
-        title: 'Welcome to Reserve',
-        message: 'Your premium security clearance is active. You will receive live updates here.',
-        type: 'info',
-        created_at: new Date().toISOString(),
-        is_read: false
-    }])
-  }
 
   const markAsRead = async (id: string) => {
     // Skip DB update for mock welcome notification
