@@ -2,17 +2,19 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
 import webpush from 'web-push'
 
-const publicVapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!
-const privateVapidKey = process.env.VAPID_PRIVATE_KEY!
-
-webpush.setVapidDetails(
-  'mailto:support@jointbank.com',
-  publicVapidKey,
-  privateVapidKey
-)
-
 export async function POST(req: Request) {
   try {
+    const publicVapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY
+    const privateVapidKey = process.env.VAPID_PRIVATE_KEY
+
+    if (publicVapidKey && privateVapidKey) {
+      webpush.setVapidDetails(
+        'mailto:support@jointbank.com',
+        publicVapidKey,
+        privateVapidKey
+      )
+    }
+
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
     
