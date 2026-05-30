@@ -14,13 +14,16 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Reserve Private Bank - Secure Financial Dashboard",
-  description: "Elite financial management for private clients.",
+  title: {
+    default: "Joint Bank",
+    template: "%s | Joint Bank",
+  },
+  description: "Manage your shared finances with trust and transparency.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Reserve",
+    title: "Joint Bank",
   },
   icons: {
     apple: "/icon512_maskable.png",

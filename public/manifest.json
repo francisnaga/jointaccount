@@ -1,6 +1,6 @@
 {
-  "name": "NAGA Joint Account",
-  "short_name": "NAGA",
+  "name": "Joint Bank",
+  "short_name": "Joint Bank",
   "description": "Joint Account Management App",
   "start_url": "/dashboard",
   "display": "standalone",

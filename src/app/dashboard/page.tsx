@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { Plus, ArrowRight, ShoppingCart, Zap, DollarSign, Coffee, Briefcase, Utensils, WalletCards, Sparkles } from 'lucide-react'
 import { cookies } from 'next/headers'
-import { DashboardActions } from '@/components/DashboardActions'
+import { BalanceCard } from '@/components/BalanceCard'
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -61,14 +61,7 @@ export default async function DashboardPage() {
     <div className="flex flex-col space-y-8 animate-in fade-in slide-in-from-bottom-4">
       
       {/* Total Balance Hero */}
-      <div className="flex flex-col items-center mt-4">
-        <span className="text-sm font-medium text-muted-foreground tracking-wide mb-2">Total Balance</span>
-        <h1 className="text-[2.75rem] leading-none font-bold text-foreground mb-8">
-           {formatCurrency(computedBalance)}
-        </h1>
-
-        <DashboardActions isAdmin={isAdmin} />
-      </div>
+      <BalanceCard balance={computedBalance} walletId={wallet.id} isAdmin={isAdmin} />
 
       {/* Recent Transactions */}
       <div className="mt-8">

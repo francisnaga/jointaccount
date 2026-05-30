@@ -47,11 +47,8 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
 
-  // Redirect authenticated users away from login
-  if (request.nextUrl.pathname === '/login' && user) {
-     // Check role to decide where to go (fetching profile might be needed here, or do it in the page)
-     // For now, redirect to /dashboard as a safe default, or /admin if we knew.
-     // To keep middleware fast, we might skip DB fetch here and let the page handle redirection if wrong role.
+  // Redirect authenticated users away from login or root splash
+  if ((request.nextUrl.pathname === '/login' || request.nextUrl.pathname === '/') && user) {
      return NextResponse.redirect(new URL('/dashboard', request.url))
   }
 
