@@ -1,8 +1,7 @@
-
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { LayoutDashboard, Landmark, Users, ArrowLeft, LogOut, ShieldCheck, CreditCard } from 'lucide-react'
+import { LayoutDashboard, Landmark, Users, ArrowLeft, LogOut, ShieldCheck, CreditCard, Bell } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { NavLink, MobileLink } from '@/components/Navigation'
 import { signOutAction } from '../dashboard/settings/actions'
@@ -48,6 +47,7 @@ export default async function AdminLayout({
             <NavLink href="/admin/dashboard" icon={<LayoutDashboard />}>Dashboard</NavLink>
             <NavLink href="/admin/wallets" icon={<CreditCard />}>Accounts</NavLink>
             <NavLink href="/admin/users" icon={<Users />}>Clients</NavLink>
+            <NavLink href="/admin/notifications" icon={<Bell />}>Notifications</NavLink>
         </nav>
 
         <div className="pt-8 border-t border-border space-y-4">
