@@ -70,16 +70,6 @@ export default async function DashboardLayout({
         </div>
 
         <div className="flex items-center gap-4 flex-shrink-0">
-            {!isAdmin && (
-               <div className="flex flex-col items-end mr-2">
-                  <span className="text-[10px] font-bold text-primary flex items-center gap-1 tracking-wider uppercase">
-                     <Eye className="w-3 h-3" /> ROLE: VIEWER
-                  </span>
-                  <span className="text-[8px] text-muted-foreground font-medium uppercase tracking-widest mt-0.5">
-                     View Only Access
-                  </span>
-               </div>
-            )}
             <button className="w-10 h-10 flex items-center justify-center text-foreground hover:bg-primary/5 rounded-full transition-colors relative">
                 <Bell className="w-5 h-5" />
                 <span className="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full" />
