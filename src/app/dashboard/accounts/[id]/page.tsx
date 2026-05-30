@@ -131,8 +131,12 @@ export default function AccountManagementPage({ params }: { params: Promise<{ id
      setInviting(true)
      setInviteSuccess(null)
      try {
-       const newPass = await resetUserPassword(userId)
-       setInviteSuccess(`Password reset! New temp password for ${email}: ${newPass}`)
+       const result = await resetUserPassword(userId)
+       if (result.error) {
+         alert(result.error)
+       } else {
+         setInviteSuccess(`Password reset! New temp password for ${email}: ${result.newPass}`)
+       }
      } catch (e: any) {
        alert(e.message)
      } finally {

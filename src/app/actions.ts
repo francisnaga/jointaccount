@@ -77,39 +77,43 @@ export async function inviteUserToWallet(email: string, walletId: string) {
 }
 
 export async function resetUserPassword(userId: string) {
-  // 1. Verify caller is Admin
-  const supabaseServer = await createServerClient()
-  const { data: { user: adminUser } } = await supabaseServer.auth.getUser()
-  if (!adminUser) throw new Error('Unauthorized')
+  try {
+    // 1. Verify caller is Admin
+    const supabaseServer = await createServerClient()
+    const { data: { user: adminUser } } = await supabaseServer.auth.getUser()
+    if (!adminUser) return { error: 'Unauthorized' }
 
-  const { data: profile } = await supabaseServer
-    .from('profiles')
-    .select('role')
-    .eq('id', adminUser.id)
-    .single()
+    const { data: profile } = await supabaseServer
+      .from('profiles')
+      .select('role')
+      .eq('id', adminUser.id)
+      .single()
 
-  if (profile?.role !== 'admin') {
-    throw new Error('Only administrators can reset passwords.')
+    if (profile?.role !== 'admin') {
+      return { error: 'Only administrators can reset passwords.' }
+    }
+
+    // 2. Setup Admin client
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
+    const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!
+    const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey)
+
+    // 3. Generate new temp password
+    const tempPassword = Math.random().toString(36).slice(-8) + 'R2@'
+
+    // 4. Update the user
+    const { error } = await supabaseAdmin.auth.admin.updateUserById(userId, {
+      password: tempPassword,
+    })
+
+    if (error) {
+      return { error: 'Failed to reset password: ' + error.message }
+    }
+
+    return { success: true, newPass: tempPassword }
+  } catch (err: any) {
+    return { error: err.message || 'An unexpected error occurred during password reset.' }
   }
-
-  // 2. Setup Admin client
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
-  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!
-  const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey)
-
-  // 3. Generate new temp password
-  const tempPassword = Math.random().toString(36).slice(-8) + 'R2@'
-
-  // 4. Update the user
-  const { error } = await supabaseAdmin.auth.admin.updateUserById(userId, {
-    password: tempPassword,
-  })
-
-  if (error) {
-    throw new Error('Failed to reset password: ' + error.message)
-  }
-
-  return tempPassword
 }
 
 export async function promoteToAdmin(userId: string) {

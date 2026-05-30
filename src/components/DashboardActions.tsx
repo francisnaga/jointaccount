@@ -18,6 +18,10 @@ export function DashboardActions({ isAdmin }: { isAdmin: boolean }) {
     }
   }
 
+  if (!isAdmin) {
+    return null
+  }
+
   return (
     <>
       <div className="flex items-center gap-6">
@@ -41,18 +45,6 @@ export function DashboardActions({ isAdmin }: { isAdmin: boolean }) {
             <span className="text-xs font-semibold text-foreground">Transfer</span>
           </div>
       </div>
-
-      {showToast && (
-        <div className="fixed top-24 left-1/2 -translate-x-1/2 bg-card border border-border px-6 py-4 rounded-2xl shadow-2xl z-50 animate-in fade-in zoom-in-95 flex items-center gap-4 max-w-[90vw] w-max">
-           <div className="w-10 h-10 bg-destructive/10 text-destructive rounded-full flex items-center justify-center shrink-0">
-             <ShieldAlert className="w-5 h-5" />
-           </div>
-           <div className="flex flex-col">
-             <span className="font-bold text-foreground text-sm">Access Denied</span>
-             <span className="text-muted-foreground text-xs font-medium">Only administrators can perform this action.</span>
-           </div>
-        </div>
-      )}
     </>
   )
 }
