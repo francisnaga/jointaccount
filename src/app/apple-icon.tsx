@@ -11,7 +11,7 @@ export default function Icon() {
     (
       <div
         style={{
-          background: '#EAEAEA', // Light gray background
+          background: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -25,8 +25,8 @@ export default function Icon() {
           height="280"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="black"
-          strokeWidth="2"
+          stroke="white"
+          strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         >

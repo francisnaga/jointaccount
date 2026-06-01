@@ -1,6 +1,6 @@
 {
-  "name": "Joint Bank",
-  "short_name": "Joint Bank",
+  "name": "Joint Account",
+  "short_name": "Joint Account",
   "description": "Joint Account Management App",
   "start_url": "/dashboard",
   "display": "standalone",
