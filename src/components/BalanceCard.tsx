@@ -65,7 +65,7 @@ export function BalanceCard({ balance, walletId, isAdmin }: { balance: number, w
   }, [])
 
   return (
-    <div className="relative overflow-hidden bg-black rounded-[2rem] p-6 shadow-2xl text-white">
+    <div className="relative overflow-hidden bg-white dark:bg-slate-800 rounded-[2rem] p-6 shadow-2xl text-black dark:text-white">
        {/* Content */}
        <div className="relative z-10 flex flex-col h-full min-h-[220px] justify-between">
           
@@ -80,8 +80,8 @@ export function BalanceCard({ balance, walletId, isAdmin }: { balance: number, w
           {/* Center Balance */}
           <div className="flex flex-col items-center justify-center flex-1 my-6">
              <div className="flex items-center gap-2 mb-2">
-                <span className="text-sm text-gray-300">Total Balance</span>
-                <button onClick={() => setHideBalance(!hideBalance)} className="text-gray-400 hover:text-white transition-colors">
+                <span className="text-sm text-gray-600 dark:text-gray-300">Total Balance</span>
+                <button onClick={() => setHideBalance(!hideBalance)} className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-white transition-colors">
                    {hideBalance ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
              </div>
@@ -92,16 +92,16 @@ export function BalanceCard({ balance, walletId, isAdmin }: { balance: number, w
 
           {/* Bottom Actions */}
           {isAdmin && (
-             <div className="flex items-center justify-between gap-4 pt-4 border-t border-white/10">
+             <div className="flex items-center justify-between gap-4 pt-4 border-t border-black/10 dark:border-white/10">
                 <button 
                   onClick={() => router.push('/dashboard/add-money')}
-                  className="flex-1 bg-[#2A2A2A] hover:bg-[#333333] text-white py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
+                  className="flex-1 bg-black/80 dark:bg-[#2A2A2A] hover:bg-black/90 dark:hover:bg-[#333333] text-white py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
                 >
                    <Plus className="w-4 h-4" /> Deposit
                 </button>
                 <button 
                   onClick={() => router.push('/dashboard/transfer')}
-                  className="flex-1 bg-[#2A2A2A] hover:bg-[#333333] text-white py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
+                  className="flex-1 bg-black/80 dark:bg-[#2A2A2A] hover:bg-black/90 dark:hover:bg-[#333333] text-white py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
                 >
                    Transfer <ArrowRight className="w-4 h-4 -rotate-45" />
                 </button>
