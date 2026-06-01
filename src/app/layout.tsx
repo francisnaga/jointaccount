@@ -39,6 +39,7 @@ export const viewport = {
 };
 
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { LoadingToast } from "@/components/LoadingToast";
 
 export default function RootLayout({
   children,
@@ -54,6 +55,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <LoadingToast />
           {children}
           <script
             dangerouslySetInnerHTML={{

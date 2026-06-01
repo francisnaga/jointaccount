@@ -1,8 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import React from 'react'
-import { usePathname } from 'next/navigation'
+import React, { useState } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 
 export function NavLink({ href, icon, children }: { href: string, icon: React.ReactNode, children: React.ReactNode }) {
     const pathname = usePathname()
@@ -18,10 +18,19 @@ export function NavLink({ href, icon, children }: { href: string, icon: React.Re
 
 export function MobileLink({ href, icon, label }: { href: string, icon: React.ReactNode, label: string }) {
     const pathname = usePathname()
+    const router = useRouter()
+    const [isNavigating, setIsNavigating] = useState(false)
     const isActive = pathname === href || (href !== '/dashboard' && pathname?.startsWith(href))
 
+    const handleClick = (e: React.MouseEvent) => {
+        e.preventDefault()
+        setIsNavigating(true)
+        router.push(href)
+        setTimeout(() => setIsNavigating(false), 500)
+    }
+
     return (
-        <Link href={href} className="relative flex flex-col items-center gap-1.5 p-2 transition-all w-16 group">
+        <button onClick={handleClick} className="relative flex flex-col items-center gap-1.5 p-2 transition-all w-16 group cursor-pointer border-0 bg-transparent">
             <span className={`[&>svg]:w-6 [&>svg]:h-6 transition-all duration-300 ${isActive ? 'text-foreground scale-110 -translate-y-1' : 'text-muted-foreground group-hover:text-foreground group-hover:scale-105'}`}>
                 {icon}
             </span>
@@ -31,6 +40,6 @@ export function MobileLink({ href, icon, label }: { href: string, icon: React.Re
             {isActive && (
                 <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-foreground shadow-[0_0_8px_rgba(255,255,255,0.5)] animate-in fade-in zoom-in" />
             )}
-        </Link>
+        </button>
     )
 }

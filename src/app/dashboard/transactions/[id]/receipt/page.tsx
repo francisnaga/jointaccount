@@ -41,13 +41,18 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
         backgroundColor: '#ffffff',
         scale: 2,
         logging: false,
+        allowTaint: true,
+        useCORS: true,
+        imageTimeout: 0,
       })
       const link = document.createElement('a')
       link.href = canvas.toDataURL('image/png')
-      link.download = `receipt-${tx.id}.png`
+      link.download = `receipt-${tx.id.slice(0, 8)}.png`
       link.click()
+      alert('Receipt downloaded successfully!')
     } catch (error) {
       console.error('Error downloading image:', error)
+      alert('Failed to download receipt. Please try again.')
     } finally {
       setDownloading(false)
       setShowDownloadOptions(false)
@@ -62,6 +67,9 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
         backgroundColor: '#ffffff',
         scale: 2,
         logging: false,
+        allowTaint: true,
+        useCORS: true,
+        imageTimeout: 0,
       })
       const imgData = canvas.toDataURL('image/png')
       const pdf = new jsPDF({
@@ -72,9 +80,11 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
       const imgWidth = 190
       const imgHeight = (canvas.height * imgWidth) / canvas.width
       pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight)
-      pdf.save(`receipt-${tx.id}.pdf`)
+      pdf.save(`receipt-${tx.id.slice(0, 8)}.pdf`)
+      alert('Receipt downloaded successfully!')
     } catch (error) {
       console.error('Error downloading PDF:', error)
+      alert('Failed to download receipt. Please try again.')
     } finally {
       setDownloading(false)
       setShowDownloadOptions(false)
@@ -132,29 +142,66 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
        </div>
 
        {/* Receipt Card */}
-       <div ref={receiptRef} className="bg-white border-2 border-gray-200 rounded-3xl p-8 relative overflow-hidden shadow-sm">
+       <div 
+         ref={receiptRef} 
+         style={{
+           backgroundColor: '#ffffff',
+           border: '2px solid #d1d5db',
+           borderRadius: '24px',
+           padding: '32px',
+           position: 'relative',
+           overflow: 'hidden',
+           boxShadow: '0 1px 3px 0 rgb(0 0 0 / 0.1)',
+         }}
+       >
           {/* Decorative Top */}
-          <div className="absolute top-0 left-0 right-0 h-2 bg-blue-600"></div>
+          <div style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '8px',
+            backgroundColor: '#2563eb',
+          }}></div>
           
-          <div className="text-center mb-8 mt-4">
-             <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-8 h-8" />
+          <div style={{ textAlign: 'center', marginBottom: '32px', marginTop: '16px' }}>
+             <div style={{
+               width: '64px',
+               height: '64px',
+               backgroundColor: '#dcfce7',
+               color: '#16a34a',
+               borderRadius: '9999px',
+               display: 'flex',
+               alignItems: 'center',
+               justifyContent: 'center',
+               margin: '0 auto 16px auto',
+             }}>
+                <CheckCircle2 style={{ width: '32px', height: '32px' }} />
              </div>
-             <h2 className="font-bold text-2xl text-black mb-1">Transaction Successful</h2>
-             <p className="text-sm text-gray-600">{dateStr} at {timeStr}</p>
+             <h2 style={{ fontWeight: 'bold', fontSize: '24px', color: '#000000', marginBottom: '4px' }}>Transaction Successful</h2>
+             <p style={{ fontSize: '14px', color: '#4b5563' }}>{dateStr} at {timeStr}</p>
           </div>
 
-          <div className="text-center mb-10 pb-8 border-b border-gray-300 border-dashed">
-             <p className="text-sm font-semibold text-gray-700 uppercase tracking-wider mb-2">Amount</p>
-             <h3 className={`text-5xl font-bold ${isCredit ? 'text-green-600' : 'text-black'}`}>
+          <div style={{
+            textAlign: 'center',
+            marginBottom: '40px',
+            paddingBottom: '32px',
+            borderBottom: '2px dashed #d1d5db',
+          }}>
+             <p style={{ fontSize: '14px', fontWeight: '600', color: '#4b5563', textTransform: 'uppercase', letterSpacing: '0.025em', marginBottom: '8px' }}>Amount</p>
+             <h3 style={{
+               fontSize: '48px',
+               fontWeight: 'bold',
+               color: isCredit ? '#16a34a' : '#000000',
+             }}>
                  ${Math.abs(Number(tx.amount)).toFixed(2)}
              </h3>
           </div>
 
-          <div className="space-y-6">
-             <div className="flex justify-between items-start">
-                <span className="text-sm text-gray-700 font-medium">To / From</span>
-                <span className="text-sm font-bold text-black text-right max-w-[150px] break-words">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <span style={{ fontSize: '14px', color: '#4b5563', fontWeight: '500' }}>To / From</span>
+                <span style={{ fontSize: '14px', fontWeight: 'bold', color: '#000000', textAlign: 'right', maxWidth: '150px', wordBreak: 'break-word' }}>
                   {(() => {
                     try {
                       const parsed = JSON.parse(tx.source || '{}')
@@ -165,9 +212,9 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
                   })()}
                 </span>
              </div>
-             <div className="flex justify-between items-start">
-                <span className="text-sm text-gray-700 font-medium">Category</span>
-                <span className="text-sm font-bold text-black text-right">
+             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <span style={{ fontSize: '14px', color: '#4b5563', fontWeight: '500' }}>Category</span>
+                <span style={{ fontSize: '14px', fontWeight: 'bold', color: '#000000', textAlign: 'right' }}>
                   {(() => {
                     try {
                       const parsed = JSON.parse(tx.payment_method || '{}')
@@ -178,13 +225,13 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
                   })()}
                 </span>
              </div>
-             <div className="flex justify-between items-start">
-                <span className="text-sm text-gray-700 font-medium">Account</span>
-                <span className="text-sm font-bold text-black text-right">{tx.wallet?.name}</span>
+             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <span style={{ fontSize: '14px', color: '#4b5563', fontWeight: '500' }}>Account</span>
+                <span style={{ fontSize: '14px', fontWeight: 'bold', color: '#000000', textAlign: 'right' }}>{tx.wallet?.name}</span>
              </div>
-             <div className="flex justify-between items-start">
-                <span className="text-sm text-gray-700 font-medium">Ref ID</span>
-                <span className="text-sm font-bold text-black text-right uppercase tracking-wider">{tx.reference_id || tx.id.slice(0, 8)}</span>
+             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <span style={{ fontSize: '14px', color: '#4b5563', fontWeight: '500' }}>Ref ID</span>
+                <span style={{ fontSize: '14px', fontWeight: 'bold', color: '#000000', textAlign: 'right', textTransform: 'uppercase', letterSpacing: '0.025em' }}>{tx.reference_id || tx.id.slice(0, 8)}</span>
              </div>
           </div>
        </div>
