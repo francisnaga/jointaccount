@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { Plus, ShoppingCart, Zap, DollarSign, Coffee, Briefcase, Utensils, WalletCards, Sparkles } from 'lucide-react'
+import { Plus, ShoppingCart, Zap, DollarSign, Coffee, Briefcase, Utensils, WalletCards, Sparkles, ShieldCheck, Bell, Users } from 'lucide-react'
 import { cookies } from 'next/headers'
 import { BalanceCard } from '@/components/BalanceCard'
 import { formatCurrency } from '@/lib/utils'
@@ -60,8 +60,32 @@ export default async function DashboardPage() {
       {/* Total Balance Hero */}
       <BalanceCard balance={computedBalance} walletId={wallet.id} isAdmin={isAdmin} />
 
+      {/* Admin Quick Actions Banner */}
+      {isAdmin && (
+        <div className="bg-card border border-border rounded-3xl p-4 shadow-sm">
+          <div className="flex items-center gap-2 mb-3">
+            <ShieldCheck className="w-4 h-4 text-primary" />
+            <span className="text-xs font-bold text-primary uppercase tracking-widest">Admin Tools</span>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            <Link href="/admin/notifications" className="flex flex-col items-center justify-center gap-2 p-3 bg-primary/5 hover:bg-primary/10 rounded-2xl border border-primary/10 transition-colors text-center">
+              <Bell className="w-5 h-5 text-primary" />
+              <span className="text-[10px] font-bold text-foreground uppercase tracking-widest leading-tight">Send Alert</span>
+            </Link>
+            <Link href="/admin/users" className="flex flex-col items-center justify-center gap-2 p-3 bg-primary/5 hover:bg-primary/10 rounded-2xl border border-primary/10 transition-colors text-center">
+              <Users className="w-5 h-5 text-primary" />
+              <span className="text-[10px] font-bold text-foreground uppercase tracking-widest leading-tight">Clients</span>
+            </Link>
+            <Link href="/admin/dashboard" className="flex flex-col items-center justify-center gap-2 p-3 bg-primary/5 hover:bg-primary/10 rounded-2xl border border-primary/10 transition-colors text-center">
+              <ShieldCheck className="w-5 h-5 text-primary" />
+              <span className="text-[10px] font-bold text-foreground uppercase tracking-widest leading-tight">Admin</span>
+            </Link>
+          </div>
+        </div>
+      )}
+
       {/* Recent Transactions */}
-      <div className="mt-8">
+      <div className="mt-2">
         <div className="flex items-center justify-between mb-4">
            <h3 className="text-sm font-bold text-foreground">Recent Transactions</h3>
            <Link href="/dashboard/transactions" className="text-xs font-bold text-primary hover:underline">
