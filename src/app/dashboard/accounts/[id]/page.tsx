@@ -322,8 +322,9 @@ export default function AccountManagementPage({ params }: { params: Promise<{ id
                               })()}
                             </span>
                          </div>
-                         <span className={`font-bold text-sm ${tx.type==='credit'?'text-[#10B981]':''}`}>
-                            {tx.type==='credit'?'+':'-'}{formatCurrency(Math.abs(tx.amount))}
+                         <span className={`font-bold text-sm inline-flex items-baseline gap-1 whitespace-nowrap ${tx.type==='credit' ? 'text-[#10B981]' : 'text-rose-600'}`}>
+                            <span>{tx.type==='credit' ? '+' : '-'}</span>
+                            <span>{formatCurrency(Math.abs(tx.amount))}</span>
                          </span>
                       </div>
                       <div className="flex items-center justify-end gap-2 border-t border-border pt-3">

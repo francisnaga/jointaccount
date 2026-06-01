@@ -50,7 +50,7 @@ export default async function TransactionDetailsPage({
 
        {/* Header / Main Details */}
        <div className="flex items-center gap-4 mb-8">
-          <div className={`w-16 h-16 rounded-full flex items-center justify-center ${isCredit ? 'bg-[#10B981]/10 text-[#10B981]' : 'bg-primary/10 text-primary'}`}>
+          <div className={`w-16 h-16 rounded-full flex items-center justify-center ${isCredit ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
              {isCredit ? <DollarSign className="w-8 h-8" /> : <ShoppingCart className="w-8 h-8" />}
           </div>
           <div>
@@ -70,10 +70,10 @@ export default async function TransactionDetailsPage({
 
        {/* Big Amount */}
        <div className="flex flex-col items-center justify-center mb-8">
-          <h2 className={`text-4xl font-bold mb-3 ${isCredit ? 'text-[#10B981]' : 'text-foreground'}`}>
+          <h2 className={`text-4xl font-bold mb-3 ${isCredit ? 'text-emerald-700' : 'text-rose-700'}`}>
              {isCredit ? '+' : '-'}{formatCurrency(Math.abs(tx.amount))}
           </h2>
-          <div className="px-3 py-1 bg-[#10B981]/10 text-[#10B981] text-xs font-bold uppercase tracking-wider rounded-full">
+          <div className="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-semibold uppercase tracking-[0.2em] rounded-full">
              {tx.status}
           </div>
        </div>
@@ -118,7 +118,7 @@ export default async function TransactionDetailsPage({
           </Link>
           
           {isAdmin && (
-            <Link href={`/dashboard/transactions/${txId}/edit`} className="w-full block py-4 bg-primary text-primary-foreground rounded-2xl font-bold text-center shadow-lg hover:-translate-y-0.5 hover:shadow-xl transition-all">
+            <Link href={`/dashboard/transactions/${txId}/edit`} className="w-full block py-4 bg-slate-900 text-white rounded-2xl font-bold text-center shadow-lg hover:-translate-y-0.5 hover:shadow-xl transition-all">
                Edit Transaction
             </Link>
           )}

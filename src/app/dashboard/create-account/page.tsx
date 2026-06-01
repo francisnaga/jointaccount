@@ -26,8 +26,16 @@ export default function CreateAccountPage() {
       setError('You must agree to the Terms & Conditions')
       return
     }
+
     setLoading(true)
     setError(null)
+
+    if (partnerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(partnerEmail)) {
+      setError('Please enter a valid partner email address.')
+      setLoading(false)
+      return
+    }
+
     try {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) throw new Error('Not authenticated')
@@ -53,9 +61,9 @@ export default function CreateAccountPage() {
       }
 
       setStep(4) // Success
-      router.refresh()
-    } catch (err: any) {
-      setError(err.message)
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err)
+      setError(message || 'Something went wrong while creating the joint account.')
     } finally {
       setLoading(false)
     }
@@ -76,7 +84,7 @@ export default function CreateAccountPage() {
         <div className="w-10" />
       </div>
 
-      <div className="max-w-[400px] mx-auto px-4">
+      <div className="max-w-100 mx-auto px-4">
         {error && (
           <div className="p-4 mb-6 bg-destructive/10 border border-destructive/20 rounded-2xl text-destructive text-sm font-bold flex items-center gap-2">
              <HelpCircle className="w-5 h-5" />
@@ -87,7 +95,7 @@ export default function CreateAccountPage() {
         {/* STEP 1: Details */}
         {step === 1 && (
           <div className="animate-in fade-in slide-in-from-bottom-4">
-            <h1 className="text-3xl font-bold text-foreground tracking-tight mb-2">Let's create your joint account</h1>
+            <h1 className="text-3xl font-bold text-foreground tracking-tight mb-2">Let&apos;s create your joint account</h1>
             <p className="text-muted-foreground mb-8 text-sm">Set up your shared financial space.</p>
 
             <div className="space-y-6">
@@ -119,6 +127,7 @@ export default function CreateAccountPage() {
               </div>
 
               <button
+                type="button"
                 disabled={!accountName}
                 onClick={() => setStep(2)}
                 className="w-full py-4 bg-primary text-primary-foreground rounded-full font-bold disabled:opacity-50 mt-8"
@@ -166,6 +175,7 @@ export default function CreateAccountPage() {
               </div>
 
               <button
+                type="button"
                 disabled={!partnerEmail}
                 onClick={() => setStep(3)}
                 className="w-full py-4 bg-primary text-primary-foreground rounded-full font-bold disabled:opacity-50 mt-8"
@@ -218,6 +228,7 @@ export default function CreateAccountPage() {
               </label>
 
               <button
+                type="button"
                 disabled={loading || !agreed}
                 onClick={handleCreateAccount}
                 className="w-full py-4 bg-primary text-primary-foreground rounded-full font-bold disabled:opacity-50 mt-8 flex justify-center items-center gap-2"
@@ -248,7 +259,7 @@ export default function CreateAccountPage() {
                 </div>
                 {tempPassword && (
                   <div className="pt-4 border-t border-border mt-4">
-                    <p className="text-xs text-primary font-bold uppercase tracking-wider mb-1">Partner's Temp Password</p>
+                    <p className="text-xs text-primary font-bold uppercase tracking-wider mb-1">Partner&apos;s Temp Password</p>
                     <p className="font-mono text-foreground font-medium">{tempPassword}</p>
                     <p className="text-xs text-muted-foreground mt-1">Share this securely with {partnerEmail}. They can log in immediately.</p>
                   </div>

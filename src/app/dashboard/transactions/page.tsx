@@ -40,11 +40,11 @@ export default async function TransactionsPage({
   if (!walletId) {
     return (
        <div className="flex flex-col items-center justify-center h-[60vh] text-center px-4 animate-in fade-in slide-in-from-bottom-4">
-         <div className="w-20 h-20 bg-primary/5 rounded-full flex items-center justify-center text-primary mb-6 ring-8 ring-primary/5">
+         <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center text-slate-700 mb-6 ring-8 ring-slate-200">
             <WalletCards className="w-10 h-10" />
          </div>
          <h2 className="text-2xl font-bold mb-3 tracking-tight text-foreground">No Portfolios Found</h2>
-         <p className="text-muted-foreground max-w-[260px] text-sm leading-relaxed">You don't have access to any joint accounts yet.</p>
+         <p className="text-muted-foreground max-w-65 text-sm leading-relaxed">You don&apos;t have access to any joint accounts yet.</p>
        </div>
     )
   }
@@ -82,19 +82,19 @@ export default async function TransactionsPage({
       <div className="flex bg-card border border-border p-1 rounded-full shadow-sm">
          <Link 
            href="/dashboard/transactions?tab=all" 
-           className={`flex-1 text-center py-2 text-sm font-bold rounded-full transition-all duration-300 ${tab === 'all' ? 'bg-primary text-primary-foreground shadow-md' : 'text-muted-foreground hover:text-foreground'}`}
+           className={`flex-1 text-center py-2 text-sm font-bold rounded-full transition-all duration-300 ${tab === 'all' ? 'bg-slate-950 text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
          >
            All
          </Link>
          <Link 
            href="/dashboard/transactions?tab=in" 
-           className={`flex-1 text-center py-2 text-sm font-bold rounded-full transition-all duration-300 ${tab === 'in' ? 'bg-primary text-primary-foreground shadow-md' : 'text-muted-foreground hover:text-foreground'}`}
+           className={`flex-1 text-center py-2 text-sm font-bold rounded-full transition-all duration-300 ${tab === 'in' ? 'bg-slate-950 text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
          >
            Money In
          </Link>
          <Link 
            href="/dashboard/transactions?tab=out" 
-           className={`flex-1 text-center py-2 text-sm font-bold rounded-full transition-all duration-300 ${tab === 'out' ? 'bg-primary text-primary-foreground shadow-md' : 'text-muted-foreground hover:text-foreground'}`}
+           className={`flex-1 text-center py-2 text-sm font-bold rounded-full transition-all duration-300 ${tab === 'out' ? 'bg-slate-950 text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
          >
            Money Out
          </Link>
@@ -107,7 +107,7 @@ export default async function TransactionsPage({
                   <Ghost className="w-8 h-8 opacity-70" />
                </div>
                <h3 className="font-bold text-xl mb-2 text-foreground">No Transactions Yet</h3>
-               <p className="text-sm text-muted-foreground max-w-[220px] leading-relaxed">It looks a little empty in here. Your activity will appear once you make your first move.</p>
+               <p className="text-sm text-muted-foreground max-w-55 leading-relaxed">It looks a little empty in here. Your activity will appear once you make your first move.</p>
             </div>
          ) : (
            Object.entries(displayGroups).map(([month, txs]) => (
@@ -131,9 +131,9 @@ export default async function TransactionsPage({
                        const dateStr = new Date(tx.transaction_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })
 
                        return (
-                          <Link href={`/dashboard/transactions/${tx.id}`} key={tx.id} className="bg-card border border-border rounded-2xl p-4 flex items-center justify-between group hover:border-primary/50 transition-colors">
+                          <Link href={`/dashboard/transactions/${tx.id}`} key={tx.id} className="bg-card border border-border rounded-2xl p-4 flex items-center justify-between group hover:border-slate-300 transition-all shadow-sm hover:shadow-md">
                              <div className="flex items-center gap-4">
-                                <div className={`w-12 h-12 rounded-full flex items-center justify-center ${isCredit ? 'bg-[#10B981]/10 text-[#10B981]' : 'bg-primary/10 text-primary'}`}>
+                                <div className={`w-12 h-12 rounded-full flex items-center justify-center ${isCredit ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
                                    {Icon}
                                 </div>
                                 <div>
@@ -141,8 +141,9 @@ export default async function TransactionsPage({
                                    <p className="text-xs text-muted-foreground">{dateStr}</p>
                                 </div>
                              </div>
-                             <span className={`font-bold text-sm ${isCredit ? 'text-[#10B981]' : 'text-foreground'}`}>
-                                {isCredit ? '+' : '-'}{formatCurrency(Math.abs(tx.amount))}
+                             <span className={`font-bold text-sm inline-flex items-baseline gap-1 whitespace-nowrap ${isCredit ? 'text-emerald-700' : 'text-rose-700'}`}>
+                                <span>{isCredit ? '+' : '-'}</span>
+                                <span>{formatCurrency(Math.abs(tx.amount))}</span>
                              </span>
                           </Link>
                        )
