@@ -83,6 +83,7 @@ export default async function AdminLayout({
           <MobileLink href="/admin/dashboard" icon={<LayoutDashboard />} label="Stats" />
           <MobileLink href="/admin/wallets" icon={<CreditCard />} label="Accounts" />
           <MobileLink href="/admin/users" icon={<Users />} label="Clients" />
+          <MobileLink href="/admin/notifications" icon={<Bell />} label="Alerts" />
           <MobileLink href="/dashboard" icon={<ArrowLeft />} label="Portal" />
       </nav>
     </div>
