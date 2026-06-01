@@ -2,6 +2,7 @@ import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { ChevronLeft, ShoppingCart, Zap, DollarSign, Coffee, Utensils, Briefcase } from 'lucide-react'
+import { formatCurrency } from '@/lib/utils'
 
 const CategoryIcons: Record<string, React.ReactNode> = {
   'Groceries': <ShoppingCart className="w-6 h-6" />,
@@ -70,7 +71,7 @@ export default async function TransactionDetailsPage({
        {/* Big Amount */}
        <div className="flex flex-col items-center justify-center mb-8">
           <h2 className={`text-4xl font-bold mb-3 ${isCredit ? 'text-[#10B981]' : 'text-foreground'}`}>
-             {isCredit ? '+' : '-'}${Math.abs(Number(tx.amount)).toFixed(2)}
+             {isCredit ? '+' : '-'}{formatCurrency(Math.abs(tx.amount))}
           </h2>
           <div className="px-3 py-1 bg-[#10B981]/10 text-[#10B981] text-xs font-bold uppercase tracking-wider rounded-full">
              {tx.status}

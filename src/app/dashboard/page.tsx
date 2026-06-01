@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Plus, ArrowRight, ShoppingCart, Zap, DollarSign, Coffee, Briefcase, Utensils, WalletCards, Sparkles } from 'lucide-react'
 import { cookies } from 'next/headers'
 import { BalanceCard } from '@/components/BalanceCard'
+import { formatCurrency } from '@/lib/utils'
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -51,10 +52,6 @@ export default async function DashboardPage() {
         )}
       </div>
     )
-  }
-
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount)
   }
 
   return (
@@ -117,7 +114,7 @@ export default async function DashboardPage() {
                           </div>
                        </div>
                        <span className={`font-bold text-sm ${isCredit ? 'text-[#10B981]' : 'text-foreground'}`}>
-                          {isCredit ? '+' : '-'}${Math.abs(Number(tx.amount)).toFixed(2)}
+                          {isCredit ? '+' : '-'}{formatCurrency(Math.abs(tx.amount))}
                        </span>
                     </Link>
                  )

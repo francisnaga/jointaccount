@@ -60,17 +60,17 @@ export default function RootLayout({
           <script
             dangerouslySetInnerHTML={{
               __html: `
-                if ('serviceWorker' in navigator) {
-                  window.addEventListener('load', function() {
-                    navigator.serviceWorker.register('/sw.js').then(
-                      function(registration) {
-                        console.log('ServiceWorker registration successful');
-                      },
-                      function(err) {
-                        console.log('ServiceWorker registration failed: ', err);
-                      }
-                    );
-                  });
+                if ('serviceWorker' in navigator && window.isSecureContext) {
+                  window.addEventListener('load', async function() {
+                    try {
+                      await navigator.serviceWorker.register('/sw.js')
+                      console.log('ServiceWorker registration successful')
+                    } catch (err) {
+                      console.warn('ServiceWorker registration failed; push notifications will be disabled.', err)
+                    }
+                  })
+                } else {
+                  console.warn('Service worker/push is unavailable in this browser or context.')
                 }
               `,
             }}
