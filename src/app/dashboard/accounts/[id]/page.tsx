@@ -101,6 +101,9 @@ export default function AccountManagementPage({ params }: { params: Promise<{ id
     setInviteSuccess(null)
     try {
       const result = await inviteUserToWallet(inviteEmail, walletId)
+      if (result.error) {
+         throw new Error(result.error)
+      }
       if (result.isNewUser) {
         setInviteSuccess(`Invited! Temp password for ${inviteEmail}: ${result.tempPassword}`)
       } else {

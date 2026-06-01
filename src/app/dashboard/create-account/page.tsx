@@ -55,6 +55,9 @@ export default function CreateAccountPage() {
       // 3. Invite Partner
       if (partnerEmail) {
         const inviteRes = await inviteUserToWallet(partnerEmail, wallet.id)
+        if (inviteRes.error) {
+           throw new Error(inviteRes.error)
+        }
         if (inviteRes.isNewUser && inviteRes.tempPassword) {
            setTempPassword(inviteRes.tempPassword)
         }
