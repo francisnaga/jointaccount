@@ -50,7 +50,7 @@ export default function ProfilePage() {
 
   return (
     <div className="flex flex-col animate-in fade-in slide-in-from-bottom-4 space-y-6 pb-20">
-       <h1 className="font-bold text-foreground text-2xl mb-2">Profile</h1>
+       <h1 className="font-bold text-foreground text-2xl mb-2">Settings</h1>
 
        <div className="space-y-4">
           

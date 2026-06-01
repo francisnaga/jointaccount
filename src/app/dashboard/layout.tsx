@@ -87,7 +87,7 @@ export default async function DashboardLayout({
           <MobileLink href="/dashboard" icon={<Home className="w-6 h-6" />} label="Home" />
           <MobileLink href="/dashboard/transactions" icon={<Activity className="w-6 h-6" />} label="Transactions" />
           {isAdmin && <MobileLink href="/dashboard/accounts" icon={<Briefcase className="w-6 h-6" />} label="Joint Accounts" />}
-          <MobileLink href="/dashboard/profile" icon={<MoreHorizontal className="w-6 h-6" />} label="Profile" />
+          <MobileLink href="/dashboard/profile" icon={<MoreHorizontal className="w-6 h-6" />} label="More" />
       </nav>
     </div>
   )
