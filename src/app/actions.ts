@@ -7,7 +7,7 @@ export async function inviteUserToWallet(email: string, walletId: string) {
   // 1. Verify caller is Admin
   const supabaseServer = await createServerClient()
   const { data: { user: adminUser } } = await supabaseServer.auth.getUser()
-  if (!adminUser) throw new Error('Unauthorized')
+  if (!adminUser) return { error: 'Unauthorized' }
 
   const { data: profile } = await supabaseServer
     .from('profiles')
@@ -16,7 +16,7 @@ export async function inviteUserToWallet(email: string, walletId: string) {
     .single()
 
   if (profile?.role !== 'admin') {
-    throw new Error('Only administrators can invite users.')
+    return { error: 'Only administrators can invite users.' }
   }
 
   // 2. Setup Admin client to bypass broken email links
@@ -42,7 +42,7 @@ export async function inviteUserToWallet(email: string, walletId: string) {
     })
 
     if (signUpError) {
-      throw new Error('Failed to create account for invited user: ' + signUpError.message)
+      return { error: 'Failed to create account for invited user: ' + signUpError.message }
     }
     
     targetUserId = signUpData.user.id
@@ -50,7 +50,7 @@ export async function inviteUserToWallet(email: string, walletId: string) {
   }
 
   if (!targetUserId) {
-     throw new Error('Could not resolve user ID for the invitation.')
+     return { error: 'Could not resolve user ID for the invitation.' }
   }
 
   // Explicitly update the profiles table with the email since the trigger might not have done it
@@ -65,7 +65,7 @@ export async function inviteUserToWallet(email: string, walletId: string) {
     }, { onConflict: 'wallet_id,user_id' })
 
   if (memberError) {
-    throw new Error('Failed to add user to joint account: ' + memberError.message)
+    return { error: 'Failed to add user to joint account: ' + memberError.message }
   }
 
   return { 
@@ -119,7 +119,7 @@ export async function resetUserPassword(userId: string) {
 export async function promoteToAdmin(userId: string) {
   const supabaseServer = await createServerClient()
   const { data: { user: adminUser } } = await supabaseServer.auth.getUser()
-  if (!adminUser) throw new Error('Unauthorized')
+  if (!adminUser) return { error: 'Unauthorized' }
 
   const { data: profile } = await supabaseServer
     .from('profiles')
@@ -128,7 +128,7 @@ export async function promoteToAdmin(userId: string) {
     .single()
 
   if (profile?.role !== 'admin') {
-    throw new Error('Only administrators can promote other users.')
+    return { error: 'Only administrators can promote other users.' }
   }
 
   // Use service role to update the profile role
@@ -139,8 +139,8 @@ export async function promoteToAdmin(userId: string) {
   const { error } = await supabaseAdmin.from('profiles').update({ role: 'admin' }).eq('id', userId)
 
   if (error) {
-    throw new Error('Failed to promote user: ' + error.message)
+    return { error: 'Failed to promote user: ' + error.message }
   }
 
-  return true
+  return { success: true }
 }
