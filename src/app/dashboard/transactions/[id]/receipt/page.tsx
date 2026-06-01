@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
 import { ChevronLeft, Download, Loader2, CheckCircle2, FileDown, Image } from 'lucide-react'
+import { formatCurrency } from '@/lib/utils'
 import Link from 'next/link'
 import { use } from 'react'
 import html2canvas from 'html2canvas'
@@ -77,9 +78,15 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
         unit: 'mm',
         format: 'a4',
       })
-      const imgWidth = 190
-      const imgHeight = (canvas.height * imgWidth) / canvas.width
-      pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight)
+      const pageHeight = pdf.internal.pageSize.getHeight()
+      const margin = 10
+      let imgWidth = 190
+      let imgHeight = (canvas.height * imgWidth) / canvas.width
+      if (imgHeight > pageHeight - margin * 2) {
+        imgHeight = pageHeight - margin * 2
+        imgWidth = (canvas.width * imgHeight) / canvas.height
+      }
+      pdf.addImage(imgData, 'PNG', margin, margin, imgWidth, imgHeight)
       pdf.save(`receipt-${tx.id.slice(0, 8)}.pdf`)
       alert('Receipt downloaded successfully!')
     } catch (error) {
@@ -160,21 +167,22 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
             top: 0,
             left: 0,
             right: 0,
-            height: '8px',
-            backgroundColor: '#2563eb',
+            height: '6px',
+            backgroundColor: '#e5e7eb',
           }}></div>
           
           <div style={{ textAlign: 'center', marginBottom: '32px', marginTop: '16px' }}>
              <div style={{
                width: '64px',
                height: '64px',
-               backgroundColor: '#dcfce7',
-               color: '#16a34a',
+               backgroundColor: '#f3f4f6',
+               color: '#111827',
                borderRadius: '9999px',
                display: 'flex',
                alignItems: 'center',
                justifyContent: 'center',
                margin: '0 auto 16px auto',
+               boxShadow: '0 6px 18px rgba(15, 23, 42, 0.08)',
              }}>
                 <CheckCircle2 style={{ width: '32px', height: '32px' }} />
              </div>
@@ -194,7 +202,7 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
                fontWeight: 'bold',
                color: isCredit ? '#16a34a' : '#000000',
              }}>
-                 ${Math.abs(Number(tx.amount)).toFixed(2)}
+                 {formatCurrency(Math.abs(tx.amount))}
              </h3>
           </div>
 
@@ -231,7 +239,7 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
              </div>
              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <span style={{ fontSize: '14px', color: '#4b5563', fontWeight: '500' }}>Ref ID</span>
-                <span style={{ fontSize: '14px', fontWeight: 'bold', color: '#000000', textAlign: 'right', textTransform: 'uppercase', letterSpacing: '0.025em' }}>{tx.reference_id || tx.id.slice(0, 8)}</span>
+                <span style={{ fontSize: '14px', fontWeight: 'bold', color: '#000000', textAlign: 'right', textTransform: 'uppercase', letterSpacing: '0.025em', maxWidth: '100%', overflowWrap: 'anywhere', wordBreak: 'break-word', minWidth: 0 }}>{tx.reference_id || tx.id.slice(0, 8)}</span>
              </div>
           </div>
        </div>

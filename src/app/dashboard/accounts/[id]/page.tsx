@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
 import { ChevronLeft, Loader2, Users, FileText, Settings, Trash2, ShieldCheck, Mail, ArrowRight, Save, ReceiptText, KeyRound } from 'lucide-react'
 import Link from 'next/link'
+import { formatCurrency } from '@/lib/utils'
 import { use } from 'react'
 import { inviteUserToWallet, resetUserPassword } from '@/app/actions'
 
@@ -219,7 +220,7 @@ export default function AccountManagementPage({ params }: { params: Promise<{ id
                    </div>
                    <div className="text-right">
                       <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold mb-1">Balance</p>
-                      <p className="font-bold text-foreground text-lg">${computedBalance.toFixed(2)}</p>
+                      <p className="font-bold text-foreground text-lg">{formatCurrency(computedBalance)}</p>
                    </div>
                 </div>
              )}
@@ -322,7 +323,7 @@ export default function AccountManagementPage({ params }: { params: Promise<{ id
                             </span>
                          </div>
                          <span className={`font-bold text-sm ${tx.type==='credit'?'text-[#10B981]':''}`}>
-                            {tx.type==='credit'?'+':'-'}${Math.abs(tx.amount).toFixed(2)}
+                            {tx.type==='credit'?'+':'-'}{formatCurrency(Math.abs(tx.amount))}
                          </span>
                       </div>
                       <div className="flex items-center justify-end gap-2 border-t border-border pt-3">

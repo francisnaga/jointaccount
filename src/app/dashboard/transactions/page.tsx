@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { cookies } from 'next/headers'
 import { ShoppingCart, Zap, DollarSign, Coffee, Utensils, Briefcase, WalletCards, Ghost } from 'lucide-react'
+import { formatCurrency } from '@/lib/utils'
 
 // Define category icons
 export const CategoryIcons: Record<string, React.ReactNode> = {
@@ -141,7 +142,7 @@ export default async function TransactionsPage({
                                 </div>
                              </div>
                              <span className={`font-bold text-sm ${isCredit ? 'text-[#10B981]' : 'text-foreground'}`}>
-                                {isCredit ? '+' : '-'}${Math.abs(Number(tx.amount)).toFixed(2)}
+                                {isCredit ? '+' : '-'}{formatCurrency(Math.abs(tx.amount))}
                              </span>
                           </Link>
                        )

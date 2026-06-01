@@ -26,12 +26,18 @@ export function PushPermissionBanner() {
   }, [])
 
   const subscribeToPush = async () => {
-    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !window.isSecureContext) {
+      console.warn('Push notifications are not supported in this browser or secure context.')
+      return
+    }
 
     try {
       const registration = await navigator.serviceWorker.ready
       const publicVapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY
-      if (!publicVapidKey) return
+      if (!publicVapidKey) {
+        console.warn('Missing NEXT_PUBLIC_VAPID_PUBLIC_KEY; push subscription aborted.')
+        return
+      }
 
       const subscription = await registration.pushManager.subscribe({
         userVisibleOnly: true,
