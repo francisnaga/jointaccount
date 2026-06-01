@@ -14,12 +14,21 @@ export default function ProfilePage() {
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   const [notificationsEnabled, setNotificationsEnabled] = useState(false)
+  const [isAdmin, setIsAdmin] = useState(false)
 
   useEffect(() => {
     setMounted(true)
     if (typeof window !== 'undefined' && 'Notification' in window) {
       setNotificationsEnabled(Notification.permission === 'granted')
     }
+    async function checkRole() {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (user) {
+        const { data } = await supabase.from('profiles').select('role').eq('id', user.id).single()
+        if (data?.role === 'admin') setIsAdmin(true)
+      }
+    }
+    checkRole()
   }, [])
 
   const toggleNotifications = async () => {
@@ -51,6 +60,16 @@ export default function ProfilePage() {
   return (
     <div className="flex flex-col animate-in fade-in slide-in-from-bottom-4 space-y-6 pb-20">
        <h1 className="font-bold text-foreground text-2xl mb-2">Settings</h1>
+
+       {isAdmin && (
+         <Link href="/admin/dashboard" className="w-full flex items-center justify-between p-4 bg-primary/10 border border-primary/20 rounded-2xl group hover:bg-primary/20 transition-colors">
+            <div className="flex flex-col">
+               <span className="font-bold text-sm text-primary uppercase tracking-widest">Admin Portal</span>
+               <span className="text-xs text-muted-foreground mt-1">Manage users, accounts, and send announcements</span>
+            </div>
+            <ChevronRight className="w-5 h-5 text-primary" />
+         </Link>
+       )}
 
        <div className="space-y-4">
           
