@@ -98,7 +98,7 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
     }
   }
 
-  if (loading) return <div className="flex justify-center p-20"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
+  if (loading) return <div className="flex justify-center p-20"><Loader2 className="w-8 h-8 animate-spin text-slate-700" /></div>
   if (!tx) return <div className="p-8 text-center text-destructive">Transaction not found.</div>
 
   const isCredit = tx.type === 'credit'
@@ -119,7 +119,7 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
              <button 
                onClick={() => setShowDownloadOptions(!showDownloadOptions)}
                disabled={downloading}
-               className="w-10 h-10 flex items-center justify-center bg-primary/10 text-primary rounded-xl hover:bg-primary/20 transition-colors disabled:opacity-50"
+               className="w-10 h-10 flex items-center justify-center bg-slate-100 text-slate-900 rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-50"
              >
                 {downloading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Download className="w-5 h-5" />}
              </button>
@@ -194,7 +194,7 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
             textAlign: 'center',
             marginBottom: '40px',
             paddingBottom: '32px',
-            borderBottom: '2px dashed #d1d5db',
+            borderBottom: '1px solid #e5e7eb',
           }}>
              <p style={{ fontSize: '14px', fontWeight: '600', color: '#4b5563', textTransform: 'uppercase', letterSpacing: '0.025em', marginBottom: '8px' }}>Amount</p>
              <h3 style={{

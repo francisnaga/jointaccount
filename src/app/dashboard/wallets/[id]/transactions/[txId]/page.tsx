@@ -49,9 +49,12 @@ export default async function TransactionReceiptPage({
 
             {/* Main Stats */}
             <div className="text-center">
-                <p className={`text-6xl font-bold tracking-tight tabular-nums ${isCredit ? 'text-primary' : 'text-foreground'}`}>
-                    {isCredit ? '+' : '-'}${Number(tx.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                </p>
+                <p className={`text-6xl font-bold tracking-tight tabular-nums ${isCredit ? 'text-primary' : 'text-rose-600'}`}>
+                <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+                    <span>{isCredit ? '+' : '-'}</span>
+                    <span>${Number(tx.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+                </span>
+            </p>
                 <div className="flex items-center justify-center gap-3 mt-6">
                     <span className={`px-4 py-2 rounded-lg text-[9px] font-bold uppercase tracking-widest border ${isCredit ? 'bg-primary/10 border-primary/20 text-primary' : 'bg-secondary border-border text-muted-foreground'}`}>
                         {tx.type} Movement

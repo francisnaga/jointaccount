@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { Plus, ArrowRight, ShoppingCart, Zap, DollarSign, Coffee, Briefcase, Utensils, WalletCards, Sparkles } from 'lucide-react'
+import { Plus, ShoppingCart, Zap, DollarSign, Coffee, Briefcase, Utensils, WalletCards, Sparkles } from 'lucide-react'
 import { cookies } from 'next/headers'
 import { BalanceCard } from '@/components/BalanceCard'
 import { formatCurrency } from '@/lib/utils'
@@ -26,7 +26,7 @@ export default async function DashboardPage() {
   const wallet = wallets?.find(w => w.id === activeWalletId) || wallets?.[0]
 
   let computedBalance = 0
-  let recentTransactions: any[] = []
+  let recentTransactions: Array<Record<string, unknown>> = []
 
   if (wallet) {
     const { data: txs } = await supabase.from('transactions').select('*').eq('wallet_id', wallet.id).order('transaction_date', { ascending: false })
@@ -43,7 +43,7 @@ export default async function DashboardPage() {
            <WalletCards className="w-10 h-10" />
         </div>
         <h2 className="text-2xl font-bold mb-3 tracking-tight text-foreground">No Portfolios Found</h2>
-        <p className="text-muted-foreground mb-8 max-w-[260px] text-sm leading-relaxed">You don't have access to any joint accounts yet. Create one to get started.</p>
+        <p className="text-muted-foreground mb-8 max-w-65 text-sm leading-relaxed">You don&apos;t have access to any joint accounts yet. Create one to get started.</p>
         {isAdmin && (
           <Link href="/dashboard/create-account" className="bg-primary text-primary-foreground px-8 py-3.5 rounded-full font-bold shadow-xl shadow-primary/20 hover:scale-105 transition-all flex items-center gap-2">
             <Plus className="w-5 h-5" />
@@ -75,8 +75,8 @@ export default async function DashboardPage() {
                  <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center text-muted-foreground mb-4">
                     <Sparkles className="w-6 h-6" />
                  </div>
-                 <h4 className="font-bold text-foreground text-sm mb-1">It's quiet in here</h4>
-                 <p className="text-xs text-muted-foreground max-w-[200px]">No recent transactions found. Let's make some moves.</p>
+                 <h4 className="font-bold text-foreground text-sm mb-1">It&apos;s quiet in here</h4>
+                 <p className="text-xs text-muted-foreground max-w-50">No recent transactions found. Let&apos;s make some moves.</p>
               </div>
            ) : (
               recentTransactions.map(tx => {
@@ -113,8 +113,9 @@ export default async function DashboardPage() {
                              <p className="text-xs text-muted-foreground">{dateStr}</p>
                           </div>
                        </div>
-                       <span className={`font-bold text-sm ${isCredit ? 'text-[#10B981]' : 'text-foreground'}`}>
-                          {isCredit ? '+' : '-'}{formatCurrency(Math.abs(tx.amount))}
+                       <span className={`font-bold text-sm inline-flex items-baseline gap-1 whitespace-nowrap ${isCredit ? 'text-[#10B981]' : 'text-rose-600'}`}>
+                          <span>{isCredit ? '+' : '-'}</span>
+                          <span>{formatCurrency(Math.abs(tx.amount))}</span>
                        </span>
                     </Link>
                  )
