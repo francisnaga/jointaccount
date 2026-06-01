@@ -24,7 +24,7 @@ export function BalanceCard({ balance, walletId, isAdmin }: { balance: number, w
   const shortId = walletId ? walletId.split('-')[0].toUpperCase() : 'UNKNOWN'
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(amount)
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount)
   }
 
   const handleCopy = () => {
@@ -91,7 +91,7 @@ export function BalanceCard({ balance, walletId, isAdmin }: { balance: number, w
                 </button>
              </div>
              <h1 className="text-4xl md:text-5xl font-black tracking-tight">
-                {hideBalance ? '₦ •••••' : formatCurrency(balance)}
+                {hideBalance ? '$ •••••' : formatCurrency(balance)}
              </h1>
           </div>
 

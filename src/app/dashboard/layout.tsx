@@ -60,8 +60,8 @@ export default async function DashboardLayout({
       <CookieSync activeWalletId={activeWallet?.id} />
       
       {/* Mobile Nav Top Bar (Screen 11 Style) */}
-      <div className="fixed top-0 left-0 right-0 h-16 pt-safe bg-background/80 backdrop-blur-md flex items-center justify-between px-4 md:px-6 z-50 border-b border-border">
-        <div className="flex-1">
+      <div className="fixed top-0 left-0 right-0 h-24 pt-safe bg-background/80 backdrop-blur-md flex items-center justify-between px-4 md:px-6 z-50 border-b border-border">
+        <div className="flex-1 min-w-0">
            {activeWallet ? (
               <WalletDropdown wallets={wallets || []} activeWallet={activeWallet} />
            ) : (
@@ -69,8 +69,8 @@ export default async function DashboardLayout({
            )}
         </div>
 
-        <div className="flex items-center gap-4 flex-shrink-0">
-            <Link href="/dashboard/notifications" className="w-10 h-10 flex items-center justify-center text-foreground hover:bg-primary/5 rounded-full transition-colors relative">
+        <div className="flex items-center gap-4 flex-shrink-0 ml-4">
+            <Link href="/dashboard/notifications" className="w-10 h-10 flex items-center justify-center text-foreground hover:bg-primary/5 rounded-full transition-colors relative flex-shrink-0">
                 <Bell className="w-5 h-5" />
                 {/* Red dot indicator */}
                 <span className="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full" />
@@ -78,7 +78,7 @@ export default async function DashboardLayout({
         </div>
       </div>
 
-      <main className="flex-1 p-4 md:p-8 lg:p-12 mt-16 max-w-lg mx-auto w-full relative">
+      <main className="flex-1 p-4 md:p-8 lg:p-12 mt-24 max-w-lg mx-auto w-full relative">
         {children}
       </main>
 
