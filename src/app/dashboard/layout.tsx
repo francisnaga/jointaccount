@@ -61,7 +61,7 @@ export default async function DashboardLayout({
       
       {/* Mobile Nav Top Bar (Screen 11 Style) */}
       <div className="fixed top-0 left-0 right-0 h-24 pt-safe bg-background/80 backdrop-blur-md flex items-center justify-between px-4 md:px-6 z-50 border-b border-border">
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 mt-2">
            {activeWallet ? (
               <WalletDropdown wallets={wallets || []} activeWallet={activeWallet} />
            ) : (
@@ -69,7 +69,7 @@ export default async function DashboardLayout({
            )}
         </div>
 
-        <div className="flex items-center gap-4 flex-shrink-0 ml-4">
+        <div className="flex items-center gap-4 flex-shrink-0 ml-4 mt-2">
             <Link href="/dashboard/notifications" className="w-10 h-10 flex items-center justify-center text-foreground hover:bg-primary/5 rounded-full transition-colors relative flex-shrink-0">
                 <Bell className="w-5 h-5" />
                 {/* Red dot indicator */}
