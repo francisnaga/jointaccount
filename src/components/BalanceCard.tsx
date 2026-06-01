@@ -65,12 +65,7 @@ export function BalanceCard({ balance, walletId, isAdmin }: { balance: number, w
   }, [])
 
   return (
-    <div className="relative overflow-hidden bg-[#0A0A0A] rounded-[2rem] p-6 shadow-2xl text-white">
-       {/* Abstract background elements */}
-       <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-[#1A1A1A] rounded-[3rem] rotate-12" />
-       <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-[#1F1F1F] rounded-[3rem] -rotate-12" />
-       <div className="absolute bottom-[20%] left-[10%] w-[40%] h-[40%] bg-[#141414] rounded-[2rem] rotate-45" />
-       
+    <div className="relative overflow-hidden bg-black rounded-[2rem] p-6 shadow-2xl text-white">
        {/* Content */}
        <div className="relative z-10 flex flex-col h-full min-h-[220px] justify-between">
           
