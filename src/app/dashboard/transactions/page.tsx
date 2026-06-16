@@ -7,12 +7,12 @@ import { formatCurrency } from '@/lib/utils'
 
 // Define category icons
 export const CategoryIcons: Record<string, React.ReactNode> = {
-  'Groceries': <ShoppingCart className="w-5 h-5" />,
-  'Utilities': <Zap className="w-5 h-5" />,
-  'Salary': <DollarSign className="w-5 h-5" />,
-  'Food & Dining': <Utensils className="w-5 h-5" />,
-  'Coffee': <Coffee className="w-5 h-5" />,
-  'General': <Briefcase className="w-5 h-5" />
+  'Groceries': <ShoppingCart className="w-4.5 h-4.5" />,
+  'Utilities': <Zap className="w-4.5 h-4.5" />,
+  'Salary': <DollarSign className="w-4.5 h-4.5" />,
+  'Food & Dining': <Utensils className="w-4.5 h-4.5" />,
+  'Coffee': <Coffee className="w-4.5 h-4.5" />,
+  'General': <Briefcase className="w-4.5 h-4.5" />,
 }
 
 export default async function TransactionsPage({
@@ -21,7 +21,9 @@ export default async function TransactionsPage({
   searchParams: Promise<{ tab?: string }>
 }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 
   const tab = (await searchParams).tab || 'all'
@@ -30,7 +32,10 @@ export default async function TransactionsPage({
   const cookieStore = await cookies()
   const activeWalletId = cookieStore.get('active_wallet_id')?.value
 
-  let walletQuery = supabase.from('wallets').select('id, wallet_members!inner(user_id)').eq('wallet_members.user_id', user.id)
+  let walletQuery = supabase
+    .from('wallets')
+    .select('id, wallet_members!inner(user_id)')
+    .eq('wallet_members.user_id', user.id)
   if (activeWalletId) {
     walletQuery = walletQuery.eq('id', activeWalletId)
   }
@@ -39,17 +44,19 @@ export default async function TransactionsPage({
 
   if (!walletId) {
     return (
-       <div className="flex flex-col items-center justify-center h-[60vh] text-center px-4 animate-in fade-in slide-in-from-bottom-4">
-         <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center text-slate-700 mb-6 ring-8 ring-slate-200">
-            <WalletCards className="w-10 h-10" />
-         </div>
-         <h2 className="text-2xl font-bold mb-3 tracking-tight text-foreground">No Portfolios Found</h2>
-         <p className="text-muted-foreground max-w-65 text-sm leading-relaxed">You don&apos;t have access to any joint accounts yet.</p>
-       </div>
+      <div className="flex flex-col items-center justify-center h-[60vh] text-center px-4 animate-in fade-in slide-in-from-bottom-4">
+        <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center text-muted-foreground mb-6">
+          <WalletCards className="w-10 h-10" />
+        </div>
+        <h2 className="text-2xl font-bold mb-3 tracking-tight text-foreground">No Accounts Found</h2>
+        <p className="text-muted-foreground max-w-xs text-sm leading-relaxed">
+          You don&apos;t have access to any joint accounts yet.
+        </p>
+      </div>
     )
   }
 
-  // Fetch transactions for active wallet
+  // Fetch transactions
   let txQuery = supabase
     .from('transactions')
     .select('*')
@@ -63,95 +70,138 @@ export default async function TransactionsPage({
 
   // Group by month
   const grouped: Record<string, typeof transactions> = {}
-  
   if (transactions) {
     transactions.forEach(tx => {
-       const date = new Date(tx.transaction_date)
-       const month = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
-       if (!grouped[month]) grouped[month] = []
-       grouped[month]!.push(tx)
+      const date = new Date(tx.transaction_date)
+      const month = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+      if (!grouped[month]) grouped[month] = []
+      grouped[month]!.push(tx)
     })
   }
 
-  // If no transactions, use empty groups. No mock data.
-  const displayGroups = grouped
-
   return (
-    <div className="flex flex-col space-y-6 animate-in fade-in slide-in-from-bottom-4 pb-24">
-      {/* Tabs */}
-      <div className="flex bg-card border border-border p-1 rounded-full shadow-sm">
-         <Link 
-           href="/dashboard/transactions?tab=all" 
-           className={`flex-1 text-center py-2 text-sm font-bold rounded-full transition-all duration-300 ${tab === 'all' ? 'bg-slate-950 text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
-         >
-           All
-         </Link>
-         <Link 
-           href="/dashboard/transactions?tab=in" 
-           className={`flex-1 text-center py-2 text-sm font-bold rounded-full transition-all duration-300 ${tab === 'in' ? 'bg-slate-950 text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
-         >
-           Money In
-         </Link>
-         <Link 
-           href="/dashboard/transactions?tab=out" 
-           className={`flex-1 text-center py-2 text-sm font-bold rounded-full transition-all duration-300 ${tab === 'out' ? 'bg-slate-950 text-white shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
-         >
-           Money Out
-         </Link>
+    <div className="flex flex-col space-y-6 animate-in fade-in slide-in-from-bottom-4">
+      {/* Page Header */}
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground font-heading">Transactions</h1>
+        <p className="text-sm text-muted-foreground mt-1">Your complete transaction history</p>
       </div>
 
-      <div className="space-y-8 mt-4">
-         {Object.keys(displayGroups).length === 0 ? (
-            <div className="flex flex-col items-center justify-center text-center p-10 bg-card border border-border rounded-3xl shadow-sm mt-8">
-               <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center text-muted-foreground mb-6">
-                  <Ghost className="w-8 h-8 opacity-70" />
-               </div>
-               <h3 className="font-bold text-xl mb-2 text-foreground">No Transactions Yet</h3>
-               <p className="text-sm text-muted-foreground max-w-55 leading-relaxed">It looks a little empty in here. Your activity will appear once you make your first move.</p>
-            </div>
-         ) : (
-           Object.entries(displayGroups).map(([month, txs]) => (
-              <div key={month}>
-                 <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4 ml-2">{month}</h3>
-                 <div className="space-y-3">
-                    {txs?.map(tx => {
-                       const isCredit = tx.type === 'credit'
-                       let txCat = 'General'
-                       let txSource = tx.source
-                       try {
-                         const parsed = JSON.parse(tx.source || '{}')
-                         if (parsed.name) {
-                           txSource = parsed.name
-                           txCat = parsed.category || 'General'
-                         }
-                       } catch {
-                         // Ignore, it's just a regular string source
-                       }
-                       const Icon = CategoryIcons[txCat] || <Briefcase className="w-5 h-5" />
-                       const dateStr = new Date(tx.transaction_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+      {/* Tabs */}
+      <div className="flex bg-muted/40 border border-border p-1 rounded-xl w-full md:w-64 shadow-sm">
+        <Link
+          href="/dashboard/transactions?tab=all"
+          className={`flex-1 text-center py-2 text-xs font-bold rounded-lg transition-all duration-200 ${
+            tab === 'all'
+              ? 'bg-foreground text-background shadow-sm'
+              : 'text-muted-foreground hover:text-foreground'
+          }`}
+        >
+          All
+        </Link>
+        <Link
+          href="/dashboard/transactions?tab=in"
+          className={`flex-1 text-center py-2 text-xs font-bold rounded-lg transition-all duration-200 ${
+            tab === 'in'
+              ? 'bg-foreground text-background shadow-sm'
+              : 'text-muted-foreground hover:text-foreground'
+          }`}
+        >
+          Money In
+        </Link>
+        <Link
+          href="/dashboard/transactions?tab=out"
+          className={`flex-1 text-center py-2 text-xs font-bold rounded-lg transition-all duration-200 ${
+            tab === 'out'
+              ? 'bg-foreground text-background shadow-sm'
+              : 'text-muted-foreground hover:text-foreground'
+          }`}
+        >
+          Money Out
+        </Link>
+      </div>
 
-                       return (
-                          <Link href={`/dashboard/transactions/${tx.id}`} key={tx.id} className="bg-card border border-border rounded-2xl p-4 flex items-center justify-between group hover:border-slate-300 transition-all shadow-sm hover:shadow-md">
-                             <div className="flex items-center gap-4">
-                                <div className={`w-12 h-12 rounded-full flex items-center justify-center ${isCredit ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
-                                   {Icon}
-                                </div>
-                                <div>
-                                   <p className="font-bold text-sm text-foreground">{txSource}</p>
-                                   <p className="text-xs text-muted-foreground">{dateStr}</p>
-                                </div>
-                             </div>
-                             <span className={`font-bold text-sm inline-flex items-baseline gap-1 whitespace-nowrap ${isCredit ? 'text-emerald-700' : 'text-rose-700'}`}>
-                                <span>{isCredit ? '+' : '-'}</span>
-                                <span>{formatCurrency(Math.abs(tx.amount))}</span>
-                             </span>
-                          </Link>
-                       )
-                    })}
-                 </div>
+      {/* Transaction List */}
+      <div className="space-y-8">
+        {Object.keys(grouped).length === 0 ? (
+          <div className="flex flex-col items-center justify-center text-center p-12 bg-card border border-border rounded-2xl mt-4">
+            <div className="w-14 h-14 bg-muted rounded-full flex items-center justify-center text-muted-foreground mb-5">
+              <Ghost className="w-7 h-7 opacity-60" />
+            </div>
+            <h3 className="font-bold text-lg mb-2 text-foreground">No Transactions Yet</h3>
+            <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
+              Your activity will appear once you make your first move.
+            </p>
+          </div>
+        ) : (
+          Object.entries(grouped).map(([month, txs]) => (
+            <div key={month}>
+              <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3 ml-1">
+                {month}
+              </h3>
+              <div className="bg-card border border-border rounded-2xl overflow-hidden divide-y divide-border shadow-sm">
+                {txs?.map(tx => {
+                  const isCredit = tx.type === 'credit'
+                  let txCat = 'General'
+                  let txSource = tx.source
+                  try {
+                    const parsed = JSON.parse(tx.source || '{}')
+                    if (parsed.name) {
+                      txSource = parsed.name
+                      txCat = parsed.category || 'General'
+                    }
+                  } catch {
+                    // plain string source
+                  }
+                  const Icon = CategoryIcons[txCat] || <Briefcase className="w-4.5 h-4.5" />
+                  const dateStr = new Date(tx.transaction_date).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })
+
+                  return (
+                    <Link
+                      href={`/dashboard/transactions/${tx.id}`}
+                      key={tx.id}
+                      className="flex items-center justify-between px-5 py-4 hover:bg-muted/30 transition-colors group"
+                    >
+                      <div className="flex items-center gap-4">
+                        <div
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                            isCredit
+                              ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
+                              : 'bg-rose-100 text-rose-700 dark:bg-rose-500/10 dark:text-rose-400'
+                          }`}
+                        >
+                          {Icon}
+                        </div>
+                        <div>
+                          <p className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
+                            {txSource}
+                          </p>
+                          <p className="text-xs text-muted-foreground mt-0.5">{dateStr}</p>
+                        </div>
+                      </div>
+                      <span
+                        className={`font-bold text-sm tabular-nums ${
+                          isCredit
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : 'text-rose-700 dark:text-rose-400'
+                        }`}
+                      >
+                        {isCredit ? '+' : '-'}
+                        {formatCurrency(Math.abs(tx.amount))}
+                      </span>
+                    </Link>
+                  )
+                })}
               </div>
-           ))
-         )}
+            </div>
+          ))
+        )}
       </div>
     </div>
   )

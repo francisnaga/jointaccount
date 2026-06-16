@@ -55,96 +55,153 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="flex flex-col space-y-8 animate-in fade-in slide-in-from-bottom-4">
-      
-      {/* Total Balance Hero */}
+    <div className="flex flex-col space-y-6 animate-in fade-in slide-in-from-bottom-4">
+
+      {/* Page heading */}
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground font-heading">Overview</h1>
+        <p className="text-sm text-muted-foreground mt-1">Your joint account at a glance</p>
+      </div>
+
+      {/* Balance card — full width */}
       <BalanceCard balance={computedBalance} walletId={wallet.id} isAdmin={isAdmin} />
 
-      {/* Admin Quick Actions Banner */}
-      {isAdmin && (
-        <div className="bg-card border border-border rounded-3xl p-4 shadow-sm">
-          <div className="flex items-center gap-2 mb-3">
-            <ShieldCheck className="w-4 h-4 text-primary" />
-            <span className="text-xs font-bold text-primary uppercase tracking-widest">Admin Tools</span>
-          </div>
-          <div className="grid grid-cols-3 gap-3">
-            <Link href="/admin/notifications" className="flex flex-col items-center justify-center gap-2 p-3 bg-primary/5 hover:bg-primary/10 rounded-2xl border border-primary/10 transition-colors text-center">
-              <Bell className="w-5 h-5 text-primary" />
-              <span className="text-[10px] font-bold text-foreground uppercase tracking-widest leading-tight">Send Alert</span>
-            </Link>
-            <Link href="/admin/users" className="flex flex-col items-center justify-center gap-2 p-3 bg-primary/5 hover:bg-primary/10 rounded-2xl border border-primary/10 transition-colors text-center">
-              <Users className="w-5 h-5 text-primary" />
-              <span className="text-[10px] font-bold text-foreground uppercase tracking-widest leading-tight">Clients</span>
-            </Link>
-            <Link href="/admin/dashboard" className="flex flex-col items-center justify-center gap-2 p-3 bg-primary/5 hover:bg-primary/10 rounded-2xl border border-primary/10 transition-colors text-center">
-              <ShieldCheck className="w-5 h-5 text-primary" />
-              <span className="text-[10px] font-bold text-foreground uppercase tracking-widest leading-tight">Admin</span>
-            </Link>
-          </div>
-        </div>
-      )}
+      {/* Two-column on desktop: transactions + admin panel */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
 
-      {/* Recent Transactions */}
-      <div className="mt-2">
-        <div className="flex items-center justify-between mb-4">
-           <h3 className="text-sm font-bold text-foreground">Recent Transactions</h3>
-           <Link href="/dashboard/transactions" className="text-xs font-bold text-primary hover:underline">
+        {/* Recent Transactions — takes 2/3 on desktop */}
+        <div className="md:col-span-2">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-sm font-bold text-foreground">Recent Transactions</h3>
+            <Link href="/dashboard/transactions" className="text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors">
               View All
-           </Link>
+            </Link>
+          </div>
+
+          {recentTransactions.length === 0 ? (
+            <div className="flex flex-col items-center justify-center text-center p-8 bg-card border border-border rounded-2xl">
+              <div className="w-11 h-11 bg-muted rounded-full flex items-center justify-center text-muted-foreground mb-4">
+                <Sparkles className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-foreground text-sm mb-1">It&apos;s quiet in here</h4>
+              <p className="text-xs text-muted-foreground max-w-xs">No recent transactions found. Let&apos;s make some moves.</p>
+            </div>
+          ) : (
+            <div className="bg-card border border-border rounded-2xl overflow-hidden divide-y divide-border shadow-sm">
+              {recentTransactions.map(tx => {
+                const isCredit = tx.type === 'credit'
+                const dateStr = new Date(tx.transaction_date).toLocaleDateString('en-US', {
+                  month: 'short', day: 'numeric', year: 'numeric',
+                  hour: '2-digit', minute: '2-digit',
+                })
+
+                let txCat = 'General'
+                let txSource = tx.source
+                try {
+                  const parsed = JSON.parse(tx.source || '{}')
+                  if (parsed.name) {
+                    txSource = parsed.name
+                    txCat = parsed.category || 'General'
+                  }
+                } catch {
+                  // plain string
+                }
+
+                let Icon = ShoppingCart
+                if (txCat === 'Utilities') Icon = Zap
+                else if (txCat === 'Salary' || txCat === 'Deposit' || txCat === 'Refund' || isCredit) Icon = DollarSign
+                else if (txCat === 'Food & Dining') Icon = Utensils
+                else if (txCat === 'Coffee') Icon = Coffee
+                else if (txCat === 'General' || txCat === 'Other') Icon = Briefcase
+
+                return (
+                  <Link
+                    href={`/dashboard/transactions/${tx.id}`}
+                    key={tx.id}
+                    className="flex items-center justify-between px-5 py-4 hover:bg-muted/30 transition-colors group"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isCredit ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-500/10 dark:text-rose-400'}`}>
+                        <Icon className="w-4.5 h-4.5" />
+                      </div>
+                      <div>
+                        <p className="font-semibold text-sm text-foreground">{txSource}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">{dateStr}</p>
+                      </div>
+                    </div>
+                    <span className={`font-bold text-sm tabular-nums ${isCredit ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
+                      {isCredit ? '+' : '-'}{formatCurrency(Math.abs(tx.amount))}
+                    </span>
+                  </Link>
+                )
+              })}
+            </div>
+          )}
         </div>
 
-        <div className="space-y-3">
-           {recentTransactions.length === 0 ? (
-              <div className="flex flex-col items-center justify-center text-center p-8 bg-card border border-border rounded-3xl shadow-sm">
-                 <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center text-muted-foreground mb-4">
-                    <Sparkles className="w-6 h-6" />
-                 </div>
-                 <h4 className="font-bold text-foreground text-sm mb-1">It&apos;s quiet in here</h4>
-                 <p className="text-xs text-muted-foreground max-w-50">No recent transactions found. Let&apos;s make some moves.</p>
+        {/* Sidebar panel — Quick actions / Admin tools */}
+        <div className="space-y-4">
+          {isAdmin && (
+            <div className="bg-card border border-border rounded-2xl p-4 shadow-sm">
+              <div className="flex items-center gap-2 mb-3">
+                <ShieldCheck className="w-3.5 h-3.5 text-muted-foreground" />
+                <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Admin Tools</span>
               </div>
-           ) : (
-              recentTransactions.map(tx => {
-                  const isCredit = tx.type === 'credit'
-                 const dateStr = new Date(tx.transaction_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })
-                 
-                 let txCat = 'General'
-                 let txSource = tx.source
-                 try {
-                   const parsed = JSON.parse(tx.source || '{}')
-                   if (parsed.name) {
-                     txSource = parsed.name
-                     txCat = parsed.category || 'General'
-                   }
-                 } catch {
-                   // Ignore, it's just a regular string source
-                 }
-                 
-                 let Icon = ShoppingCart
-                 if (txCat === 'Utilities') Icon = Zap
-                 else if (txCat === 'Salary' || txCat === 'Deposit' || txCat === 'Refund' || isCredit) Icon = DollarSign
-                 else if (txCat === 'Food & Dining') Icon = Utensils
-                 else if (txCat === 'Coffee') Icon = Coffee
-                 else if (txCat === 'General' || txCat === 'Other') Icon = Briefcase
+              <div className="space-y-1">
+                <Link
+                  href="/admin/notifications"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-muted/60 transition-colors group"
+                >
+                  <Bell className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
+                  <span className="text-sm font-medium text-foreground">Send Alert</span>
+                </Link>
+                <Link
+                  href="/admin/users"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-muted/60 transition-colors group"
+                >
+                  <Users className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
+                  <span className="text-sm font-medium text-foreground">Manage Clients</span>
+                </Link>
+                <Link
+                  href="/admin/dashboard"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-muted/60 transition-colors group"
+                >
+                  <ShieldCheck className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
+                  <span className="text-sm font-medium text-foreground">Admin Portal</span>
+                </Link>
+              </div>
+            </div>
+          )}
 
-                 return (
-                    <Link href={`/dashboard/transactions/${tx.id}`} key={tx.id} className="bg-card border border-border rounded-2xl p-4 flex items-center justify-between group hover:border-primary/50 transition-colors">
-                       <div className="flex items-center gap-4">
-                          <div className={`w-12 h-12 rounded-full flex items-center justify-center ${isCredit ? 'bg-[#10B981]/10 text-[#10B981]' : 'bg-primary/10 text-primary'}`}>
-                             <Icon className="w-5 h-5" />
-                          </div>
-                          <div>
-                             <p className="font-bold text-sm text-foreground">{txSource}</p>
-                             <p className="text-xs text-muted-foreground">{dateStr}</p>
-                          </div>
-                       </div>
-                       <span className={`font-bold text-sm inline-flex items-baseline gap-1 whitespace-nowrap ${isCredit ? 'text-[#10B981]' : 'text-rose-600'}`}>
-                          <span>{isCredit ? '+' : '-'}</span>
-                          <span>{formatCurrency(Math.abs(tx.amount))}</span>
-                       </span>
-                    </Link>
-                 )
-              })
-           )}
+          {/* Quick links */}
+          <div className="bg-card border border-border rounded-2xl p-4 shadow-sm">
+            <div className="flex items-center gap-2 mb-3">
+              <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Quick Links</span>
+            </div>
+            <div className="space-y-1">
+              <Link
+                href="/dashboard/wallets"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-muted/60 transition-colors group"
+              >
+                <WalletCards className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
+                <span className="text-sm font-medium text-foreground">View Accounts</span>
+              </Link>
+              <Link
+                href="/dashboard/members"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-muted/60 transition-colors group"
+              >
+                <Users className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
+                <span className="text-sm font-medium text-foreground">Members</span>
+              </Link>
+              <Link
+                href="/dashboard/notifications"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-muted/60 transition-colors group"
+              >
+                <Bell className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
+                <span className="text-sm font-medium text-foreground">Notifications</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </div>
