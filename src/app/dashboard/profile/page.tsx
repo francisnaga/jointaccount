@@ -58,8 +58,11 @@ export default function ProfilePage() {
   if (!mounted) return null
 
   return (
-    <div className="flex flex-col animate-in fade-in slide-in-from-bottom-4 space-y-6 pb-20">
-       <h1 className="font-bold text-foreground text-2xl mb-2">Settings</h1>
+    <div className="flex flex-col animate-in fade-in slide-in-from-bottom-4 space-y-6 pb-20 max-w-xl">
+       <div>
+         <h1 className="font-bold text-foreground text-2xl tracking-tight font-heading">Settings</h1>
+         <p className="text-sm text-muted-foreground mt-1">Manage your account preferences</p>
+       </div>
 
        {isAdmin && (
          <Link href="/admin/dashboard" className="w-full flex items-center justify-between p-4 bg-primary/10 border border-primary/20 rounded-2xl group hover:bg-primary/20 transition-colors">
