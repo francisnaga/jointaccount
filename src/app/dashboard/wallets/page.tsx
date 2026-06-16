@@ -20,9 +20,9 @@ export default async function ViewerWalletsPage() {
 
   return (
     <div className="space-y-10 pb-20">
-      <div className="px-2">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground uppercase">Accounts</h1>
-        <p className="text-meta text-muted-foreground mt-2 opacity-50">Authorized Portfolio Assets</p>
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground font-heading">Accounts</h1>
+        <p className="text-sm text-muted-foreground mt-1">Your authorized joint accounts</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
