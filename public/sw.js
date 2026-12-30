@@ -1,4 +1,4 @@
-const CACHE_NAME = "jointaccount-pwa-cache-v2";
+const CACHE_NAME = "jointbank-pwa-cache-v3";
 const urlsToCache = [
   "/",
   "/dashboard",

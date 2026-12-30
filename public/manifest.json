@@ -1,6 +1,6 @@
 {
-  "name": "Joint Account",
-  "short_name": "Joint Account",
+  "name": "JointBank",
+  "short_name": "JointBank",
   "description": "Manage your shared finances with trust and transparency.",
   "start_url": "/dashboard",
   "display": "standalone",

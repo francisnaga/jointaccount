@@ -29,7 +29,7 @@ export function NotificationCenter({
   const showWelcome = () => {
     setNotifications([{
         id: 'welcome',
-        title: 'Welcome to Joint Bank',
+        title: 'Welcome to JointBank',
         message: 'Your account is ready. You will receive updates here.',
         type: 'info',
         created_at: new Date().toISOString(),

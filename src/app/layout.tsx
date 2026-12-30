@@ -6,15 +6,15 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Joint Bank",
-    template: "%s | Joint Bank",
+    default: "JointBank",
+    template: "%s | JointBank",
   },
   description: "Manage your shared finances with trust and transparency.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Joint Account",
+    title: "JointBank",
   },
   icons: {
     icon: [

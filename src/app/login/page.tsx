@@ -42,7 +42,7 @@ export default function LoginPage() {
         <div className="mb-6">
           <div className="inline-flex items-center gap-2.5 mb-4 text-[#0A2F5C] dark:text-white">
             <LogoMark size={26} color="currentColor" accent="#5AA2E6" />
-            <span className="text-2xl font-semibold tracking-tight">Joint Bank</span>
+            <span className="text-2xl font-semibold tracking-tight">JointBank</span>
           </div>
           <h1>Sign in</h1>
         </div>

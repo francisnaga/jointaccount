@@ -35,7 +35,7 @@ export function ReceiptSheet({ tx, accountName }: { tx: Tx; accountName?: string
             <path d="M 30 9.94 A 13.5 13.5 0 0 1 30 30.06" stroke="#5AA2E6" strokeWidth="4.5" />
             <path d="M 30 9.94 A 13.5 13.5 0 0 0 30 30.06" stroke="#5AA2E6" strokeWidth="4.5" />
           </svg>
-          <span style={{ fontSize: 22, fontWeight: 600 }}>Joint Bank</span>
+          <span style={{ fontSize: 22, fontWeight: 600 }}>JointBank</span>
         </span>
         <span style={{ fontSize: 14 }}>Transaction receipt</span>
       </div>

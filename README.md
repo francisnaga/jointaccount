@@ -1,4 +1,4 @@
-# Joint Account
+# JointBank
 
 A shared finance and joint account web application built for transparency between account holders. Administrators manage accounts, members, balances, and announcements, while members get a clean view of balances, transactions, receipts, and account alerts—on desktop and mobile as an installable PWA.
 

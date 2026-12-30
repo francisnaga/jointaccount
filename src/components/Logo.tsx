@@ -10,7 +10,7 @@ type LogoMarkProps = {
 }
 
 /**
- * Option 1 — Interlocking Rings geometric mark for Joint Bank.
+ * Option 1 — Interlocking Rings geometric mark for JointBank.
  * Uses exact circular arc paths so it renders identically in every browser,
  * Safari, Satori (next/og), and html2canvas (PDF/image receipt exports).
  *
@@ -61,7 +61,7 @@ export function Logo({
   return (
     <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
       <LogoMark size={size} color={color} accent={accent} />
-      <span className={textClassName}>Joint Bank</span>
+      <span className={textClassName}>JointBank</span>
     </span>
   )
 }
