@@ -40,11 +40,9 @@ export default function LoginPage() {
       <div className="relative z-10 w-full max-w-[400px]">
         
         <div className="mb-6">
-          <div className="inline-flex items-center gap-2.5 mb-4">
-            <span className="w-10 h-10 rounded-lg bg-[#0A2F5C] dark:bg-[#1C1C1E] border border-transparent dark:border-border inline-flex items-center justify-center shrink-0">
-              <LogoMark size={18} color="#FFFFFF" accent="#5AA2E6" />
-            </span>
-            <span className="text-2xl font-semibold text-foreground tracking-tight">Joint Bank</span>
+          <div className="inline-flex items-center gap-2.5 mb-4 text-[#0A2F5C] dark:text-white">
+            <LogoMark size={26} color="currentColor" accent="#5AA2E6" />
+            <span className="text-2xl font-semibold tracking-tight">Joint Bank</span>
           </div>
           <h1>Sign in</h1>
         </div>
