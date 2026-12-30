@@ -106,8 +106,6 @@ function MobileLinkContent({
       >
         {pending ? (
           <Loader2 className="w-5 h-5 animate-spin text-primary" />
-        ) : React.isValidElement<{ weight?: string }>(icon) ? (
-          React.cloneElement(icon, { weight: active ? 'fill' : 'regular' })
         ) : (
           icon
         )}

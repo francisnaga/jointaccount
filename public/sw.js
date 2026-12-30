@@ -1,7 +1,5 @@
-const CACHE_NAME = "jointbank-pwa-cache-v3";
+const CACHE_NAME = "jointbank-pwa-cache-v4";
 const urlsToCache = [
-  "/",
-  "/dashboard",
   "/manifest.json",
   "/icon192.png",
   "/icon512.png",
@@ -29,14 +27,19 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  // Safari workaround: Do not intercept navigation requests to avoid "Response served by service worker has redirections" error
-  if (event.request.mode === 'navigate') {
+  const url = new URL(event.request.url);
+  // Only cache static PWA metadata & icon assets; never intercept navigation, RSC, API, or hashed JS chunks
+  if (
+    event.request.method !== "GET" ||
+    event.request.mode === "navigate" ||
+    url.origin !== self.location.origin ||
+    !urlsToCache.includes(url.pathname)
+  ) {
     return;
   }
 
   event.respondWith(
     caches.match(event.request).then((response) => {
-      // Fall back to network
       return response || fetch(event.request);
     })
   );
@@ -68,14 +71,12 @@ self.addEventListener('notificationclick', function (event) {
   
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
-      // Check if there is already a window/tab open with the target URL
       for (let i = 0; i < windowClients.length; i++) {
         const client = windowClients[i];
         if (client.url === urlToOpen && 'focus' in client) {
           return client.focus();
         }
       }
-      // If not, open a new window/tab
       if (clients.openWindow) {
         return clients.openWindow(urlToOpen);
       }

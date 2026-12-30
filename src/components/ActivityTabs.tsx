@@ -1,7 +1,6 @@
 'use client'
 
 import Link, { useLinkStatus } from 'next/link'
-import { Loader2 } from '@/components/icons'
 
 const TABS = [
   ['all', 'All'],
@@ -19,7 +18,12 @@ function TabContent({ isActive, label }: { isActive: boolean; label: string }) {
       }`}
     >
       {label}
-      {pending && <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />}
+      {pending && (
+        <span
+          aria-hidden="true"
+          className="inline-block w-3.5 h-3.5 rounded-full border-2 border-primary/30 border-t-primary animate-spin"
+        />
+      )}
     </span>
   )
 }
