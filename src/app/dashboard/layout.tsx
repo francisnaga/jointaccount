@@ -71,7 +71,7 @@ export default async function DashboardLayout({
         </nav>
       </header>
 
-      <div className="bg-card border-b border-border">
+      <div className="bg-card border-b border-border print:hidden">
         <div className="max-w-5xl mx-auto px-4 py-2 md:max-w-5xl">
           <div className="max-w-xs">
             {activeWallet ? <WalletDropdown wallets={wallets || []} activeWallet={activeWallet} /> : <span className="text-sm text-muted-foreground">No account</span>}
