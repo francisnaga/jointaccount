@@ -128,28 +128,28 @@ export default function MembersPage() {
   }
 
   return (
-    <div className="flex flex-col animate-in fade-in slide-in-from-right-4 pb-20">
+    <div className="flex flex-col    pb-20">
        <div className="flex items-center gap-4 mb-8">
-          <Link href="/dashboard/more" className="w-10 h-10 flex items-center justify-center bg-card border border-border rounded-xl text-foreground hover:bg-foreground/5 transition-colors">
+          <Link href="/dashboard/more" className="w-10 h-10 flex items-center justify-center bg-card border border-border rounded-lg text-foreground hover:bg-foreground/5 transition-colors">
              <ChevronLeft className="w-5 h-5" />
           </Link>
           <div>
-             <h1 className="font-bold text-foreground text-lg">Account Members</h1>
+             <h1 className="font-semibold text-foreground text-lg">Account Members</h1>
              <p className="text-xs text-muted-foreground">Manage people with access</p>
           </div>
        </div>
 
-       {error && <div className="p-4 mb-4 bg-destructive/10 text-destructive rounded-2xl text-sm font-bold">{error}</div>}
+       {error && <div className="p-4 mb-4 bg-destructive/10 text-destructive rounded-lg text-sm font-semibold">{error}</div>}
        {success && (
-          <div className="p-4 mb-4 bg-success/10 text-success rounded-2xl text-sm font-bold flex flex-col gap-1">
+          <div className="p-4 mb-4 bg-success/10 text-success rounded-lg text-sm font-semibold flex flex-col gap-1">
              <span>{success}</span>
              {success.includes('Temp password') && <span className="text-xs font-normal">Please copy and send this password to the user. They can change it in their Profile Settings later.</span>}
           </div>
        )}
 
        {isAdmin && (
-           <div className="bg-card border border-border p-5 rounded-3xl mb-8">
-               <h2 className="text-sm font-bold flex items-center gap-2 mb-4">
+           <div className="bg-card border border-border p-5 rounded-lg mb-8">
+               <h2 className="text-sm font-semibold flex items-center gap-2 mb-4">
                   <UserPlus className="w-4 h-4 text-primary" /> Invite New Member
                </h2>
                <form onSubmit={handleInvite} className="space-y-4">
@@ -160,11 +160,11 @@ export default function MembersPage() {
                         required
                         value={email}
                         onChange={e => setEmail(e.target.value)}
-                        className="w-full bg-background border border-border py-3 pl-12 pr-4 rounded-xl text-foreground text-sm font-medium focus:outline-none focus:border-primary transition-colors" 
+                        className="w-full bg-background border border-border py-3 pl-12 pr-4 rounded-lg text-foreground text-sm font-medium focus:outline-none focus:border-primary transition-colors" 
                         placeholder="Enter email address"
                       />
                   </div>
-                  <button type="submit" disabled={loading || !email} className="w-full py-3 bg-primary text-primary-foreground rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all disabled:opacity-50 flex justify-center items-center gap-2">
+                  <button type="submit" disabled={loading || !email} className="w-full py-3 bg-primary text-primary-foreground rounded-lg font-semibold text-sm  hover: transition-all disabled:opacity-50 flex justify-center items-center gap-2">
                       {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Send Invite'}
                   </button>
                </form>
@@ -172,10 +172,10 @@ export default function MembersPage() {
        )}
 
        <div>
-          <h2 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-4 ml-2">Current Members</h2>
+          <h2 className="text-xs font-semibold text-muted-foreground  tracking-wider mb-4 ml-2">Current Members</h2>
           
           {fetching ? (
-             <div className="flex justify-center p-8"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
+             <div className="flex justify-center p-5"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
           ) : (
              <div className="space-y-3">
                  {members.map(member => {
@@ -185,18 +185,18 @@ export default function MembersPage() {
                     const isManager = profile.role === 'admin'
 
                     return (
-                        <div key={member.user_id} className="bg-card border border-border rounded-2xl p-4 flex items-center justify-between">
+                        <div key={member.user_id} className="bg-card border border-border rounded-lg p-4 flex items-center justify-between">
                             <div className="flex items-center gap-4">
                                 <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
                                     <Users className="w-5 h-5" />
                                 </div>
                                 <div>
-                                    <p className="font-bold text-sm text-foreground">{name}</p>
+                                    <p className="font-semibold text-sm text-foreground">{name}</p>
                                     <p className="text-xs text-muted-foreground">{profile.email || 'No email'}</p>
                                 </div>
                             </div>
                            {isManager ? (
-                               <div className="flex items-center gap-1 text-primary text-xs font-bold bg-primary/10 px-2 py-1 rounded-full">
+                               <div className="flex items-center gap-1 text-primary text-xs font-semibold bg-primary/10 px-2 py-1 rounded-md">
                                    <ShieldCheck className="w-3 h-3" /> Admin
                                </div>
                            ) : (

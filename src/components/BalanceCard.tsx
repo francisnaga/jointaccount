@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { Eye, EyeOff, Copy, Plus, ArrowUpRight, TrendingUp } from 'lucide-react'
+import { Copy } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
 function urlBase64ToUint8Array(base64String: string) {
@@ -66,74 +66,26 @@ export function BalanceCard({
   }, [])
 
   return (
-    <div className="relative overflow-hidden bg-foreground rounded-2xl p-6 md:p-8 shadow-xl text-background">
-      {/* Subtle pattern overlay */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none select-none"
-        style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)', backgroundSize: '24px 24px' }}
-      />
-
-      <div className="relative z-10">
-        {/* Top row */}
-        <div className="flex items-start justify-between mb-8">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-background/50 mb-1">Total Balance</p>
-            <div className="flex items-center gap-2.5">
-              <h1 className="text-4xl md:text-5xl font-black tracking-tight text-background leading-none">
-                {hideBalance ? '$ •••••' : formatCurrency(balance)}
-              </h1>
-              <button
-                onClick={() => setHideBalance(!hideBalance)}
-                className="text-background/40 hover:text-background/80 transition-colors mt-1"
-                aria-label={hideBalance ? 'Show balance' : 'Hide balance'}
-              >
-                {hideBalance ? <EyeOff className="w-4.5 h-4.5" /> : <Eye className="w-4.5 h-4.5" />}
-              </button>
-            </div>
-          </div>
-
-          <button
-            onClick={handleCopy}
-            className="flex items-center gap-1.5 bg-background/10 hover:bg-background/20 border border-background/10 text-background/70 hover:text-background px-3 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 mt-1"
-          >
-            <span>{copied ? 'Copied!' : `ID: ${shortId}`}</span>
-            {!copied && <Copy className="w-3 h-3" />}
-          </button>
-        </div>
-
-        {/* Divider */}
-        <div className="h-px bg-background/10 mb-6" />
-
-        {/* Bottom row */}
-        {isAdmin ? (
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => router.push('/dashboard/add-money')}
-                className="flex items-center gap-2 bg-background text-foreground px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-background/90 transition-all active:scale-95"
-              >
-                <Plus className="w-4 h-4" />
-                Deposit
-              </button>
-              <button
-                onClick={() => router.push('/dashboard/transfer')}
-                className="flex items-center gap-2 bg-background/10 hover:bg-background/20 border border-background/10 text-background px-5 py-2.5 rounded-xl font-bold text-sm transition-all active:scale-95"
-              >
-                Transfer
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="hidden md:flex items-center gap-2 text-background/50 text-xs font-medium">
-              <TrendingUp className="w-3.5 h-3.5" />
-              <span>Joint Account</span>
-            </div>
-          </div>
-        ) : (
-          <div className="flex items-center gap-2 text-background/50 text-xs font-medium">
-            <TrendingUp className="w-3.5 h-3.5" />
-            <span>Joint Account · View only</span>
-          </div>
-        )}
+    <section className="bg-card border border-border rounded-lg">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-b border-border">
+        <h2>Joint account (...{shortId.slice(-4)})</h2>
+        <button onClick={handleCopy} className="flex items-center gap-1.5 text-sm font-semibold text-primary">
+          <Copy className="w-4 h-4" />{copied ? 'Copied' : 'Copy account ID'}
+        </button>
       </div>
-    </div>
+      <div className="px-5 py-5">
+        <p className="text-4xl font-light tabular-nums">{hideBalance ? '$••••••' : formatCurrency(balance)}</p>
+        <div className="flex items-center gap-3">
+          <span className="text-sm text-muted-foreground">Available balance</span>
+          <button onClick={() => setHideBalance(!hideBalance)} className="text-sm font-semibold text-primary">{hideBalance ? 'Show' : 'Hide'}</button>
+        </div>
+        {isAdmin ? (
+          <div className="flex gap-3 mt-4">
+            <button onClick={() => router.push('/dashboard/transfer')} className="bg-primary text-primary-foreground rounded-md px-5 text-[15px] font-semibold">Transfer money</button>
+            <button onClick={() => router.push('/dashboard/add-money')} className="border border-primary text-primary rounded-md px-5 text-[15px] font-semibold">Add money</button>
+          </div>
+        ) : <p className="mt-3 text-sm text-muted-foreground">You have view-only access.</p>}
+      </div>
+    </section>
   )
 }

@@ -38,8 +38,8 @@ export default async function WalletDetailsPage({ params }: { params: Promise<{ 
             <ArrowLeft className="w-6 h-6" />
          </Link>
          <div className="flex flex-col items-center">
-            <h1 className="text-sm font-bold text-foreground">{wallet.name}</h1>
-            <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Joint Checking</p>
+            <h1 className="text-sm font-semibold text-foreground">{wallet.name}</h1>
+            <p className="text-xs text-muted-foreground   font-semibold">Joint Checking</p>
          </div>
          <button className="p-2 -mr-2 rounded-full hover:bg-secondary/10 text-foreground relative">
             <Bell className="w-6 h-6" />
@@ -48,17 +48,16 @@ export default async function WalletDetailsPage({ params }: { params: Promise<{ 
 
       <div className="px-5 space-y-6 mt-4">
         {/* Balance Card specific to this account */}
-        <div className="bg-card border border-border rounded-3xl p-6 shadow-sm text-center relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-[40px] rounded-full -mr-10 -mt-10" />
+        <div className="bg-card border border-border rounded-lg p-6  text-center relative overflow-hidden">
           <p className="text-xs font-medium text-muted-foreground mb-1">Account Balance</p>
-          <h2 className="text-4xl font-bold text-foreground tracking-tight tabular-nums relative z-10">
+          <h2 className="text-4xl font-semibold text-foreground tracking-tight tabular-nums relative z-10">
              ${Number(balanceData?.balance || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
           </h2>
           <div className="flex justify-center gap-4 mt-6">
-             <Link href={`/dashboard/wallets/${wallet.id}/members`} className="px-4 py-2 bg-secondary/10 text-secondary text-xs font-bold rounded-full flex items-center gap-1.5 hover:bg-secondary/20 transition-colors">
+             <Link href={`/dashboard/wallets/${wallet.id}/members`} className="px-4 py-2 bg-secondary/10 text-secondary text-xs font-semibold rounded-md flex items-center gap-1.5 hover:bg-secondary/20 transition-colors">
                 <Users className="w-4 h-4" /> Members
              </Link>
-             <Link href={`/dashboard/wallets/${wallet.id}/settings`} className="px-4 py-2 bg-secondary/10 text-secondary text-xs font-bold rounded-full flex items-center gap-1.5 hover:bg-secondary/20 transition-colors">
+             <Link href={`/dashboard/wallets/${wallet.id}/settings`} className="px-4 py-2 bg-secondary/10 text-secondary text-xs font-semibold rounded-md flex items-center gap-1.5 hover:bg-secondary/20 transition-colors">
                 <Settings className="w-4 h-4" /> Settings
              </Link>
           </div>
@@ -67,38 +66,38 @@ export default async function WalletDetailsPage({ params }: { params: Promise<{ 
         {/* Transactions Tabs */}
         <div>
            <div className="flex items-center gap-4 mb-6 px-1">
-              <button className="px-4 py-1.5 bg-primary text-primary-foreground rounded-full text-xs font-bold shadow-sm">All</button>
-              <button className="px-4 py-1.5 text-muted-foreground hover:text-foreground rounded-full text-xs font-bold transition-colors">Money In</button>
-              <button className="px-4 py-1.5 text-muted-foreground hover:text-foreground rounded-full text-xs font-bold transition-colors">Money Out</button>
+              <button className="px-4 py-1.5 bg-primary text-primary-foreground rounded-md text-xs font-semibold ">All</button>
+              <button className="px-4 py-1.5 text-muted-foreground hover:text-foreground rounded-md text-xs font-semibold transition-colors">Money In</button>
+              <button className="px-4 py-1.5 text-muted-foreground hover:text-foreground rounded-md text-xs font-semibold transition-colors">Money Out</button>
            </div>
            
-           <h3 className="text-sm font-bold text-foreground mb-4 px-1">Recent Transactions</h3>
+           <h3 className="text-sm font-semibold text-foreground mb-4 px-1">Recent Transactions</h3>
            
-           <div className="bg-card border border-border rounded-[2rem] p-2 space-y-1">
+           <div className="bg-card border border-border rounded-lg p-2 space-y-1">
               {transactions?.map((tx) => (
                   <Link 
                       key={tx.id} 
                       href={`/dashboard/wallets/${wallet.id}/transactions/${tx.id}`}
-                      className="p-4 flex flex-row items-center justify-between hover:bg-secondary/5 rounded-2xl transition-colors group gap-4"
+                      className="p-4 flex flex-row items-center justify-between hover:bg-secondary/5 rounded-lg transition-colors group gap-4"
                   >
                       <div className="flex items-center gap-4 min-w-0">
-                          <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${tx.type === 'credit' ? 'bg-primary/10 text-primary' : 'bg-secondary/10 text-secondary'}`}>
+                          <div className={`w-12 h-12 rounded-lg flex items-center justify-center shrink-0 transition-transform  ${tx.type === 'credit' ? 'bg-primary/10 text-primary' : 'bg-secondary/10 text-secondary'}`}>
                               {tx.type === 'credit' ? <ArrowDownLeft className="w-6 h-6" /> : <ArrowUpRight className="w-6 h-6" />}
                           </div>
                           <div className="min-w-0">
-                              <p className="text-foreground text-sm font-bold tracking-tight truncate">{tx.source || 'Transfer'}</p>
-                              <div className="flex items-center gap-2 text-[10px] text-muted-foreground font-bold uppercase tracking-widest mt-1 opacity-70">
+                              <p className="text-foreground text-sm font-semibold tracking-tight truncate">{tx.source || 'Transfer'}</p>
+                              <div className="flex items-center gap-2 text-xs text-muted-foreground font-semibold   mt-1 opacity-70">
                                   <span>{new Date(tx.transaction_date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                               </div>
                           </div>
                       </div>
-                      <p className={`text-base font-bold tabular-nums text-right shrink-0 ${tx.type === 'credit' ? 'text-primary' : 'text-foreground'}`}>
+                      <p className={`text-base font-semibold tabular-nums text-right shrink-0 ${tx.type === 'credit' ? 'text-primary' : 'text-foreground'}`}>
                           {tx.type === 'credit' ? '+' : '-'}${Number(tx.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                       </p>
                   </Link>
               ))}
               {(!transactions || transactions.length === 0) && (
-                  <div className="py-12 text-center text-muted-foreground italic font-bold text-xs opacity-50">
+                  <div className="py-8 text-center text-muted-foreground  font-semibold text-xs ">
                       No recent activity.
                   </div>
               )}

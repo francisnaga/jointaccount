@@ -38,9 +38,9 @@ export default async function AdminLayout({
     <div className="min-h-screen bg-background transition-colors duration-300 flex">
       {/* Admin Sidebar - Desktop */}
       <aside className="hidden md:flex w-64 lg:w-72 h-screen sticky top-0 border-r border-border p-6 lg:p-8 flex-col bg-card/40 backdrop-blur-3xl shrink-0 z-40">
-        <div className="flex items-center gap-3 mb-10 text-primary">
+        <div className="flex items-center gap-3 mb-6 text-primary">
           <ShieldCheck className="w-8 h-8" />
-          <span className="font-bold text-xl tracking-widest uppercase text-foreground">Reserve Admin</span>
+          <span className="font-semibold text-xl   text-foreground">Admin</span>
         </div>
 
         <nav className="flex-1 space-y-1.5">
@@ -52,12 +52,12 @@ export default async function AdminLayout({
 
         <div className="pt-8 border-t border-border space-y-4">
             <ThemeToggle />
-            <Link href="/dashboard" className="flex items-center gap-3 px-4 py-3 text-muted-foreground hover:text-foreground hover:bg-primary/10 rounded-xl transition-all font-medium">
+            <Link href="/dashboard" className="flex items-center gap-3 px-4 py-3 text-muted-foreground hover:text-foreground hover:bg-primary/10 rounded-lg transition-all font-medium">
                 <ArrowLeft className="w-5 h-5" />
-                <span>Client Portal</span>
+                <span>Online banking</span>
             </Link>
              <form action={signOutAction}>
-                <button className="flex items-center gap-3 px-4 py-3 text-red-500 hover:text-red-400 hover:bg-red-500/10 rounded-xl transition-all w-full font-medium">
+                <button className="flex items-center gap-3 px-4 py-3 text-red-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all w-full font-medium">
                     <LogOut className="w-5 h-5" />
                     <span>Sign Out</span>
                 </button>
@@ -69,7 +69,7 @@ export default async function AdminLayout({
       <div className="md:hidden fixed top-0 left-0 right-0 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] bg-background/90 backdrop-blur-md border-b border-border flex items-center justify-between px-6 z-50">
           <div className="flex items-center gap-2 text-primary">
             <ShieldCheck className="w-6 h-6" />
-            <span className="font-bold tracking-widest text-sm uppercase text-foreground">Reserve</span>
+            <span className="font-semibold  text-sm  text-foreground">Admin</span>
           </div>
           <ThemeToggle />
       </div>

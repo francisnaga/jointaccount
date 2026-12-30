@@ -67,19 +67,19 @@ export function PushPermissionBanner() {
   if (!show) return null
 
   return (
-    <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4 mb-6 flex items-center justify-between">
+    <div className="bg-blue-50 border border-blue-100 rounded-lg p-4 mb-6 flex items-center justify-between">
       <div className="flex items-center gap-3">
         <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
           <BellRing className="w-5 h-5" />
         </div>
         <div>
-          <h4 className="text-sm font-bold text-gray-900">Enable Push Notifications</h4>
+          <h4 className="text-sm font-semibold text-gray-900">Enable Push Notifications</h4>
           <p className="text-xs text-gray-600">Get instantly notified of deposits and transfers.</p>
         </div>
       </div>
       <button 
         onClick={handleEnable}
-        className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full text-xs font-bold transition-colors"
+        className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-xs font-semibold transition-colors"
       >
         Enable
       </button>

@@ -32,26 +32,26 @@ export default function OnboardingPage() {
 
       <div className="flex-1 flex flex-col justify-center items-center text-center z-10 pt-20">
         
-        <div className="w-20 h-20 bg-primary/10 rounded-3xl flex items-center justify-center text-primary mb-8 animate-in zoom-in duration-500">
+        <div className="w-20 h-20 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-8   duration-500">
            {step === 1 && <Users className="w-10 h-10" />}
            {step === 2 && <Shield className="w-10 h-10" />}
            {step === 3 && <TrendingUp className="w-10 h-10" />}
         </div>
 
-        <h1 className="text-3xl font-bold tracking-tight text-foreground mb-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <h1 className="text-3xl font-semibold tracking-tight text-foreground mb-4    duration-500">
           {step === 1 && "Built for Two"}
           {step === 2 && "Secure & Private"}
           {step === 3 && "Stay in Sync"}
         </h1>
         
-        <p className="text-muted-foreground text-sm leading-relaxed max-w-[280px] mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500 delay-100">
+        <p className="text-muted-foreground text-sm leading-relaxed max-w-[280px] mx-auto    duration-500 delay-100">
           {step === 1 && "A better way to manage shared expenses, goals, and everything in between."}
           {step === 2 && "Your data is protected with bank-level security and strict read-only permissions."}
           {step === 3 && "Track spending, set budgets, and reach your goals together seamlessly."}
         </p>
       </div>
 
-      <div className="z-10 pb-8 space-y-8">
+      <div className="z-10 pb-8 space-y-5">
         <div className="flex justify-center gap-2">
            <div className={`w-2 h-2 rounded-full transition-all ${step === 1 ? 'w-6 bg-primary' : 'bg-primary/20'}`} />
            <div className={`w-2 h-2 rounded-full transition-all ${step === 2 ? 'w-6 bg-primary' : 'bg-primary/20'}`} />
@@ -61,13 +61,13 @@ export default function OnboardingPage() {
         <div className="flex items-center justify-between">
            <button 
              onClick={handleSkip}
-             className="text-muted-foreground font-bold text-sm hover:text-foreground transition-colors px-4 py-2"
+             className="text-muted-foreground font-semibold text-sm hover:text-foreground transition-colors px-4 py-2"
            >
               Skip
            </button>
            <button 
              onClick={handleNext}
-             className="bg-primary text-primary-foreground font-bold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center gap-2"
+             className="bg-primary text-primary-foreground font-semibold px-8 py-3.5 rounded-md  hover:  transition-all flex items-center gap-2"
            >
               {step === 3 ? 'Get Started' : 'Next'}
               {step < 3 && <ChevronRight className="w-4 h-4" />}

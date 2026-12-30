@@ -18,7 +18,7 @@ export default function AddMemberForm({ walletId }: { walletId: string }) {
     <div className="space-y-6">
       <form action={formAction} className="space-y-4">
         <input type="hidden" name="wallet_id" value={walletId} />
-        <label className="block text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase ml-1 opacity-60">
+        <label className="block text-xs font-semibold  text-muted-foreground  ml-1 ">
           Authorize Client by Email
         </label>
         <div className="relative group">
@@ -28,10 +28,10 @@ export default function AddMemberForm({ walletId }: { walletId: string }) {
             name="email"
             required
             placeholder="client@institution.com"
-            className="w-full pl-12 pr-12 py-4 bg-secondary border border-border rounded-xl text-sm font-bold text-foreground focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none placeholder:text-muted-foreground/30 transition-all font-medium"
+            className="w-full pl-12 pr-12 py-4 bg-secondary border border-border rounded-lg text-sm font-semibold text-foreground focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none placeholder:text-muted-foreground/30 transition-all font-medium"
           />
           <SubmitButton
-            className="absolute right-2 top-2 bottom-2 w-10 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg shadow-md"
+            className="absolute right-2 top-2 bottom-2 w-10 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg "
           >
             <UserPlus className="w-4 h-4" />
           </SubmitButton>
@@ -39,15 +39,15 @@ export default function AddMemberForm({ walletId }: { walletId: string }) {
       </form>
 
       {state?.error && (
-        <div className="p-4 bg-red-500/5 border border-red-500/10 rounded-2xl animate-in fade-in slide-in-from-top-1">
-             <p className="text-[10px] uppercase font-black tracking-widest text-red-400">
+        <div className="p-4 bg-red-500/5 border border-red-500/10 rounded-lg   ">
+             <p className="text-xs  font-semibold  text-red-400">
                 {state.error}
              </p>
         </div>
       )}
       {state?.success && (
-        <div className="p-4 bg-primary/5 border border-primary/10 rounded-xl animate-in fade-in slide-in-from-top-1 text-center">
-             <p className="text-[10px] uppercase font-bold tracking-widest text-primary">
+        <div className="p-4 bg-primary/5 border border-primary/10 rounded-lg    text-center">
+             <p className="text-xs  font-semibold  text-primary">
                 Client Access Authorized
              </p>
         </div>

@@ -3,12 +3,12 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
-import { ChevronLeft, Loader2, DollarSign } from 'lucide-react'
 import Link from 'next/link'
 import { getCookie } from 'cookies-next'
 
 export default function AddMoneyPage() {
   const router = useRouter()
+  const [review, setReview] = useState(false)
   const supabase = createClient()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -19,7 +19,7 @@ export default function AddMoneyPage() {
   const [notes, setNotes] = useState('')
   
   // Format current date to YYYY-MM-DDThh:mm for datetime-local input
-  const defaultDate = new Date().toISOString().slice(0, 16)
+  const defaultDate = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16)
   const [txDate, setTxDate] = useState(defaultDate)
 
   const handleAddMoney = async (e: React.FormEvent) => {
@@ -62,68 +62,35 @@ export default function AddMoneyPage() {
     }
   }
 
+  const rows = [['Amount', `$${Number(amount).toFixed(2)}`], ['Money from', source], ['Category', category], ['Date', txDate.replace('T', ' ')], ['Memo', notes || 'None']]
+
   return (
-    <div className="flex flex-col animate-in fade-in slide-in-from-right-4 pb-20">
-       <div className="flex items-center gap-4 mb-8">
-          <Link href="/dashboard" className="w-10 h-10 flex items-center justify-center bg-card border border-border rounded-xl text-foreground hover:bg-foreground/5 transition-colors">
-             <ChevronLeft className="w-5 h-5" />
-          </Link>
-          <div>
-             <h1 className="font-bold text-foreground text-lg">Add Money</h1>
-             <p className="text-xs text-muted-foreground">Deposit funds to your account</p>
-          </div>
-       </div>
-
-       {error && <div className="p-4 mb-6 bg-destructive/10 text-destructive rounded-2xl text-sm font-bold">{error}</div>}
-
-       <form onSubmit={handleAddMoney} className="space-y-5">
-          <div className="space-y-2">
-             <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider ml-1">Amount</label>
-             <div className="relative">
-                <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                <input suppressHydrationWarning 
-                  type="number" 
-                  step="0.01"
-                  required
-                  value={amount}
-                  onChange={e => setAmount(e.target.value)}
-                  className="w-full bg-card border border-border py-4 pl-12 pr-4 rounded-2xl text-foreground font-bold focus:outline-none focus:border-primary transition-colors text-lg" 
-                  placeholder="0.00"
-                />
-             </div>
-          </div>
-
-          <div className="space-y-2">
-             <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider ml-1">Source</label>
-             <input suppressHydrationWarning type="text" required value={source} onChange={e => setSource(e.target.value)} className="w-full bg-card border border-border p-4 rounded-2xl text-foreground font-bold focus:outline-none focus:border-primary transition-colors" placeholder="e.g. Salary, External Bank" />
-          </div>
-
-          <div className="space-y-2">
-             <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider ml-1">Category</label>
-             <select suppressHydrationWarning value={category} onChange={e => setCategory(e.target.value)} className="w-full bg-card border border-border p-4 rounded-2xl text-foreground font-bold focus:outline-none focus:border-primary transition-colors appearance-none">
-                <option value="Salary">Salary</option>
-                <option value="Deposit">Deposit</option>
-                <option value="Refund">Refund</option>
-                <option value="Other">Other</option>
-             </select>
-          </div>
-
-          <div className="space-y-2">
-             <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider ml-1">Date & Time</label>
-             <input suppressHydrationWarning type="datetime-local" required value={txDate} onChange={e => setTxDate(e.target.value)} className="w-full bg-card border border-border p-4 rounded-2xl text-foreground font-bold focus:outline-none focus:border-primary transition-colors" />
-          </div>
-
-          <div className="space-y-2">
-             <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider ml-1">Notes (Optional)</label>
-             <textarea suppressHydrationWarning value={notes} onChange={e => setNotes(e.target.value)} className="w-full bg-card border border-border p-4 rounded-2xl text-foreground focus:outline-none focus:border-primary transition-colors resize-none" rows={3} placeholder="Add a note for this deposit..." />
-          </div>
-
-          <div className="pt-4">
-             <button suppressHydrationWarning type="submit" disabled={loading} className="w-full py-4 bg-primary text-primary-foreground rounded-2xl font-bold text-center shadow-lg hover:shadow-xl transition-all flex justify-center items-center gap-2">
-                {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Confirm Deposit'}
-             </button>
-          </div>
-       </form>
+    <div className="max-w-lg mx-auto space-y-4">
+      <h1>{review ? 'Review and confirm' : 'Add money'}</h1>
+      {error && <p role="alert" className="panel p-3 text-destructive">{error}</p>}
+      <form onSubmit={e => { if (review) { handleAddMoney(e) } else { e.preventDefault(); setReview(true) } }} className="panel p-5 space-y-4">
+        {review ? (
+          <dl className="divide-y divide-border">
+            {rows.map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-4 py-2.5"><dt className="text-muted-foreground">{k}</dt><dd className="font-semibold text-right break-words min-w-0">{v}</dd></div>
+            ))}
+          </dl>
+        ) : (
+          <>
+            <label className="block font-semibold">Amount (USD)<input className="field" type="number" inputMode="decimal" min="0.01" step="0.01" required value={amount} onChange={e => setAmount(e.target.value)} /></label>
+            <label className="block font-semibold">Money from<input className="field" required value={source} onChange={e => setSource(e.target.value)} /></label>
+            <label className="block font-semibold">Category<select className="field" value={category} onChange={e => setCategory(e.target.value)}><option>Salary</option><option>Deposit</option><option>Refund</option><option>Other</option></select></label>
+            <label className="block font-semibold">Date<input className="field" type="datetime-local" required value={txDate} onChange={e => setTxDate(e.target.value)} /></label>
+            <label className="block font-semibold">Memo (optional)<input className="field" value={notes} onChange={e => setNotes(e.target.value)} /></label>
+          </>
+        )}
+        <button type="submit" disabled={loading} className="w-full rounded-md bg-primary text-primary-foreground font-semibold disabled:opacity-60">
+          {loading ? 'Submitting…' : review ? 'Confirm deposit' : 'Continue'}
+        </button>
+        {review
+          ? <button type="button" disabled={loading} onClick={() => setReview(false)} className="w-full font-semibold text-primary">Edit details</button>
+          : <Link href="/dashboard" className="block text-center font-semibold text-primary py-2">Cancel</Link>}
+      </form>
     </div>
   )
 }

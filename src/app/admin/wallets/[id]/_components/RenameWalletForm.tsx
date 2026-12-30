@@ -12,7 +12,7 @@ export default function RenameWalletForm({ walletId, currentName }: { walletId: 
   if (!isEditing) {
     return (
       <div className="flex items-center gap-4">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground uppercase truncate max-w-md">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground  truncate max-w-md">
           {currentName}
         </h1>
         <button 
@@ -37,12 +37,12 @@ export default function RenameWalletForm({ walletId, currentName }: { walletId: 
         value={name}
         onChange={(e) => setName(e.target.value)}
         autoFocus
-        className="text-2xl md:text-4xl font-bold bg-secondary border border-primary/20 rounded-xl px-4 py-2 text-foreground focus:ring-2 focus:ring-primary/10 transition-all outline-none uppercase w-full max-w-lg"
+        className="text-2xl md:text-4xl font-semibold bg-secondary border border-primary/20 rounded-lg px-4 py-2 text-foreground focus:ring-2 focus:ring-primary/10 transition-all outline-none  w-full max-w-lg"
       />
       <div className="flex items-center gap-2">
         <button
           type="submit"
-          className="p-3 bg-primary text-primary-foreground rounded-xl shadow-lg hover:bg-primary/90 transition-all"
+          className="p-3 bg-primary text-primary-foreground rounded-lg  hover:bg-primary/90 transition-all"
           disabled={!name.trim() || name === currentName}
         >
           <Check className="w-5 h-5" />
@@ -53,7 +53,7 @@ export default function RenameWalletForm({ walletId, currentName }: { walletId: 
             setIsEditing(false)
             setName(currentName)
           }}
-          className="p-3 text-muted-foreground hover:text-foreground hover:bg-secondary rounded-xl transition-all border border-border"
+          className="p-3 text-muted-foreground hover:text-foreground hover:bg-secondary rounded-lg transition-all border border-border"
         >
           <X className="w-5 h-5" />
         </button>

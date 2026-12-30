@@ -81,7 +81,7 @@ export default function CreateAccountPage() {
             <ChevronLeft className="w-6 h-6 text-foreground" />
           </button>
         ) : <div />}
-        <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+        <span className="text-xs font-semibold   text-muted-foreground">
           {step === 1 ? 'Step 1 of 3: Details' : step === 2 ? 'Step 2 of 3: Partner' : step === 3 ? 'Step 3 of 3: Review' : 'Success'}
         </span>
         <div className="w-10" />
@@ -89,7 +89,7 @@ export default function CreateAccountPage() {
 
       <div className="max-w-100 mx-auto px-4">
         {error && (
-          <div className="p-4 mb-6 bg-destructive/10 border border-destructive/20 rounded-2xl text-destructive text-sm font-bold flex items-center gap-2">
+          <div className="p-4 mb-6 bg-destructive/10 border border-destructive/20 rounded-lg text-destructive text-sm font-semibold flex items-center gap-2">
              <HelpCircle className="w-5 h-5" />
              {error}
           </div>
@@ -97,27 +97,27 @@ export default function CreateAccountPage() {
 
         {/* STEP 1: Details */}
         {step === 1 && (
-          <div className="animate-in fade-in slide-in-from-bottom-4">
-            <h1 className="text-3xl font-bold text-foreground tracking-tight mb-2">Let&apos;s create your joint account</h1>
+          <div className="  ">
+            <h1 className="text-3xl font-semibold text-foreground tracking-tight mb-2">Let&apos;s create your joint account</h1>
             <p className="text-muted-foreground mb-8 text-sm">Set up your shared financial space.</p>
 
             <div className="space-y-6">
               <div className="space-y-2">
-                <label className="text-xs font-bold text-foreground uppercase tracking-wider ml-1">Account Name</label>
+                <label className="text-xs font-semibold text-foreground  tracking-wider ml-1">Account Name</label>
                 <input
                   type="text"
                   value={accountName}
                   onChange={(e) => setAccountName(e.target.value)}
                   placeholder="e.g. Our Home Account"
-                  className="w-full px-4 py-4 bg-card border border-border rounded-2xl focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                  className="w-full px-4 py-4 bg-card border border-border rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-bold text-foreground uppercase tracking-wider ml-1">Account Type</label>
+                <label className="text-xs font-semibold text-foreground  tracking-wider ml-1">Account Type</label>
                 <select
                   value={accountType}
                   onChange={(e) => setAccountType(e.target.value)}
-                  className="w-full px-4 py-4 bg-card border border-border rounded-2xl focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all appearance-none"
+                  className="w-full px-4 py-4 bg-card border border-border rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all appearance-none"
                 >
                   <option value="Joint Checking">Joint Checking</option>
                   <option value="Joint Savings">Joint Savings</option>
@@ -125,7 +125,7 @@ export default function CreateAccountPage() {
                 </select>
               </div>
 
-              <div className="p-4 bg-secondary/10 rounded-2xl border border-secondary/20">
+              <div className="p-4 bg-secondary/10 rounded-lg border border-secondary/20">
                  <p className="text-xs text-muted-foreground text-center">You can update these details later anytime.</p>
               </div>
 
@@ -133,7 +133,7 @@ export default function CreateAccountPage() {
                 type="button"
                 disabled={!accountName}
                 onClick={() => setStep(2)}
-                className="w-full py-4 bg-primary text-primary-foreground rounded-full font-bold disabled:opacity-50 mt-8"
+                className="w-full py-4 bg-primary text-primary-foreground rounded-full font-semibold disabled:opacity-50 mt-8"
               >
                 Next
               </button>
@@ -143,35 +143,35 @@ export default function CreateAccountPage() {
 
         {/* STEP 2: Partner */}
         {step === 2 && (
-          <div className="animate-in fade-in slide-in-from-right-8">
-            <h1 className="text-3xl font-bold text-foreground tracking-tight mb-2">Add Partner</h1>
+          <div className="  ">
+            <h1 className="text-3xl font-semibold text-foreground tracking-tight mb-2">Add Partner</h1>
             <p className="text-muted-foreground mb-8 text-sm">Invite someone to manage finances with you.</p>
 
             <div className="space-y-6">
               <div className="space-y-2">
-                <label className="text-xs font-bold text-foreground uppercase tracking-wider ml-1">Partner Email</label>
+                <label className="text-xs font-semibold text-foreground  tracking-wider ml-1">Partner Email</label>
                 <input
                   type="email"
                   value={partnerEmail}
                   onChange={(e) => setPartnerEmail(e.target.value)}
                   placeholder="partner@email.com"
-                  className="w-full px-4 py-4 bg-card border border-border rounded-2xl focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                  className="w-full px-4 py-4 bg-card border border-border rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
                 />
               </div>
 
               <div className="mt-8 space-y-4">
-                <h3 className="text-xs font-bold text-foreground uppercase tracking-wider ml-1">Invitation Permissions</h3>
-                <div className="p-5 bg-card border border-border rounded-2xl flex items-start gap-4">
+                <h3 className="text-xs font-semibold text-foreground  tracking-wider ml-1">Access level</h3>
+                <div className="p-5 bg-card border border-border rounded-lg flex items-start gap-4">
                   <ShieldCheck className="w-6 h-6 text-primary shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-foreground text-sm">You (Manager)</p>
+                    <p className="font-semibold text-foreground text-sm">You (Manager)</p>
                     <p className="text-xs text-muted-foreground mt-1">You will be the account manager with full access to edit and delete.</p>
                   </div>
                 </div>
-                <div className="p-5 bg-card border border-border rounded-2xl flex items-start gap-4 opacity-75">
+                <div className="p-5 bg-card border border-border rounded-lg flex items-start gap-4 opacity-75">
                   <Users className="w-6 h-6 text-muted-foreground shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-foreground text-sm">Partner (Viewer)</p>
+                    <p className="font-semibold text-foreground text-sm">Partner (Viewer)</p>
                     <p className="text-xs text-muted-foreground mt-1">Your partner will have view-only access to transactions and balance.</p>
                   </div>
                 </div>
@@ -181,7 +181,7 @@ export default function CreateAccountPage() {
                 type="button"
                 disabled={!partnerEmail}
                 onClick={() => setStep(3)}
-                className="w-full py-4 bg-primary text-primary-foreground rounded-full font-bold disabled:opacity-50 mt-8"
+                className="w-full py-4 bg-primary text-primary-foreground rounded-full font-semibold disabled:opacity-50 mt-8"
               >
                 Next
               </button>
@@ -191,22 +191,22 @@ export default function CreateAccountPage() {
 
         {/* STEP 3: Review */}
         {step === 3 && (
-          <div className="animate-in fade-in slide-in-from-right-8">
-            <h1 className="text-3xl font-bold text-foreground tracking-tight mb-2">Review & Confirm</h1>
+          <div className="  ">
+            <h1 className="text-3xl font-semibold text-foreground tracking-tight mb-2">Review & Confirm</h1>
             <p className="text-muted-foreground mb-8 text-sm">Check details before creating the account.</p>
 
             <div className="space-y-6">
-              <div className="p-6 bg-card border border-border rounded-2xl space-y-6">
+              <div className="p-6 bg-card border border-border rounded-lg space-y-6">
                 <div>
-                  <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider mb-1">Account Name</p>
-                  <p className="font-bold text-foreground">{accountName}</p>
+                  <p className="text-xs text-muted-foreground font-semibold  tracking-wider mb-1">Account Name</p>
+                  <p className="font-semibold text-foreground">{accountName}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider mb-1">Account Type</p>
-                  <p className="font-bold text-foreground">{accountType}</p>
+                  <p className="text-xs text-muted-foreground font-semibold  tracking-wider mb-1">Account Type</p>
+                  <p className="font-semibold text-foreground">{accountType}</p>
                 </div>
                 <div className="pt-4 border-t border-border">
-                  <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider mb-2">Members</p>
+                  <p className="text-xs text-muted-foreground font-semibold  tracking-wider mb-2">Members</p>
                   <div className="space-y-3">
                      <div className="flex justify-between items-center text-sm">
                         <span className="font-semibold">You (Manager)</span>
@@ -234,7 +234,7 @@ export default function CreateAccountPage() {
                 type="button"
                 disabled={loading || !agreed}
                 onClick={handleCreateAccount}
-                className="w-full py-4 bg-primary text-primary-foreground rounded-full font-bold disabled:opacity-50 mt-8 flex justify-center items-center gap-2"
+                className="w-full py-4 bg-primary text-primary-foreground rounded-full font-semibold disabled:opacity-50 mt-8 flex justify-center items-center gap-2"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Create Account'}
               </button>
@@ -244,32 +244,32 @@ export default function CreateAccountPage() {
 
         {/* STEP 4: Success */}
         {step === 4 && (
-          <div className="animate-in zoom-in-95 text-center pt-10">
+          <div className="  text-center pt-6">
             <div className="w-24 h-24 bg-success/10 text-success rounded-full flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 className="w-12 h-12" />
             </div>
-            <h1 className="text-3xl font-bold text-foreground tracking-tight mb-3">Account created!</h1>
-            <p className="text-muted-foreground mb-10 text-sm">Your joint account is ready to manage together.</p>
+            <h1 className="text-3xl font-semibold text-foreground tracking-tight mb-3">Account created!</h1>
+            <p className="text-muted-foreground mb-6 text-sm">Your joint account is ready to manage together.</p>
 
-            <div className="p-6 bg-card border border-border rounded-2xl space-y-4 mb-10 text-left">
+            <div className="p-6 bg-card border border-border rounded-lg space-y-4 mb-6 text-left">
                 <div>
-                  <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider mb-1">Account Name</p>
-                  <p className="font-bold text-foreground">{accountName}</p>
+                  <p className="text-xs text-muted-foreground font-semibold  tracking-wider mb-1">Account Name</p>
+                  <p className="font-semibold text-foreground">{accountName}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider mb-1">Account Number</p>
+                  <p className="text-xs text-muted-foreground font-semibold  tracking-wider mb-1">Account Number</p>
                   <p className="font-mono text-foreground font-medium">1234 5678 9012 3456</p>
                 </div>
                 {tempPassword && (
                   <div className="pt-4 border-t border-border mt-4">
-                    <p className="text-xs text-primary font-bold uppercase tracking-wider mb-1">Partner&apos;s Temp Password</p>
+                    <p className="text-xs text-primary font-semibold  tracking-wider mb-1">Partner&apos;s Temp Password</p>
                     <p className="font-mono text-foreground font-medium">{tempPassword}</p>
                     <p className="text-xs text-muted-foreground mt-1">Share this securely with {partnerEmail}. They can log in immediately.</p>
                   </div>
                 )}
             </div>
 
-            <Link href="/dashboard" className="block w-full py-4 bg-primary text-primary-foreground rounded-full font-bold transition-transform hover:scale-[1.02]">
+            <Link href="/dashboard" className="block w-full py-4 bg-primary text-primary-foreground rounded-full font-semibold transition-transform ">
                Go to Dashboard
             </Link>
           </div>

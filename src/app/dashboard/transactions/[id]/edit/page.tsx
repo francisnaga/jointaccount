@@ -117,37 +117,37 @@ export default function EditTransactionPage({ params }: { params: Promise<{ id: 
   if (loading) return <div className="flex justify-center p-20"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
   
   if (error === "Access Denied: Only Admins can edit transactions.") {
-      return <div className="p-8 text-center text-destructive font-bold">{error}</div>
+      return <div className="p-5 text-center text-destructive font-semibold">{error}</div>
   }
 
   return (
-    <div className="flex flex-col animate-in fade-in slide-in-from-right-4 pb-20">
+    <div className="flex flex-col    pb-20">
        <div className="flex items-center gap-4 mb-8">
-          <Link href={`/dashboard/transactions/${txId}`} className="w-10 h-10 flex items-center justify-center bg-card border border-border rounded-xl text-foreground hover:bg-foreground/5 transition-colors">
+          <Link href={`/dashboard/transactions/${txId}`} className="w-10 h-10 flex items-center justify-center bg-card border border-border rounded-lg text-foreground hover:bg-foreground/5 transition-colors">
              <ChevronLeft className="w-5 h-5" />
           </Link>
           <div>
-             <h1 className="font-bold text-foreground text-lg">{source || 'Transaction'}</h1>
+             <h1 className="font-semibold text-foreground text-lg">{source || 'Transaction'}</h1>
              <p className="text-xs text-muted-foreground">Edit Transaction</p>
           </div>
        </div>
 
-       {error && <div className="p-4 mb-6 bg-destructive/10 text-destructive rounded-2xl text-sm font-bold">{error}</div>}
+       {error && <div className="p-4 mb-6 bg-destructive/10 text-destructive rounded-lg text-sm font-semibold">{error}</div>}
 
        <form onSubmit={handleSave} className="space-y-5">
           <div className="space-y-2">
-             <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider ml-1">Amount</label>
-             <input suppressHydrationWarning type="number" step="0.01" required value={amount} onChange={e => setAmount(e.target.value)} className="w-full bg-card border border-border p-4 rounded-2xl text-foreground font-bold focus:outline-none focus:border-primary transition-colors" />
+             <label className="text-xs font-semibold text-muted-foreground  tracking-wider ml-1">Amount</label>
+             <input suppressHydrationWarning type="number" step="0.01" required value={amount} onChange={e => setAmount(e.target.value)} className="w-full bg-card border border-border p-4 rounded-lg text-foreground font-semibold focus:outline-none focus:border-primary transition-colors" />
           </div>
 
           <div className="space-y-2">
-             <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider ml-1">Source / Recipient</label>
-             <input suppressHydrationWarning type="text" required value={source} onChange={e => setSource(e.target.value)} className="w-full bg-card border border-border p-4 rounded-2xl text-foreground font-bold focus:outline-none focus:border-primary transition-colors" />
+             <label className="text-xs font-semibold text-muted-foreground  tracking-wider ml-1">Source / Recipient</label>
+             <input suppressHydrationWarning type="text" required value={source} onChange={e => setSource(e.target.value)} className="w-full bg-card border border-border p-4 rounded-lg text-foreground font-semibold focus:outline-none focus:border-primary transition-colors" />
           </div>
 
           <div className="space-y-2">
-             <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider ml-1">Category</label>
-             <select suppressHydrationWarning value={category} onChange={e => setCategory(e.target.value)} className="w-full bg-card border border-border p-4 rounded-2xl text-foreground font-bold focus:outline-none focus:border-primary transition-colors appearance-none">
+             <label className="text-xs font-semibold text-muted-foreground  tracking-wider ml-1">Category</label>
+             <select suppressHydrationWarning value={category} onChange={e => setCategory(e.target.value)} className="w-full bg-card border border-border p-4 rounded-lg text-foreground font-semibold focus:outline-none focus:border-primary transition-colors appearance-none">
                 <option value="Salary">Salary</option>
                 <option value="Deposit">Deposit</option>
                 <option value="Refund">Refund</option>
@@ -161,20 +161,20 @@ export default function EditTransactionPage({ params }: { params: Promise<{ id: 
           </div>
 
           <div className="space-y-2">
-             <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider ml-1">Date & Time</label>
-             <input suppressHydrationWarning type="datetime-local" required value={txDate} onChange={e => setTxDate(e.target.value)} className="w-full bg-card border border-border p-4 rounded-2xl text-foreground font-bold focus:outline-none focus:border-primary transition-colors" />
+             <label className="text-xs font-semibold text-muted-foreground  tracking-wider ml-1">Date & Time</label>
+             <input suppressHydrationWarning type="datetime-local" required value={txDate} onChange={e => setTxDate(e.target.value)} className="w-full bg-card border border-border p-4 rounded-lg text-foreground font-semibold focus:outline-none focus:border-primary transition-colors" />
           </div>
 
           <div className="space-y-2">
-             <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider ml-1">Notes</label>
-             <textarea suppressHydrationWarning value={notes} onChange={e => setNotes(e.target.value)} rows={3} className="w-full bg-card border border-border p-4 rounded-2xl text-foreground focus:outline-none focus:border-primary transition-colors resize-none" />
+             <label className="text-xs font-semibold text-muted-foreground  tracking-wider ml-1">Notes</label>
+             <textarea suppressHydrationWarning value={notes} onChange={e => setNotes(e.target.value)} rows={3} className="w-full bg-card border border-border p-4 rounded-lg text-foreground focus:outline-none focus:border-primary transition-colors resize-none" />
           </div>
 
           <div className="pt-4 flex gap-4">
-             <button type="button" onClick={handleDelete} disabled={saving} className="flex-1 py-4 bg-red-500/10 text-red-500 rounded-2xl font-bold text-center hover:bg-red-500/20 transition-colors flex items-center justify-center gap-2">
+             <button type="button" onClick={handleDelete} disabled={saving} className="flex-1 py-4 bg-red-500/10 text-red-500 rounded-lg font-semibold text-center hover:bg-red-500/20 transition-colors flex items-center justify-center gap-2">
                 <Trash2 className="w-4 h-4" /> Delete
              </button>
-             <button suppressHydrationWarning type="submit" disabled={saving} className="flex-1 py-4 bg-primary text-primary-foreground rounded-2xl font-bold text-center shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+             <button suppressHydrationWarning type="submit" disabled={saving} className="flex-1 py-4 bg-primary text-primary-foreground rounded-lg font-semibold text-center  hover: transition-all flex items-center justify-center gap-2">
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Save className="w-4 h-4" /> Save</>}
              </button>
           </div>

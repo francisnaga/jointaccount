@@ -37,14 +37,14 @@ export default async function TransactionDetailsPage({
   const isAdmin = profile?.role === 'admin'
 
   return (
-    <div className="flex flex-col animate-in fade-in slide-in-from-right-4 pb-24">
+    <div className="flex flex-col    pb-24">
        {/* Top Nav for Details */}
        <div className="flex items-center gap-4 mb-8">
-          <Link href="/dashboard/transactions" className="w-10 h-10 flex items-center justify-center bg-card border border-border rounded-xl text-foreground hover:bg-foreground/5 transition-colors">
+          <Link href="/dashboard/transactions" className="w-10 h-10 flex items-center justify-center bg-card border border-border rounded-lg text-foreground hover:bg-foreground/5 transition-colors">
              <ChevronLeft className="w-5 h-5" />
           </Link>
           <div>
-             <h1 className="font-bold text-foreground text-lg">Transaction Details</h1>
+             <h1 className="font-semibold text-foreground text-lg">Transaction Details</h1>
           </div>
        </div>
 
@@ -54,7 +54,7 @@ export default async function TransactionDetailsPage({
              {isCredit ? <DollarSign className="w-8 h-8" /> : <ShoppingCart className="w-8 h-8" />}
           </div>
           <div>
-             <h2 className="font-bold text-2xl text-foreground">
+             <h2 className="font-semibold text-2xl text-foreground">
                {(() => {
                  try {
                    const parsed = JSON.parse(tx.source || '{}')
@@ -70,31 +70,31 @@ export default async function TransactionDetailsPage({
 
        {/* Big Amount */}
        <div className="flex flex-col items-center justify-center mb-8">
-          <h2 className={`text-4xl font-bold mb-3 ${isCredit ? 'text-emerald-700' : 'text-rose-700'}`}>
+          <h2 className={`text-4xl font-semibold mb-3 ${isCredit ? 'text-emerald-700' : 'text-rose-700'}`}>
              {isCredit ? '+' : '-'}{formatCurrency(Math.abs(tx.amount))}
           </h2>
-          <div className="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-semibold uppercase tracking-[0.2em] rounded-full">
+          <div className="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-semibold   rounded-md">
              {tx.status}
           </div>
        </div>
 
        {/* Details List */}
-       <div className="bg-card border border-border rounded-3xl p-6 space-y-6 mb-8">
+       <div className="bg-card border border-border rounded-lg p-6 space-y-6 mb-8">
           <div className="flex items-center justify-between">
              <span className="text-sm font-semibold text-muted-foreground">Category</span>
-             <span className="text-sm font-bold text-foreground">{tx.category || 'General'}</span>
+             <span className="text-sm font-semibold text-foreground">{tx.category || 'General'}</span>
           </div>
           <div className="flex items-center justify-between">
              <span className="text-sm font-semibold text-muted-foreground">Payment Method</span>
-             <span className="text-sm font-bold text-foreground">{tx.payment_method || 'Bank Transfer'}</span>
+             <span className="text-sm font-semibold text-foreground">{tx.payment_method || 'Bank Transfer'}</span>
           </div>
           <div className="flex items-center justify-between">
              <span className="text-sm font-semibold text-muted-foreground">Account</span>
-             <span className="text-sm font-bold text-foreground">{tx.wallet?.name}</span>
+             <span className="text-sm font-semibold text-foreground">{tx.wallet?.name}</span>
           </div>
           <div className="flex items-center justify-between">
              <span className="text-sm font-semibold text-muted-foreground">Reference ID</span>
-             <span className="text-sm font-bold text-foreground">{tx.reference_id || tx.id.slice(0, 8).toUpperCase()}</span>
+             <span className="text-sm font-semibold text-foreground">{tx.reference_id || tx.id.slice(0, 8).toUpperCase()}</span>
           </div>
           <div className="flex flex-col space-y-2 border-t border-border pt-6">
              <span className="text-sm font-semibold text-muted-foreground">Notes</span>
@@ -113,12 +113,12 @@ export default async function TransactionDetailsPage({
 
        {/* Buttons */}
        <div className="space-y-4">
-          <Link href={`/dashboard/transactions/${txId}/receipt`} className="w-full block py-4 border border-border text-foreground rounded-2xl font-bold text-center hover:bg-foreground/5 transition-all">
+          <Link href={`/dashboard/transactions/${txId}/receipt`} className="w-full block py-4 border border-border text-foreground rounded-lg font-semibold text-center hover:bg-foreground/5 transition-all">
              View E-Receipt
           </Link>
           
           {isAdmin && (
-            <Link href={`/dashboard/transactions/${txId}/edit`} className="w-full block py-4 bg-slate-900 text-white rounded-2xl font-bold text-center shadow-lg hover:-translate-y-0.5 hover:shadow-xl transition-all">
+            <Link href={`/dashboard/transactions/${txId}/edit`} className="w-full block py-4 bg-slate-900 text-white rounded-lg font-semibold text-center   hover: transition-all">
                Edit Transaction
             </Link>
           )}

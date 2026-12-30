@@ -7,39 +7,13 @@ import { usePathname, useRouter } from 'next/navigation'
 /**
  * DesktopNavLink — used in the fixed sidebar on md+ screens.
  */
-export function DesktopNavLink({
-  href,
-  icon,
-  children,
-}: {
-  href: string
-  icon: React.ReactNode
-  children: React.ReactNode
-}) {
+export function DesktopNavLink({ href, children }: { href: string; children: React.ReactNode }) {
   const pathname = usePathname()
-  // Exact match for Overview, prefix match for everything else
-  const isActive =
-    href === '/dashboard'
-      ? pathname === '/dashboard'
-      : pathname?.startsWith(href)
-
+  const isActive = href === '/dashboard' ? pathname === href : pathname?.startsWith(href)
   return (
-    <Link
-      href={href}
-      className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all group ${
-        isActive
-          ? 'bg-foreground text-background'
-          : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
-      }`}
-    >
-      <span
-        className={`shrink-0 [&>svg]:w-4.5 [&>svg]:h-4.5 transition-transform ${
-          isActive ? '' : 'group-hover:scale-110'
-        }`}
-      >
-        {icon}
-      </span>
-      <span className="tracking-tight">{children}</span>
+    <Link href={href} aria-current={isActive ? 'page' : undefined}
+      className={`py-3 text-[15px] border-b-[3px] ${isActive ? 'border-white text-white font-semibold' : 'border-transparent text-white/75 hover:text-white'}`}>
+      {children}
     </Link>
   )
 }
@@ -62,7 +36,7 @@ export function NavLink({
   return (
     <Link
       href={href}
-      className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium group ${
+      className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all font-medium group ${
         isActive
           ? 'bg-primary text-primary-foreground shadow-md'
           : 'text-muted-foreground hover:text-foreground hover:bg-accent/5'
@@ -115,22 +89,19 @@ export function MobileLink({
       <span
         className={`[&>svg]:w-5 [&>svg]:h-5 transition-all duration-300 ${
           isActive
-            ? 'text-foreground -translate-y-0.5'
+            ? 'text-primary'
             : 'text-muted-foreground group-hover:text-foreground'
         }`}
       >
         {icon}
       </span>
       <span
-        className={`text-[9px] uppercase font-bold tracking-[0.15em] leading-none transition-all duration-300 ${
-          isActive ? 'text-foreground' : 'text-muted-foreground opacity-60 group-hover:opacity-100'
+        className={`text-xs font-semibold leading-none transition-all duration-300 ${
+          isActive ? 'text-primary' : 'text-muted-foreground'
         }`}
       >
         {label}
       </span>
-      {isActive && (
-        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-foreground animate-in fade-in zoom-in" />
-      )}
     </button>
   )
 }

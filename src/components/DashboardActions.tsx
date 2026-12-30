@@ -28,7 +28,7 @@ export function DashboardActions({ isAdmin }: { isAdmin: boolean }) {
           <div className="flex flex-col items-center gap-2">
             <button 
               onClick={() => handleAction('/dashboard/add-money')}
-              className="w-14 h-14 bg-primary text-primary-foreground rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all active:scale-95"
+              className="w-14 h-14 bg-primary text-primary-foreground rounded-full flex items-center justify-center  hover:  transition-all "
             >
                 <Plus className="w-6 h-6" />
             </button>
@@ -38,7 +38,7 @@ export function DashboardActions({ isAdmin }: { isAdmin: boolean }) {
           <div className="flex flex-col items-center gap-2">
             <button 
               onClick={() => handleAction('/dashboard/transfer')}
-              className="w-14 h-14 bg-card border border-border text-foreground rounded-full flex items-center justify-center shadow-sm hover:shadow-md hover:-translate-y-1 transition-all active:scale-95"
+              className="w-14 h-14 bg-card border border-border text-foreground rounded-full flex items-center justify-center  hover:  transition-all "
             >
                 <ArrowRight className="w-6 h-6" />
             </button>

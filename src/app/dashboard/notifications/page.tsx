@@ -32,13 +32,13 @@ export default async function NotificationsPage() {
     .order('created_at', { ascending: false })
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground p-4 md:p-6 pb-24 animate-in fade-in slide-in-from-bottom-4">
+    <div className="flex flex-col min-h-screen bg-background text-foreground p-4 md:p-6 pb-24   ">
       <div className="flex items-center justify-between mb-8">
          <Link href="/dashboard" className="p-2 -ml-2 rounded-full hover:bg-secondary/20 transition-colors">
             <ArrowLeft className="w-6 h-6 text-foreground" />
          </Link>
-         <h1 className="text-lg font-bold">Notifications</h1>
-         <button className="text-primary font-bold text-sm">Clear All</button>
+         <h1 className="text-lg font-semibold">Notifications</h1>
+         <button className="text-primary font-semibold text-sm">Clear All</button>
       </div>
 
       <PushPermissionBanner />
@@ -58,11 +58,11 @@ export default async function NotificationsPage() {
 
                return (
                   <div key={notif.id} className={`flex items-start gap-4 py-4 border-b border-border ${!isRead ? 'bg-primary/5' : ''}`}>
-                     <div className="w-12 h-12 shrink-0 bg-primary/10 rounded-full flex items-center justify-center text-primary shadow-sm mt-1">
+                     <div className="w-12 h-12 shrink-0 bg-primary/10 rounded-full flex items-center justify-center text-primary  mt-1">
                         <Bell className="w-5 h-5 fill-current" />
                      </div>
                      <div className="flex flex-col">
-                        <h3 className="font-bold text-[15px] mb-1 flex items-center gap-2">
+                        <h3 className="font-semibold text-[15px] mb-1 flex items-center gap-2">
                            {notif.title}
                            {!isRead && <span className="w-2 h-2 bg-primary rounded-full inline-block"></span>}
                         </h3>

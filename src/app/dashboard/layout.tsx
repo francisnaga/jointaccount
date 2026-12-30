@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { Home, Activity, MoreHorizontal, Briefcase, Bell, LayoutDashboard, Wallet, Users, Settings } from 'lucide-react'
+import { Home, Activity, MoreHorizontal, Briefcase, Bell } from 'lucide-react'
 import { MobileLink, DesktopNavLink } from '@/components/Navigation'
 import { WalletDropdown } from '@/components/WalletDropdown'
 import { CookieSync } from '@/components/CookieSync'
@@ -35,7 +35,6 @@ export default async function DashboardLayout({
     await supabase.from('profiles').update({ email: user.email }).eq('id', user.id)
   }
 
-  const isAdmin = profile?.role === 'admin'
 
   // Fetch wallets
   const { data: wallets } = await supabase
@@ -48,104 +47,39 @@ export default async function DashboardLayout({
   const activeWalletCookie = cookieStore.get('active_wallet_id')?.value
   const activeWallet = wallets?.find(w => w.id === activeWalletCookie) || wallets?.[0] || null
 
-  const initials = user.email ? user.email.slice(0, 2).toUpperCase() : 'JB'
 
   return (
     <div className="min-h-screen bg-background transition-colors duration-300">
       <CookieSync activeWalletId={activeWallet?.id} />
 
-      {/* ── Desktop Sidebar ─────────────────────────────────────── */}
-      <aside className="hidden md:flex fixed inset-y-0 left-0 w-64 flex-col bg-card border-r border-border z-40">
-        {/* Logo */}
-        <div className="h-16 flex items-center px-6 border-b border-border shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 bg-foreground rounded-lg flex items-center justify-center shrink-0">
-              <Wallet className="w-4 h-4 text-background" />
-            </div>
-            <span className="font-bold text-foreground text-base tracking-tight font-heading">Joint Bank</span>
+      <header className="bg-[#0A2F5C] text-white">
+        <div className="max-w-5xl mx-auto h-16 px-4 flex items-center justify-between">
+          <Link href="/dashboard" className="text-xl font-semibold">Joint Bank</Link>
+          <div className="flex items-center gap-3">
+            <span className="hidden md:inline text-sm text-white/80">{user.email}</span>
+            <div className="[&_button]:text-white"><ThemeToggle /></div>
+            <Link href="/dashboard/notifications" aria-label="Alerts" className="p-2"><Bell className="w-5 h-5" /></Link>
           </div>
         </div>
-
-        {/* Wallet Switcher */}
-        <div className="px-4 py-4 border-b border-border shrink-0">
-          {activeWallet ? (
-            <WalletDropdown wallets={wallets || []} activeWallet={activeWallet} />
-          ) : (
-            <span className="text-sm text-muted-foreground px-2">No Account</span>
-          )}
-        </div>
-
-        {/* Nav Links */}
-        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-          <DesktopNavLink href="/dashboard" icon={<LayoutDashboard className="w-4.5 h-4.5" />}>Overview</DesktopNavLink>
-          <DesktopNavLink href="/dashboard/transactions" icon={<Activity className="w-4.5 h-4.5" />}>Transactions</DesktopNavLink>
-          <DesktopNavLink href="/dashboard/wallets" icon={<Briefcase className="w-4.5 h-4.5" />}>Accounts</DesktopNavLink>
-          <DesktopNavLink href="/dashboard/members" icon={<Users className="w-4.5 h-4.5" />}>Members</DesktopNavLink>
-          <DesktopNavLink href="/dashboard/notifications" icon={<Bell className="w-4.5 h-4.5" />}>Notifications</DesktopNavLink>
+        <nav className="hidden md:flex max-w-5xl mx-auto px-4 gap-7">
+            <DesktopNavLink href="/dashboard">Accounts</DesktopNavLink>
+            <DesktopNavLink href="/dashboard/transactions">Activity</DesktopNavLink>
+            <DesktopNavLink href="/dashboard/wallets">All accounts</DesktopNavLink>
+            <DesktopNavLink href="/dashboard/members">Members</DesktopNavLink>
+            <DesktopNavLink href="/dashboard/notifications">Alerts</DesktopNavLink>
+            <DesktopNavLink href="/dashboard/profile">Profile & settings</DesktopNavLink>
         </nav>
+      </header>
 
-        {/* Bottom: Settings + User */}
-        <div className="px-3 pb-4 space-y-1 border-t border-border pt-4 shrink-0">
-          <DesktopNavLink href="/dashboard/profile" icon={<Settings className="w-4.5 h-4.5" />}>Settings</DesktopNavLink>
-          <div className="flex items-center gap-3 px-3 py-2.5 mt-2 rounded-xl bg-muted/40">
-            <div className="w-8 h-8 rounded-full bg-foreground text-background flex items-center justify-center text-xs font-bold shrink-0">
-              {initials}
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-foreground truncate">{user.email}</p>
-              <p className="text-[10px] text-muted-foreground capitalize">{isAdmin ? 'Administrator' : 'Member'}</p>
-            </div>
-            <ThemeToggle />
+      <div className="bg-card border-b border-border">
+        <div className="max-w-5xl mx-auto px-4 py-2 md:max-w-5xl">
+          <div className="max-w-xs">
+            {activeWallet ? <WalletDropdown wallets={wallets || []} activeWallet={activeWallet} /> : <span className="text-sm text-muted-foreground">No account</span>}
           </div>
-        </div>
-      </aside>
-
-      {/* ── Desktop Top Header (right of sidebar) ────────────────── */}
-      <div className="hidden md:flex fixed top-0 left-64 right-0 h-16 bg-background/95 backdrop-blur-md border-b border-border items-center justify-between px-8 z-30">
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <span className="font-semibold text-foreground">Dashboard</span>
-        </div>
-        <Link
-          href="/dashboard/notifications"
-          className="relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
-        >
-          <Bell className="w-4.5 h-4.5" />
-          <span className="absolute top-2 right-2 w-1.5 h-1.5 bg-red-500 rounded-full" />
-        </Link>
-      </div>
-
-      {/* ── Mobile Top Bar ────────────────────────────────────────── */}
-      <div className="md:hidden fixed top-0 left-0 right-0 h-16 pt-safe bg-background/80 backdrop-blur-md flex items-center justify-between px-4 z-50 border-b border-border">
-        <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 bg-foreground rounded-lg flex items-center justify-center shrink-0">
-            <Wallet className="w-4 h-4 text-background" />
-          </div>
-          {activeWallet ? (
-            <WalletDropdown wallets={wallets || []} activeWallet={activeWallet} />
-          ) : (
-            <span className="font-bold text-lg text-foreground">No Account</span>
-          )}
-        </div>
-        <div className="flex items-center gap-2">
-          <Link href="/dashboard/notifications" className="w-9 h-9 flex items-center justify-center text-foreground hover:bg-primary/5 rounded-full transition-colors relative">
-            <Bell className="w-5 h-5" />
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full" />
-          </Link>
         </div>
       </div>
 
-      {/* ── Main Content ─────────────────────────────────────────── */}
-      <main className="
-        /* Mobile: full width, bottom nav padding */
-        pt-16 pb-24 px-4
-        /* Desktop: offset sidebar + top header */
-        md:ml-64 md:pt-24 md:pb-10 md:px-8 lg:px-12
-        min-h-screen
-      ">
-        <div className="max-w-5xl mx-auto">
-          {children}
-        </div>
-      </main>
+      <main className="max-w-5xl mx-auto px-4 pt-6 pb-28 md:pb-12">{children}</main>
 
       {/* ── Mobile Bottom Nav ─────────────────────────────────────── */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-xl border-t border-border flex items-center justify-around p-3 z-50 pb-safe-bottom">

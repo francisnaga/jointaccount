@@ -9,7 +9,7 @@ export default function Loading() {
         <div className="absolute inset-0 flex items-center justify-center">
             <div className="h-8 w-8 rounded-full bg-primary/10 blur-xl animate-pulse" />
         </div>
-        <p className="mt-4 text-sm font-bold text-primary tracking-[0.3em] uppercase animate-pulse text-center">
+        <p className="mt-4 text-sm font-semibold text-primary   animate-pulse text-center">
             Securing Connection...
         </p>
       </div>

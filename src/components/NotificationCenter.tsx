@@ -145,7 +145,7 @@ export function NotificationCenter({
   }
 
   if (!mounted) return (
-    <div className="w-10 h-10 flex items-center justify-center text-muted-foreground opacity-50">
+    <div className="w-10 h-10 flex items-center justify-center text-muted-foreground ">
       <Bell className="w-5 h-5" />
     </div>
   )
@@ -157,11 +157,11 @@ export function NotificationCenter({
           e.stopPropagation()
           setIsOpen(!isOpen)
         }}
-        className="relative w-10 h-10 flex items-center justify-center text-muted-foreground hover:text-primary transition-all active:scale-95 group rounded-xl hover:bg-primary/5 focus:outline-none"
+        className="relative w-10 h-10 flex items-center justify-center text-muted-foreground hover:text-primary transition-all  group rounded-lg hover:bg-primary/5 focus:outline-none"
       >
         <Bell className="w-5 h-5 group-hover:rotate-12 transition-transform" />
         {unreadCount > 0 && (
-          <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-primary rounded-full border-2 border-background shadow-sm animate-pulse" />
+          <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-primary rounded-full border-2 border-background  animate-pulse" />
         )}
       </button>
 
@@ -179,14 +179,14 @@ export function NotificationCenter({
               scale: 0.95, 
               y: side === 'bottom' ? 10 : -10 
             }}
-            className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} ${side === 'bottom' ? 'mt-4 top-full' : 'mb-4 bottom-full'} w-80 bg-card border border-border rounded-2xl shadow-2xl z-[100] overflow-hidden ${align === 'left' ? 'md:translate-x-full md:left-2' : ''}`}
+            className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} ${side === 'bottom' ? 'mt-4 top-full' : 'mb-4 bottom-full'} w-80 bg-card border border-border rounded-lg  z-[100] overflow-hidden ${align === 'left' ? 'md:translate-x-full md:left-2' : ''}`}
           >
               <div className="p-4 border-b border-border bg-secondary/50 flex items-center justify-between">
-                <h3 className="text-meta text-muted-foreground">Notifications</h3>
+                <h3 className="text-sm text-muted-foreground">Notifications</h3>
                 {unreadCount > 0 && (
                   <button 
                       onClick={markAllAsRead}
-                      className="text-micro text-primary hover:underline font-black"
+                      className="text-sm text-primary hover:underline font-semibold"
                   >
                       Mark all read
                   </button>
@@ -208,11 +208,11 @@ export function NotificationCenter({
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex justify-between items-start">
-                          <p className={`text-xs font-bold ${notif.is_read ? 'text-muted-foreground' : 'text-foreground'}`}>{notif.title}</p>
+                          <p className={`text-xs font-semibold ${notif.is_read ? 'text-muted-foreground' : 'text-foreground'}`}>{notif.title}</p>
                           {!notif.is_read && <span className="w-1.5 h-1.5 bg-primary rounded-full mt-1.5" />}
                         </div>
-                        <p className="text-[10px] text-muted-foreground mt-1 leading-relaxed">{notif.message}</p>
-                        <p className="text-[8px] text-muted-foreground/40 mt-2 font-medium uppercase tracking-widest">
+                        <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{notif.message}</p>
+                        <p className="text-xs text-muted-foreground/40 mt-2 font-medium  ">
                           {formatTime(notif.created_at)}
                         </p>
                       </div>
@@ -222,10 +222,10 @@ export function NotificationCenter({
 
                 {notifications.length === 0 && (
                   <div className="p-16 text-center">
-                    <div className="w-10 h-10 bg-secondary rounded-xl flex items-center justify-center mx-auto mb-4 opacity-20">
+                    <div className="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center mx-auto mb-4 opacity-20">
                       <Bell className="w-5 h-5" />
                     </div>
-                    <p className="text-micro text-muted-foreground opacity-40">Awaiting significant activity...</p>
+                    <p className="text-sm text-muted-foreground ">No activity yet.</p>
                   </div>
                 )}
               </div>

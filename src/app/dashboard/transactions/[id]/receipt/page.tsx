@@ -99,7 +99,7 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
   }
 
   if (loading) return <div className="flex justify-center p-20"><Loader2 className="w-8 h-8 animate-spin text-slate-700" /></div>
-  if (!tx) return <div className="p-8 text-center text-destructive">Transaction not found.</div>
+  if (!tx) return <div className="p-5 text-center text-destructive">Transaction not found.</div>
 
   const isCredit = tx.type === 'credit'
   const dateObj = new Date(tx.transaction_date)
@@ -107,19 +107,19 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
   const timeStr = dateObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
 
   return (
-    <div className="flex flex-col animate-in fade-in slide-in-from-bottom-4 pb-24 max-w-md mx-auto w-full">
+    <div className="flex flex-col    pb-24 max-w-md mx-auto w-full">
        
        {/* UI Header - Hidden when printing */}
        <div className="flex items-center justify-between mb-8 print:hidden">
-          <Link href={`/dashboard/transactions/${txId}`} className="w-10 h-10 flex items-center justify-center bg-card border border-border rounded-xl text-foreground hover:bg-foreground/5 transition-colors">
+          <Link href={`/dashboard/transactions/${txId}`} className="w-10 h-10 flex items-center justify-center bg-card border border-border rounded-lg text-foreground hover:bg-foreground/5 transition-colors">
              <ChevronLeft className="w-5 h-5" />
           </Link>
-          <h1 className="font-bold text-foreground text-lg">E-Receipt</h1>
+          <h1 className="font-semibold text-foreground text-lg">E-Receipt</h1>
           <div className="relative">
              <button 
                onClick={() => setShowDownloadOptions(!showDownloadOptions)}
                disabled={downloading}
-               className="w-10 h-10 flex items-center justify-center bg-slate-100 text-slate-900 rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-50"
+               className="w-10 h-10 flex items-center justify-center bg-slate-100 text-slate-900 rounded-lg hover:bg-slate-200 transition-colors disabled:opacity-50"
              >
                 {downloading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Download className="w-5 h-5" />}
              </button>
@@ -127,7 +127,7 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
              {showDownloadOptions && (
                <>
                  <div className="fixed inset-0 z-40" onClick={() => setShowDownloadOptions(false)} />
-                 <div className="absolute top-12 right-0 bg-card border border-border rounded-2xl shadow-lg z-50 overflow-hidden min-w-[200px]">
+                 <div className="absolute top-12 right-0 bg-card border border-border rounded-lg  z-50 overflow-hidden min-w-[200px]">
                    <button
                      onClick={downloadAsImage}
                      className="w-full flex items-center gap-3 px-4 py-3 text-foreground hover:bg-foreground/5 transition-colors text-left"
