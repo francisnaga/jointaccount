@@ -99,17 +99,19 @@ export function BalanceCard({
 
   return (
     <section className="bg-card border border-border rounded-lg">
-      <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-b border-border">
-        <h2>Joint account (...{shortId.slice(-4)})</h2>
-        <button
-          type="button"
-          onClick={handleCopy}
-          className="flex items-center gap-1.5 text-sm font-semibold text-primary px-2 -mr-2 rounded-md hover:bg-primary/5"
-        >
-          <Copy className="w-4 h-4" />
-          {copied ? 'Copied' : 'Copy account ID'}
-        </button>
-      </div>
+      {isAdmin && (
+        <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-b border-border">
+          <h2>Joint account (...{shortId.slice(-4)})</h2>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="flex items-center gap-1.5 text-sm font-semibold text-primary px-2 -mr-2 rounded-md hover:bg-primary/5"
+          >
+            <Copy className="w-4 h-4" />
+            {copied ? 'Copied' : 'Copy account ID'}
+          </button>
+        </div>
+      )}
       <div className="px-5 py-5">
         <p className="text-4xl font-light tabular-nums">{hideBalance ? '$••••••' : formatCurrency(balance)}</p>
         <div className="flex items-center gap-3">
@@ -130,7 +132,6 @@ export function BalanceCard({
             </Link>
           ))}
         </div>
-        {!isAdmin && <p className="mt-3 text-sm text-muted-foreground">You have view-only access.</p>}
       </div>
     </section>
   )
