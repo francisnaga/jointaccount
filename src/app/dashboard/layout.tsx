@@ -54,7 +54,7 @@ export default async function DashboardLayout({
     <div className="min-h-screen bg-background transition-colors duration-300">
       <CookieSync activeWalletId={activeWallet?.id} />
 
-      <header className="bg-[#0A2F5C] text-white pt-[env(safe-area-inset-top)] print:hidden">
+      <header className="bg-[#0A2F5C] dark:bg-[#1C1C1E] text-white pt-[env(safe-area-inset-top)] print:hidden">
         <div className="max-w-5xl mx-auto h-16 px-4 flex items-center justify-between gap-3">
           <Link href="/dashboard" className="text-xl font-semibold whitespace-nowrap shrink-0">Joint Bank</Link>
           <div className="flex items-center gap-2 min-w-0">
