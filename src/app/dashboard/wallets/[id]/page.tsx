@@ -8,6 +8,12 @@ export default async function WalletDetailsPage({ params }: { params: Promise<{ 
   const supabase = await createClient()
   const { id } = await params
 
+  const { data: { user } } = await supabase.auth.getUser()
+  const { data: profile } = user
+    ? await supabase.from('profiles').select('role').eq('id', user.id).single()
+    : { data: null }
+  const isAdmin = profile?.role === 'admin'
+
   // RLS ensures viewer can only see this if they are a member
   const { data: wallet } = await supabase
     .from('wallets')
@@ -54,9 +60,11 @@ export default async function WalletDetailsPage({ params }: { params: Promise<{ 
              ${Number(balanceData?.balance || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
           </h2>
           <div className="flex flex-wrap justify-center gap-3 mt-5">
-             <Link href={`/dashboard/wallets/${wallet.id}/members`} className="px-4 py-2 bg-muted text-foreground text-xs font-semibold rounded-md flex items-center gap-1.5 hover:bg-muted/80 transition-colors">
-                <Users className="w-4 h-4" /> Members
-             </Link>
+             {isAdmin && (
+               <Link href={`/dashboard/wallets/${wallet.id}/members`} className="px-4 py-2 bg-muted text-foreground text-xs font-semibold rounded-md flex items-center gap-1.5 hover:bg-muted/80 transition-colors">
+                  <Users className="w-4 h-4" /> Members
+               </Link>
+             )}
              <Link href={`/dashboard/wallets/${wallet.id}/settings`} className="px-4 py-2 bg-muted text-foreground text-xs font-semibold rounded-md flex items-center gap-1.5 hover:bg-muted/80 transition-colors">
                 <Settings className="w-4 h-4" /> Settings
              </Link>

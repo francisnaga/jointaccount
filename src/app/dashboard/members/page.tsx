@@ -17,6 +17,7 @@ export default function MembersPage() {
   const [success, setSuccess] = useState<string | null>(null)
   
   const [email, setEmail] = useState('')
+  const [userEmail, setUserEmail] = useState<string | null>(null)
   const [members, setMembers] = useState<any[]>([])
   const [isAdmin, setIsAdmin] = useState(false)
 
@@ -28,9 +29,13 @@ export default function MembersPage() {
 
         const { data: { user } } = await supabase.auth.getUser()
         if (!user) throw new Error("Not authenticated")
+        setUserEmail(user.email || null)
 
         const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single()
-        setIsAdmin(profile?.role === 'admin')
+        const admin = profile?.role === 'admin'
+        setIsAdmin(admin)
+
+        if (!admin) return
 
         // Fetch wallet members
         const { data: memberData, error: memberError } = await supabase
@@ -134,8 +139,8 @@ export default function MembersPage() {
              <ChevronLeft className="w-5 h-5" />
           </Link>
           <div>
-             <h1 className="font-semibold text-foreground text-lg">Account Members</h1>
-             <p className="text-xs text-muted-foreground">Manage people with access</p>
+             <h1 className="font-semibold text-foreground text-lg">{isAdmin ? 'Account Members' : 'Account Email'}</h1>
+             <p className="text-xs text-muted-foreground">{isAdmin ? 'Manage people with access' : 'Your signed-in email address'}</p>
           </div>
        </div>
 
@@ -172,10 +177,16 @@ export default function MembersPage() {
        )}
 
        <div>
-          <h2 className="text-xs font-semibold text-muted-foreground  tracking-wider mb-4 ml-2">Current Members</h2>
+          <h2 className="text-xs font-semibold text-muted-foreground tracking-wider mb-4 ml-1">
+            {isAdmin ? 'Current Members' : 'Account Email'}
+          </h2>
           
           {fetching ? (
              <div className="flex justify-center p-5"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
+          ) : !isAdmin ? (
+             <div className="bg-card border border-border rounded-lg p-4">
+                <p className="font-semibold text-sm text-foreground break-all">{userEmail || 'No email on file'}</p>
+             </div>
           ) : (
              <div className="space-y-3">
                  {members.map(member => {

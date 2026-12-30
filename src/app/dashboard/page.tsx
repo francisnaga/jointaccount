@@ -99,9 +99,9 @@ export default async function DashboardPage() {
       <section className="bg-card border border-border rounded-lg divide-y divide-border">
         <h2 className="px-5 py-3">Account services</h2>
         <div className="py-1">
-          <Link href="/dashboard/members" className="block px-5 py-3 text-[15px] font-semibold text-primary hover:bg-muted">People on this account</Link>
           <Link href="/dashboard/notifications" className="block px-5 py-3 text-[15px] font-semibold text-primary hover:bg-muted">Alerts</Link>
           {isAdmin && (<>
+          <Link href="/dashboard/members" className="block px-5 py-3 text-[15px] font-semibold text-primary hover:bg-muted">People on this account</Link>
           <Link href="/admin/notifications" className="block px-5 py-3 text-[15px] font-semibold text-primary hover:bg-muted">Send an alert</Link>
           <Link href="/admin/users" className="block px-5 py-3 text-[15px] font-semibold text-primary hover:bg-muted">Manage clients</Link>
           <Link href="/admin/dashboard" className="block px-5 py-3 text-[15px] font-semibold text-primary hover:bg-muted">Admin portal</Link>

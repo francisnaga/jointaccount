@@ -48,13 +48,19 @@ export default async function AccountMembersPage({ params }: { params: Promise<{
             <ArrowLeft className="w-5 h-5" />
          </Link>
          <div className="flex flex-col items-center">
-            <h1 className="text-base font-semibold text-foreground">Account Members</h1>
+            <h1 className="text-base font-semibold text-foreground">{isAdmin ? 'Account Members' : 'Account Email'}</h1>
          </div>
          <div className="w-10" />
       </header>
 
       <div className="px-5 py-6 space-y-5">
-        
+        {!isAdmin ? (
+          <div className="bg-card border border-border rounded-lg p-4 space-y-1">
+            <p className="text-xs font-semibold text-muted-foreground">Account email</p>
+            <p className="text-sm font-semibold text-foreground break-all">{user.email || 'No email on file'}</p>
+          </div>
+        ) : (
+        <>
         {/* Manager Section */}
         <div className="space-y-4">
            <h3 className="text-xs font-semibold   text-muted-foreground ml-2">Manager (Full Access)</h3>
@@ -108,7 +114,8 @@ export default async function AccountMembersPage({ params }: { params: Promise<{
         <div className="text-center mt-8">
            <p className="text-xs   font-semibold text-muted-foreground/50">Only the manager can make changes to the account.</p>
         </div>
-
+        </>
+        )}
       </div>
     </div>
   )

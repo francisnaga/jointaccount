@@ -36,6 +36,8 @@ export default async function DashboardLayout({
   }
 
 
+  const isAdmin = profile?.role === 'admin'
+
   // Fetch wallets
   const { data: wallets } = await supabase
     .from('wallets')
@@ -65,7 +67,7 @@ export default async function DashboardLayout({
             <DesktopNavLink href="/dashboard">Accounts</DesktopNavLink>
             <DesktopNavLink href="/dashboard/transactions">Activity</DesktopNavLink>
             <DesktopNavLink href="/dashboard/wallets">All accounts</DesktopNavLink>
-            <DesktopNavLink href="/dashboard/members">Members</DesktopNavLink>
+            {isAdmin && <DesktopNavLink href="/dashboard/members">Members</DesktopNavLink>}
             <DesktopNavLink href="/dashboard/notifications">Alerts</DesktopNavLink>
             <DesktopNavLink href="/dashboard/profile">Profile & settings</DesktopNavLink>
         </nav>

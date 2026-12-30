@@ -7,6 +7,13 @@ export default async function ViewerWalletsPage() {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return null
 
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single()
+  const isAdmin = profile?.role === 'admin'
+
   // RLS filters these queries automatically!
   const { data: wallets } = await supabase
     .from('wallets')
@@ -24,7 +31,9 @@ export default async function ViewerWalletsPage() {
           <Link key={wallet.id} href={`/dashboard/wallets/${wallet.id}`} className="flex justify-between gap-4 px-5 py-4 hover:bg-muted">
             <span className="min-w-0">
               <span className="block font-semibold truncate">{wallet.name} (...{wallet.id.slice(0, 8).slice(-4).toUpperCase()})</span>
-              <span className="block text-sm text-muted-foreground">People on account: {wallet.wallet_members?.[0]?.count || 0}</span>
+              <span className="block text-sm text-muted-foreground truncate">
+                {isAdmin ? `People on account: ${wallet.wallet_members?.[0]?.count || 0}` : user.email}
+              </span>
             </span>
             <span className="text-primary font-semibold shrink-0">View</span>
           </Link>
