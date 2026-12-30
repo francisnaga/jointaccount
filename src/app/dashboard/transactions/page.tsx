@@ -1,9 +1,9 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
-import Link from 'next/link'
 import { cookies } from 'next/headers'
 import { WalletCards } from '@/components/icons'
 import { ActivityList } from '@/components/ActivityList'
+import { ActivityTabs } from '@/components/ActivityTabs'
 
 export default async function TransactionsPage({
   searchParams,
@@ -61,11 +61,7 @@ export default async function TransactionsPage({
   return (
     <div className="space-y-4">
       <h1>Account activity</h1>
-      <nav className="flex gap-6 border-b border-border">
-        {[['all', 'All'], ['in', 'Money in'], ['out', 'Money out']].map(([key, label]) => (
-          <Link key={key} href={`/dashboard/transactions?tab=${key}`} className={`py-2 border-b-[3px] font-semibold ${tab === key ? 'border-primary text-primary' : 'border-transparent text-muted-foreground'}`}>{label}</Link>
-        ))}
-      </nav>
+      <ActivityTabs activeTab={tab} />
       <ActivityList transactions={transactions || []} />
     </div>
   )

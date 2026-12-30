@@ -1,8 +1,8 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { Copy, ArrowsLeftRight, Plus, ReceiptText, Users } from '@/components/icons'
-import { useRouter } from 'next/navigation'
+import Link, { useLinkStatus } from 'next/link'
+import { Copy, ArrowsLeftRight, Plus, ReceiptText, Users, Loader2 } from '@/components/icons'
 
 function urlBase64ToUint8Array(base64String: string) {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4)
@@ -13,6 +13,22 @@ function urlBase64ToUint8Array(base64String: string) {
     outputArray[i] = rawData.charCodeAt(i)
   }
   return outputArray
+}
+
+function ActionIconInner({ label, icon }: { label: string; icon: React.ReactNode }) {
+  const { pending } = useLinkStatus()
+  return (
+    <span className="flex flex-col items-center gap-2 text-sm font-semibold">
+      <span
+        className={`w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center transition-transform ${
+          pending ? 'opacity-80 scale-95' : ''
+        }`}
+      >
+        {pending ? <Loader2 className="w-6 h-6 animate-spin" /> : icon}
+      </span>
+      <span className={pending ? 'text-primary' : ''}>{label}</span>
+    </span>
+  )
 }
 
 export function BalanceCard({
@@ -26,7 +42,6 @@ export function BalanceCard({
 }) {
   const [hideBalance, setHideBalance] = useState(false)
   const [copied, setCopied] = useState(false)
-  const router = useRouter()
 
   const shortId = walletId ? walletId.split('-')[0].toUpperCase() : 'UNKNOWN'
 
@@ -65,30 +80,47 @@ export function BalanceCard({
     }
   }, [])
 
+  const actions = [
+    ...(isAdmin
+      ? ([
+          ['/dashboard/transfer', 'Transfer', <ArrowsLeftRight key="t" className="w-6 h-6" />],
+          ['/dashboard/add-money', 'Add money', <Plus key="a" className="w-6 h-6" />],
+        ] as const)
+      : []),
+    ['/dashboard/transactions', 'Activity', <ReceiptText key="r" className="w-6 h-6" />] as const,
+    ...(isAdmin ? ([['/dashboard/members', 'People', <Users key="p" className="w-6 h-6" />]] as const) : []),
+  ]
+
   return (
     <section className="bg-card border border-border rounded-lg">
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-b border-border">
         <h2>Joint account (...{shortId.slice(-4)})</h2>
-        <button onClick={handleCopy} className="flex items-center gap-1.5 text-sm font-semibold text-primary">
-          <Copy className="w-4 h-4" />{copied ? 'Copied' : 'Copy account ID'}
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="flex items-center gap-1.5 text-sm font-semibold text-primary px-2 -mr-2 rounded-md hover:bg-primary/5"
+        >
+          <Copy className="w-4 h-4" />
+          {copied ? 'Copied' : 'Copy account ID'}
         </button>
       </div>
       <div className="px-5 py-5">
         <p className="text-4xl font-light tabular-nums">{hideBalance ? '$••••••' : formatCurrency(balance)}</p>
         <div className="flex items-center gap-3">
           <span className="text-sm text-muted-foreground">Available balance</span>
-          <button onClick={() => setHideBalance(!hideBalance)} className="text-sm font-semibold text-primary">{hideBalance ? 'Show' : 'Hide'}</button>
+          <button
+            type="button"
+            onClick={() => setHideBalance(!hideBalance)}
+            className="text-sm font-semibold text-primary px-2 rounded-md hover:bg-primary/5"
+          >
+            {hideBalance ? 'Show' : 'Hide'}
+          </button>
         </div>
         <div className={`grid gap-2 mt-5 sm:max-w-md ${isAdmin ? 'grid-cols-4' : 'grid-cols-1 max-w-[100px]'}`}>
-          {[
-            ...(isAdmin ? [['/dashboard/transfer', 'Transfer', ArrowsLeftRight], ['/dashboard/add-money', 'Add money', Plus]] as const : []),
-            ['/dashboard/transactions', 'Activity', ReceiptText] as const,
-            ...(isAdmin ? [['/dashboard/members', 'People', Users]] as const : []),
-          ].map(([href, label, Icon]) => (
-            <button key={href} onClick={() => router.push(href)} className="flex flex-col items-center gap-2 text-sm font-semibold active:opacity-70">
-              <span className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center"><Icon className="w-6 h-6" /></span>
-              {label}
-            </button>
+          {actions.map(([href, label, icon]) => (
+            <Link key={href} href={href} prefetch className="flex justify-center">
+              <ActionIconInner label={label} icon={icon} />
+            </Link>
           ))}
         </div>
         {!isAdmin && <p className="mt-3 text-sm text-muted-foreground">You have view-only access.</p>}

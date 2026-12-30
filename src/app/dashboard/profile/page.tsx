@@ -1,15 +1,14 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
 import { ChevronRight, Settings, Bell, Moon, Sun, MessageCircle, LogOut } from '@/components/icons'
 import { useTheme } from 'next-themes'
 import Link from 'next/link'
 import { signOutAction } from '../settings/actions'
+import { SubmitButton } from '@/components/SubmitButton'
 
 export default function ProfilePage() {
-  const router = useRouter()
   const supabase = createClient()
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
@@ -55,10 +54,8 @@ export default function ProfilePage() {
 
   const supportUrl = process.env.NEXT_PUBLIC_SUPPORT_TELEGRAM_URL || 'https://t.me/betaratatr'
 
-  if (!mounted) return null
-
   return (
-    <div className="flex flex-col    space-y-6 pb-20 max-w-xl">
+    <div className="flex flex-col space-y-6 pb-20 max-w-xl">
        <div>
          <h1 className="font-semibold text-foreground text-2xl tracking-tight font-heading">Settings</h1>
          <p className="text-sm text-muted-foreground mt-1">Manage your account preferences</p>
@@ -94,15 +91,19 @@ export default function ProfilePage() {
              <p className="text-xs text-muted-foreground mt-2 ml-9">Receive alerts for new transactions and account changes.</p>
           </div>
 
-          <div className="p-4 bg-card border border-border rounded-lg flex items-center justify-between cursor-pointer" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+          <button
+            type="button"
+            className="w-full p-4 bg-card border border-border rounded-lg flex items-center justify-between text-left hover:bg-muted/60 transition-colors"
+            onClick={() => mounted && setTheme(theme === 'dark' ? 'light' : 'dark')}
+          >
              <div className="flex items-center gap-4">
-                {theme === 'dark' ? <Moon className="w-5 h-5 text-primary" /> : <Sun className="w-5 h-5 text-primary" />}
+                {mounted && theme === 'dark' ? <Moon className="w-5 h-5 text-primary" /> : <Sun className="w-5 h-5 text-primary" />}
                 <span className="font-semibold text-sm text-foreground">Theme</span>
              </div>
-             <span className="text-xs font-semibold text-muted-foreground bg-secondary/20 px-3 py-1 rounded-md  tracking-wider">
-                {theme === 'dark' ? 'Dark' : 'Light'}
+             <span className="text-xs font-semibold text-muted-foreground bg-muted px-3 py-1 rounded-md">
+                {mounted ? (theme === 'dark' ? 'Dark' : 'Light') : '…'}
              </span>
-          </div>
+          </button>
 
           <Link href="/dashboard/settings/password" className="w-full flex items-center justify-between p-4 bg-card border border-border rounded-lg group hover:border-primary/50 transition-colors">
              <div className="flex items-center gap-4">
@@ -122,13 +123,15 @@ export default function ProfilePage() {
        </div>
 
        <form action={signOutAction} className="mt-8">
-          <button className="w-full flex items-center justify-between p-4 bg-red-500/5 border border-red-500/20 rounded-lg group hover:bg-red-500/10 transition-colors">
-             <div className="flex items-center gap-4">
-                <LogOut className="w-5 h-5 text-red-500" />
-                <span className="font-semibold text-sm text-red-500">Sign out</span>
-             </div>
-             <ChevronRight className="w-5 h-5 text-red-500/50" />
-          </button>
+          <SubmitButton
+            loadingText="Signing out…"
+            className="w-full justify-between p-4 bg-destructive/5 border border-destructive/20 rounded-lg text-destructive hover:bg-destructive/10 transition-colors"
+          >
+             <span className="flex items-center gap-4">
+                <LogOut className="w-5 h-5 text-destructive" />
+                <span className="font-semibold text-sm text-destructive">Sign out</span>
+             </span>
+          </SubmitButton>
        </form>
     </div>
   )

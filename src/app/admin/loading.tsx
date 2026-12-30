@@ -1,14 +1,13 @@
-import React from 'react'
-
 export default function Loading() {
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background/90 backdrop-blur-sm">
-      <div className="flex flex-col items-center justify-center">
-        <div className="h-12 w-12 rounded-full border-2 border-primary/20 border-t-primary animate-spin" />
-        <p className="mt-4 text-sm font-semibold text-muted-foreground text-center">
-            Loading admin portal…
-        </p>
+    <div className="space-y-5 pb-20" role="status" aria-label="Loading">
+      <div className="skeleton h-8 w-48" />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="skeleton h-36 w-full" />
+        ))}
       </div>
+      <div className="skeleton h-64 w-full" />
     </div>
   )
 }
