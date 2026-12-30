@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
-import { Plus, Briefcase, ChevronRight, Loader2 } from 'lucide-react'
+import { Plus, Briefcase, ChevronRight, Loader2 } from '@/components/icons'
 import Link from 'next/link'
 
 export default function JointAccountsPage() {

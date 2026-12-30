@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Landmark, Layers, Shield, ArrowUpRight, ArrowDownLeft, CreditCard } from 'lucide-react'
+import { ArrowLeft, Landmark, Layers, Shield, ArrowUpRight, ArrowDownLeft, CreditCard } from '@/components/icons'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 
 export default async function ViewerWalletHistoryPage({ params }: { params: Promise<{ id: string }> }) {

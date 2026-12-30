@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
-import { Loader2 } from 'lucide-react'
+import { Loader2 } from '@/components/icons'
 import { ReceiptSheet } from '@/components/ReceiptSheet'
 import Link from 'next/link'
 import { use } from 'react'
@@ -21,6 +21,7 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
   const [tx, setTx] = useState<any>(null)
   const [loading, setLoading] = useState(true)
   const [downloading, setDownloading] = useState(false)
+  const [notice, setNotice] = useState('')
   const [showDownloadOptions, setShowDownloadOptions] = useState(false)
 
   useEffect(() => {
@@ -50,10 +51,10 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
       link.href = canvas.toDataURL('image/png')
       link.download = `receipt-${tx.id.slice(0, 8)}.png`
       link.click()
-      alert('Receipt downloaded successfully!')
+      setNotice('Receipt saved to your downloads.')
     } catch (error) {
       console.error('Error downloading image:', error)
-      alert('Failed to download receipt. Please try again.')
+      setNotice('The receipt didn’t download. Try again.')
     } finally {
       setDownloading(false)
       setShowDownloadOptions(false)
@@ -88,10 +89,10 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
       }
       pdf.addImage(imgData, 'PNG', margin, margin, imgWidth, imgHeight)
       pdf.save(`receipt-${tx.id.slice(0, 8)}.pdf`)
-      alert('Receipt downloaded successfully!')
+      setNotice('Receipt saved to your downloads.')
     } catch (error) {
       console.error('Error downloading PDF:', error)
-      alert('Failed to download receipt. Please try again.')
+      setNotice('The receipt didn’t download. Try again.')
     } finally {
       setDownloading(false)
       setShowDownloadOptions(false)
@@ -101,17 +102,16 @@ export default function ReceiptPage({ params }: { params: Promise<{ id: string }
   if (loading) return <div className="flex justify-center p-20"><Loader2 className="w-8 h-8 animate-spin text-slate-700" /></div>
   if (!tx) return <div className="p-5 text-center text-destructive">Transaction not found.</div>
 
-  const btn = 'rounded-md px-5 font-semibold disabled:opacity-60'
-
   return (
     <div className="max-w-lg mx-auto w-full space-y-4">
       <Link href={`/dashboard/transactions/${txId}`} className="inline-block py-2 font-semibold text-primary print:hidden">Back to transaction</Link>
       <div ref={receiptRef}>
         <ReceiptSheet tx={tx} accountName={tx.wallet?.name} />
       </div>
-      <div className="flex gap-3 print:hidden">
-        <button onClick={downloadAsPDF} disabled={downloading} className={`flex-1 bg-primary text-primary-foreground ${btn}`}>{downloading ? 'Preparing…' : 'Download PDF'}</button>
-        <button onClick={downloadAsImage} disabled={downloading} className={`flex-1 border border-primary text-primary ${btn}`}>Save image</button>
+      {notice && <p role="status" className="text-center text-sm print:hidden">{notice}</p>}
+      <div className="flex flex-col sm:flex-row gap-3 print:hidden">
+        <button onClick={downloadAsPDF} disabled={downloading} className="btn btn-primary">{downloading ? 'Preparing…' : 'Download PDF'}</button>
+        <button onClick={downloadAsImage} disabled={downloading} className="btn btn-secondary">Save image</button>
       </div>
       <style>{`@media print { header, nav { display: none !important; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`}</style>
     </div>

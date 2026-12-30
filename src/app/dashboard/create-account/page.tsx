@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
 import { inviteUserToWallet } from '@/app/actions'
-import { ChevronLeft, Loader2, Users, CheckCircle2, ShieldCheck, HelpCircle } from 'lucide-react'
+import { ChevronLeft, Loader2, Users, CheckCircle2, ShieldCheck, HelpCircle } from '@/components/icons'
 import Link from 'next/link'
 
 export default function CreateAccountPage() {

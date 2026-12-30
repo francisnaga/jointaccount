@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { notFound, redirect } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft } from '@/components/icons'
 
 export default async function AccountSettingsPage({ params }: { params: Promise<{ id: string }> }) {
   const supabase = await createClient()

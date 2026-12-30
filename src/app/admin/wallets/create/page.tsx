@@ -1,7 +1,7 @@
 
 import { createWallet } from '../actions'
 import Link from 'next/link'
-import { ArrowLeft, CreditCard, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, CreditCard, ShieldCheck } from '@/components/icons'
 import { SubmitButton } from '@/components/SubmitButton'
 
 export default function CreateWalletPage() {

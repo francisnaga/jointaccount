@@ -2,7 +2,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Edit2, Check, X } from 'lucide-react'
+import { Edit2, Check, X } from '@/components/icons'
 import { updateWallet } from '../../actions'
 
 export default function RenameWalletForm({ walletId, currentName }: { walletId: string, currentName: string }) {

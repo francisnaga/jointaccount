@@ -2,7 +2,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, History, Save, ShieldCheck, CreditCard } from 'lucide-react'
+import { ArrowLeft, History, Save, ShieldCheck, CreditCard } from '@/components/icons'
 import { SubmitButton } from '@/components/SubmitButton'
 import { updateTransaction } from '../../../actions'
 

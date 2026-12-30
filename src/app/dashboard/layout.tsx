@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { Home, Activity, MoreHorizontal, Briefcase, Bell } from 'lucide-react'
+import { Home, ReceiptText, Landmark, User, Bell } from '@/components/icons'
 import { MobileLink, DesktopNavLink } from '@/components/Navigation'
 import { WalletDropdown } from '@/components/WalletDropdown'
 import { CookieSync } from '@/components/CookieSync'
@@ -86,9 +86,9 @@ export default async function DashboardLayout({
       {/* ── Mobile Bottom Nav ─────────────────────────────────────── */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-xl border-t border-border flex items-center justify-around p-3 z-50 pb-safe-bottom print:hidden">
         <MobileLink href="/dashboard" icon={<Home className="w-6 h-6" />} label="Home" />
-        <MobileLink href="/dashboard/transactions" icon={<Activity className="w-6 h-6" />} label="Activity" />
-        <MobileLink href="/dashboard/wallets" icon={<Briefcase className="w-6 h-6" />} label="Accounts" />
-        <MobileLink href="/dashboard/profile" icon={<MoreHorizontal className="w-6 h-6" />} label="More" />
+        <MobileLink href="/dashboard/transactions" icon={<ReceiptText className="w-6 h-6" />} label="Activity" />
+        <MobileLink href="/dashboard/wallets" icon={<Landmark className="w-6 h-6" />} label="Accounts" />
+        <MobileLink href="/dashboard/profile" icon={<User className="w-6 h-6" />} label="Profile" />
       </nav>
     </div>
   )

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
-import { ChevronLeft, Loader2, KeyRound, CheckCircle } from 'lucide-react'
+import { ChevronLeft, Loader2, KeyRound, CheckCircle } from '@/components/icons'
 import Link from 'next/link'
 
 export default function ChangePasswordPage() {

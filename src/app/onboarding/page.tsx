@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Users, Shield, TrendingUp, ChevronRight } from 'lucide-react'
+import { Users, Shield, TrendingUp, ChevronRight } from '@/components/icons'
 
 export default function OnboardingPage() {
   const [step, setStep] = useState(1)

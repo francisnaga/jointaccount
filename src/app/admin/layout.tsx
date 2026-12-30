@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { LayoutDashboard, Landmark, Users, ArrowLeft, LogOut, ShieldCheck, CreditCard, Bell } from 'lucide-react'
+import { LayoutDashboard, Landmark, Users, ArrowLeft, LogOut, ShieldCheck, CreditCard, Bell } from '@/components/icons'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { NavLink, MobileLink } from '@/components/Navigation'
 import { signOutAction } from '../dashboard/settings/actions'

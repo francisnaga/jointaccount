@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { ChevronLeft, ShoppingCart, Zap, DollarSign, Coffee, Utensils, Briefcase } from 'lucide-react'
+import { ChevronLeft, ShoppingCart, Zap, DollarSign, Coffee, Utensils, Briefcase } from '@/components/icons'
 import { formatCurrency } from '@/lib/utils'
 
 const CategoryIcons: Record<string, React.ReactNode> = {

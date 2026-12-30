@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Bell, ArrowDownLeft, ArrowUpRight, MoreHorizontal, Settings, Users } from 'lucide-react'
+import { ArrowLeft, Bell, ArrowDownLeft, ArrowUpRight, MoreHorizontal, Settings, Users } from '@/components/icons'
 import { Card } from '@/components/ui/card'
 
 export default async function WalletDetailsPage({ params }: { params: Promise<{ id: string }> }) {

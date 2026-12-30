@@ -1,7 +1,7 @@
 
 'use client'
 
-import { Printer } from 'lucide-react'
+import { Printer } from '@/components/icons'
 
 export default function PrintButton() {
   return (

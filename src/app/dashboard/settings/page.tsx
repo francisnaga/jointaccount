@@ -1,5 +1,5 @@
 import { createClient } from '@/utils/supabase/server'
-import { User, Bell, Shield, Palette, Sparkles, LogOut, ExternalLink } from 'lucide-react'
+import { User, Bell, Shield, Palette, Sparkles, LogOut, ExternalLink } from '@/components/icons'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import Link from 'next/link'
 import { updateProfile, signOutAction } from './actions'

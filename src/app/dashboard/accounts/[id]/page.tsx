@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
-import { ChevronLeft, Loader2, Users, FileText, Settings, Trash2, ShieldCheck, Mail, ArrowRight, Save, ReceiptText, KeyRound } from 'lucide-react'
+import { ChevronLeft, Loader2, Users, FileText, Settings, Trash2, ShieldCheck, Mail, ArrowRight, Save, ReceiptText, KeyRound } from '@/components/icons'
 import Link from 'next/link'
 import { formatCurrency } from '@/lib/utils'
 import { use } from 'react'

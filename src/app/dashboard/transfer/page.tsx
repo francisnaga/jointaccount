@@ -1,14 +1,26 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
 import Link from 'next/link'
+import { CheckCircle } from '@/components/icons'
 import { getCookie } from 'cookies-next'
 
 export default function TransferPage() {
   const router = useRouter()
   const [review, setReview] = useState(false)
+  const [done, setDone] = useState(false)
+  const [available, setAvailable] = useState<number | null>(null)
+
+  // Display only; the existing check in handleTransfer still runs on submit.
+  useEffect(() => {
+    const id = getCookie('active_wallet_id')
+    if (!id) return
+    createClient().from('transactions').select('amount, type').eq('wallet_id', id).then(({ data }) => {
+      if (data) setAvailable(data.reduce((a, t) => a + (t.type === 'credit' ? Number(t.amount) : -Number(t.amount)), 0))
+    })
+  }, [])
   const supabase = createClient()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -61,12 +73,23 @@ export default function TransferPage() {
       if (txError) throw txError
 
       router.refresh()
-      router.push('/dashboard')
+      setDone(true)
     } catch (err: any) {
       setError(err.message)
       setLoading(false)
     }
   }
+
+  if (done) return (
+    <div className="max-w-lg mx-auto panel p-6 text-center space-y-3" role="status">
+      <CheckCircle className="w-16 h-16 mx-auto text-success" weight="fill" />
+      <h1>Transfer recorded</h1>
+      <p className="text-4xl font-light tabular-nums">${Number(amount).toFixed(2)}</p>
+      <p className="text-muted-foreground">Open it in Activity to view or download the receipt.</p>
+      <Link href="/dashboard/transactions" className="btn btn-primary">View activity</Link>
+      <Link href="/dashboard" className="btn btn-secondary">Back to accounts</Link>
+    </div>
+  )
 
   const rows = [['Amount', `$${Number(amount).toFixed(2)}`], ['Pay to', destination], ['Category', category], ['Date', txDate.replace('T', ' ')], ['Memo', notes || 'None']]
 
@@ -84,13 +107,18 @@ export default function TransferPage() {
         ) : (
           <>
             <label className="block font-semibold">Amount (USD)<input className="field" type="number" inputMode="decimal" min="0.01" step="0.01" required value={amount} onChange={e => setAmount(e.target.value)} /></label>
+            {available !== null && (
+              <p className={`text-sm ${Number(amount) > available ? 'text-destructive font-semibold' : 'text-muted-foreground'}`}>
+                {Number(amount) > available ? 'More than your available balance of ' : 'Available balance: '}{available.toLocaleString('en-US', { style: 'currency', currency: 'USD' })}
+              </p>
+            )}
             <label className="block font-semibold">Pay to<input className="field" required value={destination} onChange={e => setDestination(e.target.value)} /></label>
             <label className="block font-semibold">Category<select className="field" value={category} onChange={e => setCategory(e.target.value)}><option>General</option><option>Groceries</option><option>Utilities</option><option>Food &amp; Dining</option><option>Coffee</option></select></label>
             <label className="block font-semibold">Date<input className="field" type="datetime-local" required value={txDate} onChange={e => setTxDate(e.target.value)} /></label>
             <label className="block font-semibold">Memo (optional)<input className="field" value={notes} onChange={e => setNotes(e.target.value)} /></label>
           </>
         )}
-        <button type="submit" disabled={loading} className="w-full rounded-md bg-primary text-primary-foreground font-semibold disabled:opacity-60">
+        <button type="submit" disabled={loading || (available !== null && Number(amount) > available)} className="btn btn-primary">
           {loading ? 'Submitting…' : review ? 'Confirm transfer' : 'Continue'}
         </button>
         {review

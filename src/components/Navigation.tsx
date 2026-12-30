@@ -94,7 +94,7 @@ export function MobileLink({
             : 'text-muted-foreground group-hover:text-foreground'
         }`}
       >
-        {icon}
+        {React.isValidElement<{ weight?: string }>(icon) ? React.cloneElement(icon, { weight: isActive ? 'fill' : 'regular' }) : icon}
       </span>
       <span
         className={`text-xs font-semibold leading-none transition-all duration-300 ${

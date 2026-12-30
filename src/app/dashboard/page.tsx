@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { Plus, WalletCards } from 'lucide-react'
+import { Plus, WalletCards } from '@/components/icons'
 import { cookies } from 'next/headers'
 import { BalanceCard } from '@/components/BalanceCard'
 import { formatCurrency } from '@/lib/utils'

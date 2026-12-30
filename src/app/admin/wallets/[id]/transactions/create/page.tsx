@@ -1,7 +1,7 @@
 
 import { createTransaction } from '../../actions'
 import Link from 'next/link'
-import { ArrowLeft, CreditCard, ShieldCheck, ArrowDownLeft, ArrowUpRight, History } from 'lucide-react'
+import { ArrowLeft, CreditCard, ShieldCheck, ArrowDownLeft, ArrowUpRight, History } from '@/components/icons'
 import { SubmitButton } from '@/components/SubmitButton'
 
 export default async function AddTransactionPage({ params }: { params: Promise<{ id: string }> }) {

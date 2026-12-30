@@ -1,6 +1,6 @@
 'use client'
 
-import { Plus, ArrowRight, ShieldAlert } from 'lucide-react'
+import { Plus, ArrowRight, ShieldAlert } from '@/components/icons'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 

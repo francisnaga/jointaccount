@@ -1,5 +1,5 @@
 import { createClient } from '@/utils/supabase/server'
-import { CreditCard, Users, ArrowUpRight, ArrowDownLeft, Shield, Zap, History, Landmark } from 'lucide-react'
+import { CreditCard, Users, ArrowUpRight, ArrowDownLeft, Shield, Zap, History, Landmark } from '@/components/icons'
 import Link from 'next/link'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'

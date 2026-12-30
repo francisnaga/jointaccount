@@ -1,7 +1,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Bell } from 'lucide-react'
+import { ArrowLeft, Bell } from '@/components/icons'
 import { cookies } from 'next/headers'
 import { PushPermissionBanner } from '@/components/PushPermissionBanner'
 

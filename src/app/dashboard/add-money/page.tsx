@@ -4,11 +4,13 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
 import Link from 'next/link'
+import { CheckCircle } from '@/components/icons'
 import { getCookie } from 'cookies-next'
 
 export default function AddMoneyPage() {
   const router = useRouter()
   const [review, setReview] = useState(false)
+  const [done, setDone] = useState(false)
   const supabase = createClient()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -55,12 +57,23 @@ export default function AddMoneyPage() {
       if (txError) throw txError
 
       router.refresh()
-      router.push('/dashboard')
+      setDone(true)
     } catch (err: any) {
       setError(err.message)
       setLoading(false)
     }
   }
+
+  if (done) return (
+    <div className="max-w-lg mx-auto panel p-6 text-center space-y-3" role="status">
+      <CheckCircle className="w-16 h-16 mx-auto text-success" weight="fill" />
+      <h1>Deposit recorded</h1>
+      <p className="text-4xl font-light tabular-nums">${Number(amount).toFixed(2)}</p>
+      <p className="text-muted-foreground">Open it in Activity to view or download the receipt.</p>
+      <Link href="/dashboard/transactions" className="btn btn-primary">View activity</Link>
+      <Link href="/dashboard" className="btn btn-secondary">Back to accounts</Link>
+    </div>
+  )
 
   const rows = [['Amount', `$${Number(amount).toFixed(2)}`], ['Money from', source], ['Category', category], ['Date', txDate.replace('T', ' ')], ['Memo', notes || 'None']]
 
@@ -84,7 +97,7 @@ export default function AddMoneyPage() {
             <label className="block font-semibold">Memo (optional)<input className="field" value={notes} onChange={e => setNotes(e.target.value)} /></label>
           </>
         )}
-        <button type="submit" disabled={loading} className="w-full rounded-md bg-primary text-primary-foreground font-semibold disabled:opacity-60">
+        <button type="submit" disabled={loading} className="btn btn-primary">
           {loading ? 'Submitting…' : review ? 'Confirm deposit' : 'Continue'}
         </button>
         {review

@@ -2,7 +2,7 @@
 'use client'
 
 import { useActionState } from 'react'
-import { UserPlus, Loader2, Mail } from 'lucide-react'
+import { UserPlus, Loader2, Mail } from '@/components/icons'
 import { addMember } from '../actions'
 import { SubmitButton } from '@/components/SubmitButton'
 

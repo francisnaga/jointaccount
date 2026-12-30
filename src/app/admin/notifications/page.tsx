@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/utils/supabase/client'
-import { Bell, Send, Loader2, Users, CreditCard, AlertCircle } from 'lucide-react'
+import { Bell, Send, Loader2, Users, CreditCard, AlertCircle } from '@/components/icons'
 import { sendAnnouncement } from '@/app/actions'
 
 export default function AdminNotificationsPage() {

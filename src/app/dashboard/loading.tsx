@@ -1,18 +1,9 @@
-import React from 'react'
-
 export default function Loading() {
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background/80 backdrop-blur-md">
-      <div className="relative">
-        {/* Premium Spinner */}
-        <div className="h-16 w-16 rounded-full border-2 border-primary/20 border-t-primary animate-spin" />
-        <div className="absolute inset-0 flex items-center justify-center">
-            <div className="h-8 w-8 rounded-full bg-primary/10 blur-xl animate-pulse" />
-        </div>
-        <p className="mt-4 text-sm font-semibold text-muted-foreground text-center">
-            Loading…
-        </p>
-      </div>
+    <div className="space-y-4" role="status" aria-label="Loading">
+      <div className="skeleton h-7 w-40" />
+      <div className="skeleton h-48 w-full" />
+      {[0, 1, 2, 3].map(i => <div key={i} className="skeleton h-14 w-full" />)}
     </div>
   )
 }

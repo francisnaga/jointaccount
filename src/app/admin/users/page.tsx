@@ -1,6 +1,6 @@
 
 import { createClient } from '@/utils/supabase/server'
-import { User, Shield, Search, Trash2, UserPlus, Fingerprint, Landmark } from 'lucide-react'
+import { User, Shield, Search, Trash2, UserPlus, Fingerprint, Landmark } from '@/components/icons'
 import { updateUserRole, deleteUserProfile, createProfile } from './actions'
 import { SubmitButton } from '@/components/SubmitButton'
 

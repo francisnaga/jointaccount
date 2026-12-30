@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Bell, CheckCircle2, Landmark } from 'lucide-react'
+import { Bell, CheckCircle2, Landmark } from '@/components/icons'
 import { motion, AnimatePresence } from 'framer-motion'
 import { createClient } from '@/utils/supabase/client'
 

@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { Copy } from 'lucide-react'
+import { Copy, ArrowsLeftRight, Plus, ReceiptText, Users } from '@/components/icons'
 import { useRouter } from 'next/navigation'
 
 function urlBase64ToUint8Array(base64String: string) {
@@ -79,12 +79,19 @@ export function BalanceCard({
           <span className="text-sm text-muted-foreground">Available balance</span>
           <button onClick={() => setHideBalance(!hideBalance)} className="text-sm font-semibold text-primary">{hideBalance ? 'Show' : 'Hide'}</button>
         </div>
-        {isAdmin ? (
-          <div className="flex flex-wrap gap-3 mt-4">
-            <button onClick={() => router.push('/dashboard/transfer')} className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-md px-5 py-2.5 text-[15px] font-semibold transition-colors">Transfer money</button>
-            <button onClick={() => router.push('/dashboard/add-money')} className="border border-primary text-primary hover:bg-primary/5 rounded-md px-5 py-2.5 text-[15px] font-semibold transition-colors">Add money</button>
-          </div>
-        ) : <p className="mt-3 text-sm text-muted-foreground">You have view-only access.</p>}
+        <div className={`grid gap-2 mt-5 sm:max-w-md ${isAdmin ? 'grid-cols-4' : 'grid-cols-1 max-w-[100px]'}`}>
+          {[
+            ...(isAdmin ? [['/dashboard/transfer', 'Transfer', ArrowsLeftRight], ['/dashboard/add-money', 'Add money', Plus]] as const : []),
+            ['/dashboard/transactions', 'Activity', ReceiptText] as const,
+            ...(isAdmin ? [['/dashboard/members', 'People', Users]] as const : []),
+          ].map(([href, label, Icon]) => (
+            <button key={href} onClick={() => router.push(href)} className="flex flex-col items-center gap-2 text-sm font-semibold active:opacity-70">
+              <span className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center"><Icon className="w-6 h-6" /></span>
+              {label}
+            </button>
+          ))}
+        </div>
+        {!isAdmin && <p className="mt-3 text-sm text-muted-foreground">You have view-only access.</p>}
       </div>
     </section>
   )

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { ChevronDown, Check } from 'lucide-react'
+import { ChevronDown, Check } from '@/components/icons'
 import { useRouter } from 'next/navigation'
 import { setCookie } from 'cookies-next'
 

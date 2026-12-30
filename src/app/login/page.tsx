@@ -2,7 +2,7 @@
 import { createClient } from '@/utils/supabase/client'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { Loader2, Eye, EyeOff } from 'lucide-react'
+import { Loader2, Eye, EyeOff } from '@/components/icons'
 import Link from 'next/link'
 
 export default function LoginPage() {

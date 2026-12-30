@@ -2,8 +2,8 @@ import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { cookies } from 'next/headers'
-import { WalletCards } from 'lucide-react'
-import { formatCurrency } from '@/lib/utils'
+import { WalletCards } from '@/components/icons'
+import { ActivityList } from '@/components/ActivityList'
 
 export default async function TransactionsPage({
   searchParams,
@@ -58,17 +58,6 @@ export default async function TransactionsPage({
 
   const { data: transactions } = await txQuery
 
-  // Group by month
-  const grouped: Record<string, typeof transactions> = {}
-  if (transactions) {
-    transactions.forEach(tx => {
-      const date = new Date(tx.transaction_date)
-      const month = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
-      if (!grouped[month]) grouped[month] = []
-      grouped[month]!.push(tx)
-    })
-  }
-
   return (
     <div className="space-y-4">
       <h1>Account activity</h1>
@@ -77,26 +66,7 @@ export default async function TransactionsPage({
           <Link key={key} href={`/dashboard/transactions?tab=${key}`} className={`py-2 border-b-[3px] font-semibold ${tab === key ? 'border-primary text-primary' : 'border-transparent text-muted-foreground'}`}>{label}</Link>
         ))}
       </nav>
-      {Object.keys(grouped).length === 0 && <p className="panel p-5 text-muted-foreground">No transactions to show.</p>}
-      {Object.entries(grouped).map(([month, txs]) => (
-        <section key={month} className="panel divide-y divide-border">
-          <h3 className="px-5 py-3 bg-muted">{month}</h3>
-          {txs?.map(tx => {
-            const isCredit = tx.type === 'credit'
-            let name = tx.source || 'Transaction'
-            let category = ''
-            try { const p = JSON.parse(name); name = p.name || name; category = p.category || '' } catch { /* plain text */ }
-            const date = new Date(tx.transaction_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-            return (
-              <Link key={tx.id} href={`/dashboard/transactions/${tx.id}`} className="flex gap-4 px-5 py-3 hover:bg-muted">
-                <span className="w-14 shrink-0 text-sm text-muted-foreground">{date}</span>
-                <span className="flex-1 min-w-0"><span className="block truncate">{name}</span><span className="block text-sm text-muted-foreground">{category}</span></span>
-                <span className={`tabular-nums font-semibold ${isCredit ? 'text-success' : ''}`}>{isCredit ? '+' : '−'}{formatCurrency(Math.abs(tx.amount))}</span>
-              </Link>
-            )
-          })}
-        </section>
-      ))}
+      <ActivityList transactions={transactions || []} />
     </div>
   )
 }

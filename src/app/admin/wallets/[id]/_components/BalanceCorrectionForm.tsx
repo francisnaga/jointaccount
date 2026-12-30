@@ -2,7 +2,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Shield, RefreshCcw, Loader2 } from 'lucide-react'
+import { Shield, RefreshCcw, Loader2 } from '@/components/icons'
 import { correctBalance } from '../actions'
 import { SubmitButton } from '@/components/SubmitButton'
 

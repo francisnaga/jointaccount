@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
-import { ChevronLeft, Loader2, Save, Trash2 } from 'lucide-react'
+import { ChevronLeft, Loader2, Save, Trash2 } from '@/components/icons'
 import Link from 'next/link'
 import { use } from 'react'
 

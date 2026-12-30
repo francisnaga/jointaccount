@@ -1,7 +1,7 @@
 
 import { createClient } from '@/utils/supabase/server'
 import Link from 'next/link'
-import { Plus, CreditCard, ArrowRight, User, Activity } from 'lucide-react'
+import { Plus, CreditCard, ArrowRight, User, Activity } from '@/components/icons'
 
 export default async function AdminWalletsPage() {
   const supabase = await createClient()

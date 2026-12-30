@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
-import { ChevronRight, Settings, Bell, Moon, Sun, MessageCircle, LogOut } from 'lucide-react'
+import { ChevronRight, Settings, Bell, Moon, Sun, MessageCircle, LogOut } from '@/components/icons'
 import { useTheme } from 'next-themes'
 import Link from 'next/link'
 import { signOutAction } from '../settings/actions'
