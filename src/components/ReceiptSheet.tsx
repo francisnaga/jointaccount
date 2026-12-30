@@ -38,17 +38,13 @@ export function ReceiptSheet({ tx, accountName }: { tx: Tx; accountName?: string
         <div style={{ fontSize: 15, fontWeight: 600, color: pending ? '#8A5300' : '#1B7A3E' }}>{status}</div>
       </div>
 
-      <div style={{ padding: '4px 28px' }}>
+      <div style={{ padding: '4px 28px 16px' }}>
         {rows.map(([label, value], i) => (
           <div key={label} style={{ display: 'flex', justifyContent: 'space-between', gap: 24, padding: '13px 0', borderTop: i ? `1px solid ${line}` : 'none', fontSize: 15 }}>
             <span style={{ color: grey, flexShrink: 0 }}>{label}</span>
             <span style={{ fontWeight: 600, textAlign: 'right', minWidth: 0, overflowWrap: 'anywhere' }}>{value}</span>
           </div>
         ))}
-      </div>
-
-      <div style={{ background: '#F5F7FA', borderTop: `1px solid ${line}`, padding: '16px 28px', fontSize: 12.5, lineHeight: 1.5, color: grey }}>
-        This receipt is a record from your Joint Bank account ledger. It is not a bank statement and does not confirm a transfer through any bank.
       </div>
     </div>
   )
