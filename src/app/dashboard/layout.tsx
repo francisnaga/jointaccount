@@ -66,7 +66,7 @@ export default async function DashboardLayout({
         <nav className="hidden md:flex max-w-5xl mx-auto px-4 gap-7 overflow-x-auto">
             <DesktopNavLink href="/dashboard">Accounts</DesktopNavLink>
             <DesktopNavLink href="/dashboard/transactions">Activity</DesktopNavLink>
-            <DesktopNavLink href="/dashboard/wallets">All accounts</DesktopNavLink>
+            {isAdmin && <DesktopNavLink href="/dashboard/wallets">All accounts</DesktopNavLink>}
             {isAdmin && <DesktopNavLink href="/dashboard/members">Members</DesktopNavLink>}
             <DesktopNavLink href="/dashboard/notifications">Alerts</DesktopNavLink>
             <DesktopNavLink href="/dashboard/profile">Profile & settings</DesktopNavLink>
@@ -87,7 +87,7 @@ export default async function DashboardLayout({
       <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-xl border-t border-border flex items-center justify-around p-3 z-50 pb-safe-bottom print:hidden">
         <MobileLink href="/dashboard" icon={<Home className="w-6 h-6" />} label="Home" />
         <MobileLink href="/dashboard/transactions" icon={<ReceiptText className="w-6 h-6" />} label="Activity" />
-        <MobileLink href="/dashboard/wallets" icon={<Landmark className="w-6 h-6" />} label="Accounts" />
+        {isAdmin && <MobileLink href="/dashboard/wallets" icon={<Landmark className="w-6 h-6" />} label="Accounts" />}
         <MobileLink href="/dashboard/profile" icon={<User className="w-6 h-6" />} label="Profile" />
       </nav>
     </div>
