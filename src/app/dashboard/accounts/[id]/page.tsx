@@ -279,10 +279,10 @@ export default function AccountManagementPage({ params }: { params: Promise<{ id
                              <span className="text-primary text-xs font-semibold bg-primary/10 px-2 py-1 rounded-md flex items-center gap-1"><ShieldCheck className="w-3 h-3"/> Admin</span>
                          ) : (
                              <>
-                               <button onClick={() => handleResetPassword(member.user_id, profile.email)} title="Reset Password" className="w-8 h-8 flex items-center justify-center text-primary hover:bg-primary/10 rounded-full transition-colors">
+                               <button onClick={() => handleResetPassword(member.user_id, profile.email)} title="Reset Password" className="w-9 h-9 min-h-0 flex items-center justify-center text-primary hover:bg-primary/10 rounded-md transition-colors">
                                   <KeyRound className="w-4 h-4" />
                                </button>
-                               <button onClick={() => handleRemoveMember(member.user_id)} title="Remove Member" className="w-8 h-8 flex items-center justify-center text-destructive hover:bg-destructive/10 rounded-full transition-colors">
+                               <button onClick={() => handleRemoveMember(member.user_id)} title="Remove Member" className="w-9 h-9 min-h-0 flex items-center justify-center text-destructive hover:bg-destructive/10 rounded-md transition-colors">
                                   <Trash2 className="w-4 h-4" />
                                </button>
                              </>

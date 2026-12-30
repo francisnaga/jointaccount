@@ -18,7 +18,7 @@ export default function RenameWalletForm({ walletId, currentName }: { walletId: 
         <button 
           onClick={() => setIsEditing(true)}
           className="p-2 text-muted-foreground hover:text-primary transition-colors hover:bg-primary/5 rounded-lg"
-          title="Rename Portfolio"
+          title="Rename account"
         >
           <Edit2 className="w-5 h-5" />
         </button>

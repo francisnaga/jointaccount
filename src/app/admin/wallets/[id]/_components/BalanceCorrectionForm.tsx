@@ -26,23 +26,23 @@ export default function BalanceCorrectionForm({ walletId, currentBalance }: { wa
     return (
         <button 
             onClick={() => setIsEditing(true)}
-            className="flex items-center gap-2 text-xs font-semibold   text-primary hover:opacity-80 transition-all mt-3 opacity-60 hover:opacity-100"
+            className="flex items-center gap-2 text-xs font-semibold text-primary hover:underline transition-colors mt-1 min-h-0 py-1"
         >
-            <RefreshCcw className="w-3 h-3" />
-            Adjust Account Balance
+            <RefreshCcw className="w-3.5 h-3.5" />
+            Adjust balance
         </button>
     )
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-4 p-6 bg-card border border-border rounded-lg space-y-4    ">
+    <form onSubmit={handleSubmit} className="mt-3 p-4 bg-card border border-border rounded-lg space-y-3">
         <input type="hidden" name="wallet_id" value={walletId} />
         <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold   text-primary">Target Account Balance</label>
+            <label className="text-xs font-semibold text-primary">New balance</label>
             <Shield className="w-4 h-4 text-primary" />
         </div>
         <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-primary font-semibold">$</span>
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary font-semibold">$</span>
             <input 
                 type="number"
                 name="target_balance"
@@ -50,20 +50,20 @@ export default function BalanceCorrectionForm({ walletId, currentBalance }: { wa
                 required
                 autoFocus
                 defaultValue={currentBalance}
-                className="w-full pl-10 pr-4 py-4 bg-secondary border border-border rounded-lg text-foreground font-semibold focus:border-primary outline-none transition-all"
+                className="w-full pl-8 pr-3 py-2.5 bg-secondary border border-border rounded-md text-foreground font-semibold focus:border-primary outline-none transition-colors tabular-nums"
             />
         </div>
         <div className="flex gap-2">
             <SubmitButton 
-                loadingText="Synchronizing..."
-                className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground py-4 rounded-lg  font-semibold   text-xs"
+                loadingText="Saving…"
+                className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground py-2.5 rounded-md font-semibold text-xs"
             >
-                Execute Adjustment
+                Save balance
             </SubmitButton>
             <button 
                 type="button" 
                 onClick={() => setIsEditing(false)}
-                className="px-4 py-3 bg-secondary text-muted-foreground rounded-lg text-xs font-semibold   hover:text-foreground transition-colors"
+                className="px-4 py-2.5 bg-secondary text-foreground rounded-md text-xs font-semibold hover:bg-muted transition-colors"
             >
                 Cancel
             </button>

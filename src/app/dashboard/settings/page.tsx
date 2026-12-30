@@ -22,9 +22,9 @@ export default async function SettingsPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-5 pb-20 px-4 md:px-0">
-      <div className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground ">Settings</h1>
-        <p className="text-muted-foreground font-medium   text-sm ">System & Identity Configuration</p>
+      <div className="space-y-1">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Settings</h1>
+        <p className="text-muted-foreground text-sm">Manage your profile and preferences</p>
       </div>
 
       <div className="grid gap-8">
@@ -49,7 +49,7 @@ export default async function SettingsPage() {
                                 name="full_name"
                                 type="text" 
                                 defaultValue={profile?.full_name || ''}
-                                placeholder="Authorized Identity" 
+                                placeholder="Your full name" 
                                 className="bg-secondary border-border h-12 font-semibold px-5"
                             />
                         </div>
@@ -66,10 +66,10 @@ export default async function SettingsPage() {
                     </div>
 
                     <div className="space-y-3">
-                        <label className="text-sm font-semibold   text-muted-foreground ml-1  flex items-center justify-between">
+                        <label className="text-sm font-semibold text-muted-foreground ml-1 flex items-center justify-between">
                             Verified Email
-                            <span className="px-2 py-0.5 bg-primary/10 border border-primary/20 rounded-md text-xs font-semibold  text-primary ">
-                                Authenticated
+                            <span className="px-2 py-0.5 bg-primary/10 border border-primary/20 rounded-md text-xs font-semibold text-primary">
+                                Verified
                             </span>
                         </label>
                         <Input 
@@ -98,34 +98,34 @@ export default async function SettingsPage() {
                     <div className="w-10 h-10 bg-primary/10 border border-primary/20 rounded-lg flex items-center justify-center text-primary shrink-0">
                         <Palette className="w-5 h-5 opacity-70" />
                     </div>
-                    <CardTitle className="text-sm text-foreground  ">Visual Style</CardTitle>
+                    <CardTitle className="text-sm text-foreground">Appearance</CardTitle>
                 </CardHeader>
                 
                 <CardContent className="space-y-6 relative z-10">
                     <div className="space-y-3">
-                        <label className="text-sm font-semibold   text-muted-foreground block ">Theme</label>
+                        <label className="text-sm font-semibold text-muted-foreground block">Theme</label>
                         <ThemeToggle />
                     </div>
                     <div className="pt-4 border-t border-border">
-                        <p className="text-sm text-muted-foreground ">System preference is automatically mirrored across all your devices.</p>
+                        <p className="text-sm text-muted-foreground">Choose light or dark mode for this device.</p>
                     </div>
                 </CardContent>
             </Card>
 
             {/* Support Section */}
-            <Card className="bg-secondary/30 border-border rounded-lg  relative overflow-hidden group hover:border-primary/20 transition-all">
+            <Card className="bg-secondary/30 border-border rounded-lg relative overflow-hidden">
                 <CardHeader className="flex flex-row items-center gap-4 relative z-10">
                     <div className="w-10 h-10 bg-primary/10 border border-primary/20 rounded-lg flex items-center justify-center text-primary shrink-0">
-                        <Shield className="w-5 h-5 opacity-50" />
+                        <Shield className="w-5 h-5 opacity-70" />
                     </div>
-                    <CardTitle className="text-sm text-foreground  ">Technical Support</CardTitle>
+                    <CardTitle className="text-sm text-foreground">Help &amp; support</CardTitle>
                 </CardHeader>
                 <CardContent className="relative z-10 space-y-5">
-                    <p className="text-sm text-muted-foreground leading-relaxed ">
-                        Portfolio latency? Audit network layers. Verified records are available in the persistent ledger.
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                        Need help with your account or a recent transaction? Visit your profile settings to contact support.
                     </p>
-                    <Link href="#" className="flex items-center justify-between gap-2 text-sm text-primary bg-primary/10 px-5 py-4 rounded-lg border border-primary/20 hover:bg-primary/20 transition-all  group/link">
-                        Documentation Registry
+                    <Link href="/dashboard/profile" className="flex items-center justify-between gap-2 text-sm font-semibold text-primary bg-primary/10 px-5 py-3.5 rounded-lg border border-primary/20 hover:bg-primary/20 transition-colors">
+                        Contact support
                         <ExternalLink className="w-4 h-4" />
                     </Link>
                 </CardContent>
@@ -133,21 +133,21 @@ export default async function SettingsPage() {
         </div>
 
         {/* Global Account Actions */}
-        <Card className="border-border border bg-card/20 rounded-lg  overflow-hidden">
+        <Card className="border-border border bg-card rounded-lg overflow-hidden">
             <CardContent className="p-5">
                 <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="text-center md:text-left space-y-1">
-                        <h3 className="text-sm text-foreground  ">Sign out</h3>
-                        <p className="text-sm text-muted-foreground ">Sign out of this device</p>
+                        <h3 className="text-sm text-foreground">Sign out</h3>
+                        <p className="text-sm text-muted-foreground">Sign out of this device</p>
                     </div>
                     <form action={signOutAction} className="w-full md:w-auto">
                         <Button 
                             type="submit"
                             variant="secondary"
-                            className="w-full md:w-auto bg-red-500/5 hover:bg-red-500/10 text-red-500/80 hover:text-red-500 px-8 py-6 rounded-lg text-sm border border-red-500/10 transition-all flex items-center justify-center gap-3  h-auto group"
+                            className="w-full md:w-auto bg-destructive/10 hover:bg-destructive/15 text-destructive px-8 py-3.5 rounded-md text-sm border border-destructive/20 transition-colors flex items-center justify-center gap-2.5 h-auto"
                         >
                             <LogOut className="w-4 h-4 shrink-0" />
-                            <span className="leading-none mt-0.5">Terminate Session</span>
+                            <span>Sign out</span>
                         </Button>
                     </form>
                 </div>

@@ -29,8 +29,8 @@ export function NotificationCenter({
   const showWelcome = () => {
     setNotifications([{
         id: 'welcome',
-        title: 'Welcome to Reserve',
-        message: 'Your premium security clearance is active. You will receive live updates here.',
+        title: 'Welcome to Joint Bank',
+        message: 'Your account is ready. You will receive updates here.',
         type: 'info',
         created_at: new Date().toISOString(),
         is_read: false

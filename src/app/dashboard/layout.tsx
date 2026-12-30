@@ -52,16 +52,16 @@ export default async function DashboardLayout({
     <div className="min-h-screen bg-background transition-colors duration-300">
       <CookieSync activeWalletId={activeWallet?.id} />
 
-      <header className="bg-[#0A2F5C] text-white">
-        <div className="max-w-5xl mx-auto h-16 px-4 flex items-center justify-between">
-          <Link href="/dashboard" className="text-xl font-semibold">Joint Bank</Link>
-          <div className="flex items-center gap-3">
-            <span className="hidden md:inline text-sm text-white/80">{user.email}</span>
-            <div className="[&_button]:text-white"><ThemeToggle /></div>
-            <Link href="/dashboard/notifications" aria-label="Alerts" className="p-2"><Bell className="w-5 h-5" /></Link>
+      <header className="bg-[#0A2F5C] text-white pt-[env(safe-area-inset-top)] print:hidden">
+        <div className="max-w-5xl mx-auto h-16 px-4 flex items-center justify-between gap-3">
+          <Link href="/dashboard" className="text-xl font-semibold whitespace-nowrap shrink-0">Joint Bank</Link>
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="hidden md:inline text-sm text-white/80 truncate">{user.email}</span>
+            <ThemeToggle variant="header" />
+            <Link href="/dashboard/notifications" aria-label="Alerts" className="w-10 h-10 flex items-center justify-center rounded-md text-white/90 hover:text-white hover:bg-white/10 transition-colors shrink-0"><Bell className="w-5 h-5" /></Link>
           </div>
         </div>
-        <nav className="hidden md:flex max-w-5xl mx-auto px-4 gap-7">
+        <nav className="hidden md:flex max-w-5xl mx-auto px-4 gap-7 overflow-x-auto">
             <DesktopNavLink href="/dashboard">Accounts</DesktopNavLink>
             <DesktopNavLink href="/dashboard/transactions">Activity</DesktopNavLink>
             <DesktopNavLink href="/dashboard/wallets">All accounts</DesktopNavLink>
@@ -72,7 +72,7 @@ export default async function DashboardLayout({
       </header>
 
       <div className="bg-card border-b border-border print:hidden">
-        <div className="max-w-5xl mx-auto px-4 py-2 md:max-w-5xl">
+        <div className="max-w-5xl mx-auto px-4 py-2">
           <div className="max-w-xs">
             {activeWallet ? <WalletDropdown wallets={wallets || []} activeWallet={activeWallet} /> : <span className="text-sm text-muted-foreground">No account</span>}
           </div>
@@ -82,7 +82,7 @@ export default async function DashboardLayout({
       <main className="max-w-5xl mx-auto px-4 pt-6 pb-28 md:pb-12">{children}</main>
 
       {/* ── Mobile Bottom Nav ─────────────────────────────────────── */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-xl border-t border-border flex items-center justify-around p-3 z-50 pb-safe-bottom">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-xl border-t border-border flex items-center justify-around p-3 z-50 pb-safe-bottom print:hidden">
         <MobileLink href="/dashboard" icon={<Home className="w-6 h-6" />} label="Home" />
         <MobileLink href="/dashboard/transactions" icon={<Activity className="w-6 h-6" />} label="Activity" />
         <MobileLink href="/dashboard/wallets" icon={<Briefcase className="w-6 h-6" />} label="Accounts" />

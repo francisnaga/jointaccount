@@ -80,9 +80,9 @@ export function BalanceCard({
           <button onClick={() => setHideBalance(!hideBalance)} className="text-sm font-semibold text-primary">{hideBalance ? 'Show' : 'Hide'}</button>
         </div>
         {isAdmin ? (
-          <div className="flex gap-3 mt-4">
-            <button onClick={() => router.push('/dashboard/transfer')} className="bg-primary text-primary-foreground rounded-md px-5 text-[15px] font-semibold">Transfer money</button>
-            <button onClick={() => router.push('/dashboard/add-money')} className="border border-primary text-primary rounded-md px-5 text-[15px] font-semibold">Add money</button>
+          <div className="flex flex-wrap gap-3 mt-4">
+            <button onClick={() => router.push('/dashboard/transfer')} className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-md px-5 py-2.5 text-[15px] font-semibold transition-colors">Transfer money</button>
+            <button onClick={() => router.push('/dashboard/add-money')} className="border border-primary text-primary hover:bg-primary/5 rounded-md px-5 py-2.5 text-[15px] font-semibold transition-colors">Add money</button>
           </div>
         ) : <p className="mt-3 text-sm text-muted-foreground">You have view-only access.</p>}
       </div>

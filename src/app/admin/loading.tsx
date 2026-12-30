@@ -2,17 +2,13 @@ import React from 'react'
 
 export default function Loading() {
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black">
-      <div className="min-h-[80vh] flex flex-col items-center justify-center">
-        {/* Admin Premium Spinner */}
-        <div className="h-20 w-20 rounded-full border-t-2 border-primary animate-spin" />
-        <div className="relative mt-6">
-            <div className="h-10 w-10 rounded-full border-b-2 border-primary/50 animate-spin-slow" />
-        </div>
-        <p className="mt-6 text-xs font-semibold text-primary   animate-pulse text-center">
-            Reserve Core Initializing...
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background/90 backdrop-blur-sm">
+      <div className="flex flex-col items-center justify-center">
+        <div className="h-12 w-12 rounded-full border-2 border-primary/20 border-t-primary animate-spin" />
+        <p className="mt-4 text-sm font-semibold text-muted-foreground text-center">
+            Loading admin portal…
         </p>
-    </div>
+      </div>
     </div>
   )
 }

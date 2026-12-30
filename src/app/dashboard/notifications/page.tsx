@@ -32,13 +32,13 @@ export default async function NotificationsPage() {
     .order('created_at', { ascending: false })
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground p-4 md:p-6 pb-24   ">
-      <div className="flex items-center justify-between mb-8">
-         <Link href="/dashboard" className="p-2 -ml-2 rounded-full hover:bg-secondary/20 transition-colors">
-            <ArrowLeft className="w-6 h-6 text-foreground" />
+    <div className="flex flex-col pb-12 max-w-2xl mx-auto">
+      <div className="flex items-center justify-between mb-6">
+         <Link href="/dashboard" aria-label="Back to accounts" className="w-10 h-10 flex items-center justify-center -ml-2 rounded-md hover:bg-muted transition-colors">
+            <ArrowLeft className="w-5 h-5 text-foreground" />
          </Link>
-         <h1 className="text-lg font-semibold">Notifications</h1>
-         <button className="text-primary font-semibold text-sm">Clear All</button>
+         <h1 className="text-lg font-semibold">Alerts</h1>
+         <div className="w-10" />
       </div>
 
       <PushPermissionBanner />

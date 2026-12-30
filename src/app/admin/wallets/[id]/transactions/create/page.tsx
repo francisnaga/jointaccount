@@ -9,88 +9,88 @@ export default async function AddTransactionPage({ params }: { params: Promise<{
   
   return (
     <div className="max-w-3xl mx-auto space-y-5 pb-24">
-      <Link href={`/admin/wallets/${id}`} className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors text-xs font-semibold   group px-1">
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            Return to Portfolio
+      <Link href={`/admin/wallets/${id}`} className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors text-sm font-semibold px-1">
+            <ArrowLeft className="w-4 h-4" />
+            Back to account
       </Link>
 
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground  px-1">New transaction</h1>
-          <p className="text-muted-foreground mt-2 font-medium   text-xs px-1 ">Record a transaction</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground px-1">New transaction</h1>
+          <p className="text-muted-foreground mt-1 text-sm px-1">Record a transaction for this account</p>
         </div>
-        <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-lg flex items-center justify-center text-primary  transition-transform ">
-            <History className="w-8 h-8" />
+        <div className="w-14 h-14 bg-primary/10 border border-primary/20 rounded-lg flex items-center justify-center text-primary">
+            <History className="w-7 h-7" />
         </div>
       </div>
 
-      <div className="bg-card border border-border rounded-lg p-5 md:p-16  relative overflow-hidden">
+      <div className="bg-card border border-border rounded-lg p-6 md:p-10">
         
-        <form action={createTransaction} className="space-y-5 relative z-10">
+        <form action={createTransaction} className="space-y-6">
           <input type="hidden" name="wallet_id" value={id} />
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="space-y-3">
-                <label className="text-xs font-semibold   text-muted-foreground ml-1 ">Type</label>
-                <select name="type" className="w-full px-6 py-5 bg-secondary border border-border rounded-lg text-foreground font-semibold focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all appearance-none cursor-pointer">
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+                <label className="text-xs font-semibold text-muted-foreground block">Type</label>
+                <select name="type" className="w-full px-4 py-3.5 bg-secondary border border-border rounded-md text-foreground font-semibold focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-colors cursor-pointer">
                     <option value="debit">Money out</option>
                     <option value="credit">Money in</option>
                 </select>
             </div>
             
-            <div className="space-y-3">
-                <label className="text-xs font-semibold   text-muted-foreground ml-1 ">Validation Status</label>
-                <select name="status" className="w-full px-6 py-5 bg-secondary border border-border rounded-lg text-foreground font-semibold focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all appearance-none cursor-pointer">
-                    <option value="completed">COMPLETED</option>
-                    <option value="pending">PENDING</option>
-                    <option value="processed">PROCESSED</option>
+            <div className="space-y-2">
+                <label className="text-xs font-semibold text-muted-foreground block">Status</label>
+                <select name="status" className="w-full px-4 py-3.5 bg-secondary border border-border rounded-md text-foreground font-semibold focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-colors cursor-pointer">
+                    <option value="completed">Completed</option>
+                    <option value="pending">Pending</option>
+                    <option value="processed">Processed</option>
                 </select>
             </div>
           </div>
 
-          <div className="space-y-3">
-            <label className="text-xs font-semibold   text-muted-foreground ml-1 ">Transaction Magnitude</label>
-            <div className="relative group">
-                <span className="absolute left-6 top-1/2 -translate-y-1/2 text-2xl font-semibold text-primary group-focus-within:scale-110 transition-transform">$</span>
+          <div className="space-y-2">
+            <label className="text-xs font-semibold text-muted-foreground block">Amount (USD)</label>
+            <div className="relative">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-semibold text-primary">$</span>
                 <input 
                     type="number" 
                     name="amount" 
                     step="0.01" 
                     required
-                    className="w-full pl-14 pr-8 py-8 bg-secondary border border-border rounded-lg text-4xl font-semibold text-foreground focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all placeholder:text-muted-foreground/20 tabular-nums"
+                    className="w-full pl-10 pr-4 py-4 bg-secondary border border-border rounded-md text-2xl sm:text-3xl font-semibold text-foreground focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-colors placeholder:text-muted-foreground/40 tabular-nums"
                     placeholder="0.00"
                     autoFocus
                 />
             </div>
           </div>
 
-          <div className="space-y-3">
-            <label className="text-xs font-semibold   text-muted-foreground ml-1 ">Description</label>
+          <div className="space-y-2">
+            <label className="text-xs font-semibold text-muted-foreground block">Description</label>
             <input 
                 type="text" 
                 name="source" 
                 required
-                className="w-full px-8 py-5 bg-secondary border border-border rounded-lg text-lg font-semibold text-foreground focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all placeholder:text-muted-foreground/20"
-                placeholder="e.g. PORTFOLIO MAINTENANCE"
+                className="w-full px-4 py-3.5 bg-secondary border border-border rounded-md text-base font-semibold text-foreground focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-colors placeholder:text-muted-foreground/40"
+                placeholder="e.g. Monthly deposit"
             />
           </div>
 
-          <div className="space-y-3">
-            <label className="text-xs font-semibold   text-muted-foreground ml-1 ">Date and time</label>
+          <div className="space-y-2">
+            <label className="text-xs font-semibold text-muted-foreground block">Date</label>
             <input 
                 type="date" 
                 name="date" 
                 defaultValue={new Date().toISOString().split('T')[0]}
-                className="w-full px-8 py-5 bg-secondary border border-border rounded-lg text-foreground font-semibold focus:ring-2 focus:ring-primary/10 focus:border-primary outline-none transition-all"
+                className="w-full px-4 py-3.5 bg-secondary border border-border rounded-md text-foreground font-semibold focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-colors"
             />
           </div>
 
           <SubmitButton 
-            loadingText="Authorizing..."
-            className="w-full py-6 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs   rounded-lg  transition-all flex items-center justify-center gap-3 group"
+            loadingText="Saving…"
+            className="w-full py-3.5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm rounded-md transition-colors flex items-center justify-center gap-2"
           >
-            Authorize Entry
-            <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1  transition-transform" />
+            Save transaction
+            <ArrowUpRight className="w-4 h-4" />
           </SubmitButton>
         </form>
       </div>

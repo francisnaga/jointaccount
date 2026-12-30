@@ -66,15 +66,15 @@ export default async function AdminLayout({
       </aside>
 
       {/* Mobile Nav Top Bar */}
-      <div className="md:hidden fixed top-0 left-0 right-0 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] bg-background/90 backdrop-blur-md border-b border-border flex items-center justify-between px-6 z-50">
+      <div className="md:hidden fixed top-0 left-0 right-0 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] bg-background/95 backdrop-blur-md border-b border-border flex items-center justify-between px-4 z-50">
           <div className="flex items-center gap-2 text-primary">
             <ShieldCheck className="w-6 h-6" />
-            <span className="font-semibold  text-sm  text-foreground">Admin</span>
+            <span className="font-semibold text-base text-foreground">Admin</span>
           </div>
-          <ThemeToggle />
+          <ThemeToggle variant="compact" />
       </div>
 
-      <main className="flex-1 p-6 md:p-10 lg:p-12 mt-16 md:mt-0 max-w-7xl mx-auto w-full relative overflow-y-auto">
+      <main className="flex-1 p-4 sm:p-6 md:p-10 lg:p-12 pt-[calc(5rem+env(safe-area-inset-top))] md:pt-10 pb-28 md:pb-12 max-w-7xl mx-auto w-full relative overflow-y-auto">
         {children}
       </main>
 

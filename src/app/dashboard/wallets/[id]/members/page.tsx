@@ -41,14 +41,14 @@ export default async function AccountMembersPage({ params }: { params: Promise<{
   const viewers = membersData?.filter(m => m.user_id !== managerId)
 
   return (
-    <div className="max-w-[500px] mx-auto min-h-screen bg-background pb-20">
+    <div className="max-w-lg mx-auto pb-12">
       {/* Header */}
-      <header className="px-5 py-4 flex items-center justify-between sticky top-0 bg-background/80 backdrop-blur-md z-50 border-b border-border">
-         <Link href={`/dashboard/wallets/${wallet.id}`} className="p-2 -ml-2 rounded-full hover:bg-secondary/10 text-foreground transition-colors">
-            <ArrowLeft className="w-6 h-6" />
+      <header className="px-1 py-3 flex items-center justify-between border-b border-border mb-4">
+         <Link href={`/dashboard/wallets/${wallet.id}`} aria-label="Back to account" className="w-10 h-10 flex items-center justify-center rounded-md hover:bg-muted text-foreground transition-colors">
+            <ArrowLeft className="w-5 h-5" />
          </Link>
          <div className="flex flex-col items-center">
-            <h1 className="text-sm font-semibold text-foreground">Account Members</h1>
+            <h1 className="text-base font-semibold text-foreground">Account Members</h1>
          </div>
          <div className="w-10" />
       </header>
@@ -80,8 +80,8 @@ export default async function AccountMembersPage({ params }: { params: Promise<{
               {viewers?.map(v => (
                  <div key={v.user_id} className="bg-card border border-border rounded-lg p-4 flex items-center justify-between group cursor-pointer hover:border-primary/30 transition-colors">
                     <div className="flex items-center gap-4">
-                       <div className="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center text-secondary">
-                          <Users className="w-6 h-6" />
+                       <div className="w-11 h-11 bg-muted rounded-full flex items-center justify-center text-foreground shrink-0">
+                          <Users className="w-5 h-5" />
                        </div>
                        <div>
                           <p className="font-semibold text-foreground text-sm">

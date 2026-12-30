@@ -19,15 +19,15 @@ export default async function AdminWalletsPage() {
     <div className="space-y-5 pb-20">
       <section className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground ">Accounts</h1>
-          <p className="text-sm text-muted-foreground mt-2 ">Accounts</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">Accounts</h1>
+          <p className="text-sm text-muted-foreground mt-1">Manage all joint accounts</p>
         </div>
           <Link 
             href="/admin/wallets/create"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 rounded-lg text-sm  transition-all flex items-center gap-2 group  "
+            className="bg-primary hover:bg-primary/90 text-primary-foreground px-5 py-3 rounded-md text-sm font-semibold transition-colors flex items-center gap-2"
           >
-            <Plus className="w-4 h-4 group-hover:rotate-90 transition-transform duration-500" />
-            Provision Account
+            <Plus className="w-4 h-4" />
+            New account
           </Link>
       </section>
 
@@ -48,9 +48,9 @@ export default async function AdminWalletsPage() {
                     </div>
                 </div>
 
-                <h3 className="text-2xl font-semibold text-foreground tracking-tight group-hover:text-primary transition-colors ">{wallet.name}</h3>
-                <p className="text-sm text-muted-foreground mt-3 ">
-                    {wallet.wallet_members?.[0]?.count || 0} Registered Entities
+                <h3 className="text-xl font-semibold text-foreground tracking-tight group-hover:text-primary transition-colors">{wallet.name}</h3>
+                <p className="text-sm text-muted-foreground mt-2">
+                    {wallet.wallet_members?.[0]?.count || 0} member{(wallet.wallet_members?.[0]?.count || 0) === 1 ? '' : 's'}
                 </p>
             </div>
 
@@ -71,16 +71,16 @@ export default async function AdminWalletsPage() {
             <div className="w-20 h-20 bg-secondary rounded-lg flex items-center justify-center mx-auto mb-8 ">
                 <CreditCard className="w-10 h-10 text-muted-foreground/20" />
             </div>
-            <h3 className="text-2xl font-semibold text-foreground mb-3 tracking-tight ">No accounts yet</h3>
-            <p className="text-muted-foreground font-medium   text-xs max-w-sm mx-auto mb-6 ">
-                Establish secure financial portfolios to begin management.
+            <h3 className="text-xl font-semibold text-foreground mb-2 tracking-tight">No accounts yet</h3>
+            <p className="text-muted-foreground text-sm max-w-sm mx-auto mb-6">
+                Create a joint account to get started.
             </p>
             <Link 
                 href="/admin/wallets/create"
-                className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-4 rounded-lg text-xs font-semibold   transition-all inline-flex items-center gap-2  "
+                className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 rounded-md text-sm font-semibold transition-colors inline-flex items-center gap-2"
             >
-                <Plus className="w-5 h-5" />
-                Provision First Account
+                <Plus className="w-4 h-4" />
+                Create first account
             </Link>
           </div>
         )}

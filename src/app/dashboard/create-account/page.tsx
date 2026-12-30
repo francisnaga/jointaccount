@@ -73,9 +73,9 @@ export default function CreateAccountPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background pb-20">
+    <div className="pb-16">
       {/* Header Area */}
-      <div className="pt-6 px-4 mb-8 max-w-2xl mx-auto flex items-center justify-between">
+      <div className="pt-2 mb-6 max-w-md mx-auto flex items-center justify-between">
         {step < 4 ? (
           <button onClick={() => step > 1 ? setStep(step - 1) : router.back()} className="p-2 -ml-2 rounded-full hover:bg-secondary/5 transition-colors">
             <ChevronLeft className="w-6 h-6 text-foreground" />
@@ -87,7 +87,7 @@ export default function CreateAccountPage() {
         <div className="w-10" />
       </div>
 
-      <div className="max-w-100 mx-auto px-4">
+      <div className="max-w-md mx-auto">
         {error && (
           <div className="p-4 mb-6 bg-destructive/10 border border-destructive/20 rounded-lg text-destructive text-sm font-semibold flex items-center gap-2">
              <HelpCircle className="w-5 h-5" />
@@ -133,7 +133,7 @@ export default function CreateAccountPage() {
                 type="button"
                 disabled={!accountName}
                 onClick={() => setStep(2)}
-                className="w-full py-4 bg-primary text-primary-foreground rounded-full font-semibold disabled:opacity-50 mt-8"
+                className="w-full py-3.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold disabled:opacity-50 mt-6 transition-colors"
               >
                 Next
               </button>
@@ -181,7 +181,7 @@ export default function CreateAccountPage() {
                 type="button"
                 disabled={!partnerEmail}
                 onClick={() => setStep(3)}
-                className="w-full py-4 bg-primary text-primary-foreground rounded-full font-semibold disabled:opacity-50 mt-8"
+                className="w-full py-3.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold disabled:opacity-50 mt-6 transition-colors"
               >
                 Next
               </button>
@@ -234,7 +234,7 @@ export default function CreateAccountPage() {
                 type="button"
                 disabled={loading || !agreed}
                 onClick={handleCreateAccount}
-                className="w-full py-4 bg-primary text-primary-foreground rounded-full font-semibold disabled:opacity-50 mt-8 flex justify-center items-center gap-2"
+                className="w-full py-3.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold disabled:opacity-50 mt-6 flex justify-center items-center gap-2 transition-colors"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Create Account'}
               </button>
@@ -269,8 +269,8 @@ export default function CreateAccountPage() {
                 )}
             </div>
 
-            <Link href="/dashboard" className="block w-full py-4 bg-primary text-primary-foreground rounded-full font-semibold transition-transform ">
-               Go to Dashboard
+            <Link href="/dashboard" className="block w-full py-3.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold transition-colors">
+               Go to Accounts
             </Link>
           </div>
         )}

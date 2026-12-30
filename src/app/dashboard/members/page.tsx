@@ -130,7 +130,7 @@ export default function MembersPage() {
   return (
     <div className="flex flex-col    pb-20">
        <div className="flex items-center gap-4 mb-8">
-          <Link href="/dashboard/more" className="w-10 h-10 flex items-center justify-center bg-card border border-border rounded-lg text-foreground hover:bg-foreground/5 transition-colors">
+          <Link href="/dashboard" aria-label="Back to accounts" className="w-10 h-10 flex items-center justify-center bg-card border border-border rounded-lg text-foreground hover:bg-muted transition-colors shrink-0">
              <ChevronLeft className="w-5 h-5" />
           </Link>
           <div>
@@ -203,13 +203,13 @@ export default function MembersPage() {
                                <div className="flex items-center gap-3">
                                   {isAdmin && (
                                      <>
-                                        <button onClick={() => handlePromoteToAdmin(member.user_id, profile.email)} title="Make Admin" className="w-8 h-8 flex items-center justify-center text-success hover:bg-success/10 rounded-full transition-colors">
+                                        <button onClick={() => handlePromoteToAdmin(member.user_id, profile.email)} title="Make Admin" className="w-9 h-9 min-h-0 flex items-center justify-center text-success hover:bg-success/10 rounded-md transition-colors">
                                            <ShieldPlus className="w-4 h-4" />
                                         </button>
-                                        <button onClick={() => handleResetPassword(member.user_id, profile.email)} title="Reset Password" className="w-8 h-8 flex items-center justify-center text-primary hover:bg-primary/10 rounded-full transition-colors">
+                                        <button onClick={() => handleResetPassword(member.user_id, profile.email)} title="Reset Password" className="w-9 h-9 min-h-0 flex items-center justify-center text-primary hover:bg-primary/10 rounded-md transition-colors">
                                            <KeyRound className="w-4 h-4" />
                                         </button>
-                                        <button onClick={() => handleRemoveMember(member.user_id)} title="Remove Member" className="w-8 h-8 flex items-center justify-center text-destructive hover:bg-destructive/10 rounded-full transition-colors">
+                                        <button onClick={() => handleRemoveMember(member.user_id)} title="Remove Member" className="w-9 h-9 min-h-0 flex items-center justify-center text-destructive hover:bg-destructive/10 rounded-md transition-colors">
                                            <Trash2 className="w-4 h-4" />
                                         </button>
                                      </>

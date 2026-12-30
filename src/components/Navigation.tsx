@@ -12,7 +12,7 @@ export function DesktopNavLink({ href, children }: { href: string; children: Rea
   const isActive = href === '/dashboard' ? pathname === href : pathname?.startsWith(href)
   return (
     <Link href={href} aria-current={isActive ? 'page' : undefined}
-      className={`py-3 text-[15px] border-b-[3px] ${isActive ? 'border-white text-white font-semibold' : 'border-transparent text-white/75 hover:text-white'}`}>
+      className={`py-3 text-[15px] whitespace-nowrap border-b-[3px] transition-colors ${isActive ? 'border-white text-white font-semibold' : 'border-transparent text-white/75 hover:text-white'}`}>
       {children}
     </Link>
   )
@@ -83,8 +83,9 @@ export function MobileLink({
 
   return (
     <button
+      type="button"
       onClick={handleClick}
-      className="relative flex flex-col items-center gap-1 p-2 transition-all w-16 group cursor-pointer border-0 bg-transparent"
+      className="relative flex flex-col items-center gap-1 px-2 py-1.5 min-h-[44px] transition-colors min-w-[3.75rem] group cursor-pointer border-0 bg-transparent"
     >
       <span
         className={`[&>svg]:w-5 [&>svg]:h-5 transition-all duration-300 ${

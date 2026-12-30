@@ -50,11 +50,11 @@ export default async function TransactionDetailsPage({
 
        {/* Header / Main Details */}
        <div className="flex items-center gap-4 mb-8">
-          <div className={`w-16 h-16 rounded-full flex items-center justify-center ${isCredit ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
-             {isCredit ? <DollarSign className="w-8 h-8" /> : <ShoppingCart className="w-8 h-8" />}
+          <div className={`w-14 h-14 shrink-0 rounded-full flex items-center justify-center ${isCredit ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive'}`}>
+             {isCredit ? <DollarSign className="w-7 h-7" /> : <ShoppingCart className="w-7 h-7" />}
           </div>
-          <div>
-             <h2 className="font-semibold text-2xl text-foreground">
+          <div className="min-w-0">
+             <h2 className="font-semibold text-xl sm:text-2xl text-foreground break-words">
                {(() => {
                  try {
                    const parsed = JSON.parse(tx.source || '{}')
@@ -70,19 +70,28 @@ export default async function TransactionDetailsPage({
 
        {/* Big Amount */}
        <div className="flex flex-col items-center justify-center mb-8">
-          <h2 className={`text-4xl font-semibold mb-3 ${isCredit ? 'text-emerald-700' : 'text-rose-700'}`}>
-             {isCredit ? '+' : '-'}{formatCurrency(Math.abs(tx.amount))}
+          <h2 className={`text-3xl sm:text-4xl font-semibold mb-3 tabular-nums ${isCredit ? 'text-success' : 'text-destructive'}`}>
+             {isCredit ? '+' : '−'}{formatCurrency(Math.abs(tx.amount))}
           </h2>
-          <div className="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-semibold   rounded-md">
+          <div className="px-3 py-1 bg-muted text-foreground text-xs font-semibold rounded-md capitalize">
              {tx.status}
           </div>
        </div>
 
        {/* Details List */}
-       <div className="bg-card border border-border rounded-lg p-6 space-y-6 mb-8">
-          <div className="flex items-center justify-between">
+       <div className="bg-card border border-border rounded-lg p-6 space-y-5 mb-8">
+          <div className="flex items-center justify-between gap-4">
              <span className="text-sm font-semibold text-muted-foreground">Category</span>
-             <span className="text-sm font-semibold text-foreground">{tx.category || 'General'}</span>
+             <span className="text-sm font-semibold text-foreground text-right">
+               {(() => {
+                 try {
+                   const parsed = JSON.parse(tx.source || '{}')
+                   return parsed.category || tx.category || 'General'
+                 } catch {
+                   return tx.category || 'General'
+                 }
+               })()}
+             </span>
           </div>
           <div className="flex items-center justify-between">
              <span className="text-sm font-semibold text-muted-foreground">Payment Method</span>
@@ -112,14 +121,14 @@ export default async function TransactionDetailsPage({
        </div>
 
        {/* Buttons */}
-       <div className="space-y-4">
-          <Link href={`/dashboard/transactions/${txId}/receipt`} className="w-full block py-4 border border-border text-foreground rounded-lg font-semibold text-center hover:bg-foreground/5 transition-all">
-             View E-Receipt
+       <div className="space-y-3 max-w-lg">
+          <Link href={`/dashboard/transactions/${txId}/receipt`} className="w-full block py-3.5 border border-border bg-card text-foreground rounded-md font-semibold text-center hover:bg-muted transition-colors">
+             View receipt
           </Link>
           
           {isAdmin && (
-            <Link href={`/dashboard/transactions/${txId}/edit`} className="w-full block py-4 bg-slate-900 text-white rounded-lg font-semibold text-center   hover: transition-all">
-               Edit Transaction
+            <Link href={`/dashboard/transactions/${txId}/edit`} className="w-full block py-3.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md font-semibold text-center transition-colors">
+               Edit transaction
             </Link>
           )}
        </div>

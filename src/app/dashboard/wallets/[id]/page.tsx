@@ -31,71 +31,72 @@ export default async function WalletDetailsPage({ params }: { params: Promise<{ 
     .order('created_at', { ascending: false })
 
   return (
-    <div className="max-w-[500px] mx-auto min-h-screen bg-background pb-20">
+    <div className="max-w-lg mx-auto pb-12">
       {/* Header */}
-      <header className="px-5 py-4 flex items-center justify-between sticky top-0 bg-background/80 backdrop-blur-md z-50">
-         <Link href="/dashboard" className="p-2 -ml-2 rounded-full hover:bg-secondary/10 text-foreground transition-colors">
-            <ArrowLeft className="w-6 h-6" />
+      <header className="px-1 py-3 flex items-center justify-between border-b border-border mb-4">
+         <Link href="/dashboard/wallets" aria-label="Back to accounts" className="w-10 h-10 flex items-center justify-center rounded-md hover:bg-muted text-foreground transition-colors">
+            <ArrowLeft className="w-5 h-5" />
          </Link>
-         <div className="flex flex-col items-center">
-            <h1 className="text-sm font-semibold text-foreground">{wallet.name}</h1>
-            <p className="text-xs text-muted-foreground   font-semibold">Joint Checking</p>
+         <div className="flex flex-col items-center min-w-0 px-2">
+            <h1 className="text-base font-semibold text-foreground truncate max-w-full">{wallet.name}</h1>
+            <p className="text-xs text-muted-foreground font-medium">Joint Account</p>
          </div>
-         <button className="p-2 -mr-2 rounded-full hover:bg-secondary/10 text-foreground relative">
-            <Bell className="w-6 h-6" />
-         </button>
+         <Link href="/dashboard/notifications" aria-label="Alerts" className="w-10 h-10 flex items-center justify-center rounded-md hover:bg-muted text-foreground transition-colors">
+            <Bell className="w-5 h-5" />
+         </Link>
       </header>
 
-      <div className="px-5 space-y-6 mt-4">
+      <div className="space-y-6">
         {/* Balance Card specific to this account */}
-        <div className="bg-card border border-border rounded-lg p-6  text-center relative overflow-hidden">
+        <div className="bg-card border border-border rounded-lg p-6 text-center">
           <p className="text-xs font-medium text-muted-foreground mb-1">Account Balance</p>
-          <h2 className="text-4xl font-semibold text-foreground tracking-tight tabular-nums relative z-10">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-foreground tracking-tight tabular-nums">
              ${Number(balanceData?.balance || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
           </h2>
-          <div className="flex justify-center gap-4 mt-6">
-             <Link href={`/dashboard/wallets/${wallet.id}/members`} className="px-4 py-2 bg-secondary/10 text-secondary text-xs font-semibold rounded-md flex items-center gap-1.5 hover:bg-secondary/20 transition-colors">
+          <div className="flex flex-wrap justify-center gap-3 mt-5">
+             <Link href={`/dashboard/wallets/${wallet.id}/members`} className="px-4 py-2 bg-muted text-foreground text-xs font-semibold rounded-md flex items-center gap-1.5 hover:bg-muted/80 transition-colors">
                 <Users className="w-4 h-4" /> Members
              </Link>
-             <Link href={`/dashboard/wallets/${wallet.id}/settings`} className="px-4 py-2 bg-secondary/10 text-secondary text-xs font-semibold rounded-md flex items-center gap-1.5 hover:bg-secondary/20 transition-colors">
+             <Link href={`/dashboard/wallets/${wallet.id}/settings`} className="px-4 py-2 bg-muted text-foreground text-xs font-semibold rounded-md flex items-center gap-1.5 hover:bg-muted/80 transition-colors">
                 <Settings className="w-4 h-4" /> Settings
              </Link>
           </div>
         </div>
 
-        {/* Transactions Tabs */}
+        {/* Transactions */}
         <div>
-           <div className="flex items-center gap-4 mb-6 px-1">
-              <button className="px-4 py-1.5 bg-primary text-primary-foreground rounded-md text-xs font-semibold ">All</button>
-              <button className="px-4 py-1.5 text-muted-foreground hover:text-foreground rounded-md text-xs font-semibold transition-colors">Money In</button>
-              <button className="px-4 py-1.5 text-muted-foreground hover:text-foreground rounded-md text-xs font-semibold transition-colors">Money Out</button>
+           <div className="flex items-center justify-between mb-3 px-1">
+              <h3 className="text-sm font-semibold text-foreground">Recent transactions</h3>
+              <Link href={`/dashboard/wallets/${wallet.id}/history`} className="text-xs font-semibold text-primary hover:underline">See all</Link>
            </div>
            
-           <h3 className="text-sm font-semibold text-foreground mb-4 px-1">Recent Transactions</h3>
-           
            <div className="bg-card border border-border rounded-lg p-2 space-y-1">
-              {transactions?.map((tx) => (
+              {transactions?.map((tx) => {
+                  let txName = tx.source || 'Transfer'
+                  try { txName = JSON.parse(txName).name || txName } catch { /* plain text */ }
+                  return (
                   <Link 
                       key={tx.id} 
                       href={`/dashboard/wallets/${wallet.id}/transactions/${tx.id}`}
-                      className="p-4 flex flex-row items-center justify-between hover:bg-secondary/5 rounded-lg transition-colors group gap-4"
+                      className="p-3.5 flex flex-row items-center justify-between hover:bg-muted rounded-md transition-colors gap-3"
                   >
-                      <div className="flex items-center gap-4 min-w-0">
-                          <div className={`w-12 h-12 rounded-lg flex items-center justify-center shrink-0 transition-transform  ${tx.type === 'credit' ? 'bg-primary/10 text-primary' : 'bg-secondary/10 text-secondary'}`}>
-                              {tx.type === 'credit' ? <ArrowDownLeft className="w-6 h-6" /> : <ArrowUpRight className="w-6 h-6" />}
+                      <div className="flex items-center gap-3 min-w-0">
+                          <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${tx.type === 'credit' ? 'bg-success/10 text-success' : 'bg-muted text-foreground'}`}>
+                              {tx.type === 'credit' ? <ArrowDownLeft className="w-5 h-5" /> : <ArrowUpRight className="w-5 h-5" />}
                           </div>
                           <div className="min-w-0">
-                              <p className="text-foreground text-sm font-semibold tracking-tight truncate">{tx.source || 'Transfer'}</p>
-                              <div className="flex items-center gap-2 text-xs text-muted-foreground font-semibold   mt-1 opacity-70">
+                              <p className="text-foreground text-sm font-semibold tracking-tight truncate">{txName}</p>
+                              <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
                                   <span>{new Date(tx.transaction_date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                               </div>
                           </div>
                       </div>
-                      <p className={`text-base font-semibold tabular-nums text-right shrink-0 ${tx.type === 'credit' ? 'text-primary' : 'text-foreground'}`}>
-                          {tx.type === 'credit' ? '+' : '-'}${Number(tx.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                      <p className={`text-sm sm:text-base font-semibold tabular-nums text-right shrink-0 ${tx.type === 'credit' ? 'text-success' : 'text-foreground'}`}>
+                          {tx.type === 'credit' ? '+' : '−'}${Number(tx.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                       </p>
                   </Link>
-              ))}
+                  )
+              })}
               {(!transactions || transactions.length === 0) && (
                   <div className="py-8 text-center text-muted-foreground  font-semibold text-xs ">
                       No recent activity.

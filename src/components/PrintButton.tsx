@@ -7,10 +7,10 @@ export default function PrintButton() {
   return (
     <button 
       onClick={() => window.print()} 
-      className="w-full py-4 bg-white/5 border border-white/10 hover:bg-white/10 text-white rounded-lg text-xs font-semibold   transition-all hide-on-print flex items-center justify-center gap-2 group"
+      className="w-full py-3.5 px-5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md text-sm font-semibold transition-colors print:hidden flex items-center justify-center gap-2"
     >
-      <Printer className="w-4 h-4  transition-transform" />
-      Download Ledger Artifact
+      <Printer className="w-4 h-4" />
+      Print receipt
     </button>
   )
 }

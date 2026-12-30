@@ -36,62 +36,66 @@ export default async function AdminDashboard() {
       {/* Admin Stats */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
          <StatCard 
-            title="Managed Portfolios" 
+            title="Joint accounts" 
             value={walletCount || 0} 
             icon={<CreditCard className="w-5 h-5 text-primary" />} 
-            description="Active institutional accounts"
+            description="Active shared accounts"
          />
          <StatCard 
-            title="Verified Clients" 
+            title="Members" 
             value={userCount || 0} 
             icon={<Users className="w-5 h-5 text-primary" />} 
-            description="Linked private personas"
+            description="Non-admin account holders"
          />
          <StatCard 
-            title="System Integrity" 
-            value="Secure" 
+            title="Status" 
+            value="Active" 
             icon={<Shield className="w-5 h-5 text-primary" />} 
-            description="End-to-end encryption active"
+            description="All services operational"
          />
       </section>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <section className="xl:col-span-2 space-y-6">
-            <div className="flex items-center justify-between px-2">
-                <h2 className="flex items-center gap-2 text-sm text-muted-foreground  ">
-                    <History className="w-3.5 h-3.5 text-primary opacity-50" />
-                    Transaction Logs
+            <div className="flex items-center justify-between px-1">
+                <h2 className="flex items-center gap-2 text-base font-semibold text-foreground">
+                    <History className="w-4 h-4 text-primary" />
+                    Recent activity
                 </h2>
-                <Link href="/admin/wallets" className="text-sm text-muted-foreground/50 hover:text-primary transition-colors">View account</Link>
+                <Link href="/admin/wallets" className="text-sm font-semibold text-primary hover:underline">View accounts</Link>
             </div>
             
-            <Card className="border-border rounded-lg overflow-hidden  p-0">
+            <Card className="border-border rounded-lg overflow-hidden p-0">
                 <CardContent className="p-0">
                     <div className="divide-y divide-border">
-                        {recentTransactions?.map((tx) => (
-                            <div key={tx.id} className="p-6 flex flex-row items-center justify-between hover:bg-primary/[0.02] transition-colors group gap-4">
-                                <div className="flex items-center gap-4 min-w-0">
-                                    <div className={`w-12 h-12 rounded-lg flex items-center justify-center shrink-0 border border-border ${tx.type === 'credit' ? 'bg-primary/10 text-primary' : 'bg-secondary text-muted-foreground'}`}>
-                                        {tx.type === 'credit' ? <ArrowDownLeft className="w-6 h-6" /> : <ArrowUpRight className="w-6 h-6" />}
+                        {recentTransactions?.map((tx) => {
+                            let txName = tx.source || 'Transfer'
+                            try { txName = JSON.parse(txName).name || txName } catch { /* plain text */ }
+                            return (
+                            <div key={tx.id} className="p-4 sm:p-5 flex flex-row items-center justify-between hover:bg-muted/50 transition-colors gap-4">
+                                <div className="flex items-center gap-3.5 min-w-0">
+                                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${tx.type === 'credit' ? 'bg-success/10 text-success' : 'bg-muted text-foreground'}`}>
+                                        {tx.type === 'credit' ? <ArrowDownLeft className="w-5 h-5" /> : <ArrowUpRight className="w-5 h-5" />}
                                     </div>
                                     <div className="min-w-0">
-                                        <p className="font-semibold text-foreground text-sm md:text-base truncate">{tx.source || 'Verified Transfer'}</p>
-                                        <p className="text-sm text-muted-foreground mt-1  font-medium  truncate ">
+                                        <p className="font-semibold text-foreground text-sm md:text-base truncate">{txName}</p>
+                                        <p className="text-xs text-muted-foreground mt-0.5 truncate">
                                             {tx.wallets?.name} • {new Date(tx.created_at).toLocaleDateString()}
                                         </p>
                                     </div>
                                 </div>
                                 <div className="text-right shrink-0">
-                                    <p className={`text-lg md:text-xl font-semibold tabular-nums ${tx.type === 'credit' ? 'text-primary' : 'text-foreground'}`}>
-                                        {tx.type === 'credit' ? '+' : '-'}${Number(tx.amount).toLocaleString()}
+                                    <p className={`text-base md:text-lg font-semibold tabular-nums ${tx.type === 'credit' ? 'text-success' : 'text-foreground'}`}>
+                                        {tx.type === 'credit' ? '+' : '−'}${Number(tx.amount).toLocaleString()}
                                     </p>
-                                    <span className="text-xs font-semibold   text-primary opacity-40">Validated</span>
+                                    <span className="text-xs text-muted-foreground capitalize">{tx.status || 'completed'}</span>
                                 </div>
                             </div>
-                        ))}
+                            )
+                        })}
                         {(!recentTransactions || recentTransactions.length === 0) && (
-                            <div className="p-16 text-center text-muted-foreground  font-semibold   text-sm ">
-                                No history detected
+                            <div className="p-12 text-center text-muted-foreground text-sm">
+                                No transactions yet.
                             </div>
                         )}
                     </div>
@@ -99,30 +103,30 @@ export default async function AdminDashboard() {
             </Card>
         </section>
 
-        <section className="space-y-6">
-             <h2 className="flex items-center gap-2 text-sm text-muted-foreground px-2  ">
-                <Landmark className="w-3.5 h-3.5 text-primary opacity-50" />
-                Operational Core
+        <section className="space-y-4">
+             <h2 className="flex items-center gap-2 text-base font-semibold text-foreground px-1">
+                <Landmark className="w-4 h-4 text-primary" />
+                Quick actions
             </h2>
             <div className="grid gap-4">
-                <Button asChild size="lg" className="h-auto bg-primary hover:bg-primary/90 p-5 rounded-lg flex flex-col items-center justify-center text-center transition-all  border-0">
+                <Button asChild size="lg" className="h-auto bg-primary hover:bg-primary/90 p-6 rounded-lg flex flex-col items-center justify-center text-center transition-colors border-0">
                     <Link href="/admin/wallets/create">
-                        <CreditCard className="w-10 h-10 mb-4 text-white" />
-                        <p className="text-lg font-semibold text-white  tracking-wider leading-none">New account</p>
-                        <p className="text-sm text-primary-foreground/60 mt-2 font-medium  ">Open account</p>
+                        <CreditCard className="w-8 h-8 mb-3 text-primary-foreground" />
+                        <p className="text-base font-semibold text-primary-foreground leading-none">New account</p>
+                        <p className="text-xs text-primary-foreground/80 mt-2">Open a joint account</p>
                     </Link>
                 </Button>
                 <div className="grid grid-cols-2 gap-4">
                     <Link href="/admin/users" className="group">
-                        <Card className="border-border p-6 rounded-lg flex flex-col items-center justify-center text-center hover:border-primary/50 transition-all bg-card ">
-                            <Users className="w-6 h-6 mb-2 text-primary opacity-50 group-hover:opacity-100 transition-opacity" />
-                            <p className="text-sm font-semibold   text-foreground">Clients</p>
+                        <Card className="border-border p-5 rounded-lg flex flex-col items-center justify-center text-center hover:border-primary/50 transition-colors bg-card">
+                            <Users className="w-5 h-5 mb-2 text-primary" />
+                            <p className="text-sm font-semibold text-foreground">Clients</p>
                         </Card>
                     </Link>
                     <Link href="/admin/wallets" className="group">
-                        <Card className="border-border p-6 rounded-lg flex flex-col items-center justify-center text-center hover:border-primary/50 transition-all bg-card ">
-                            <CreditCard className="w-6 h-6 mb-2 text-primary opacity-50 group-hover:opacity-100 transition-opacity" />
-                            <p className="text-sm font-semibold   text-foreground">Accounts</p>
+                        <Card className="border-border p-5 rounded-lg flex flex-col items-center justify-center text-center hover:border-primary/50 transition-colors bg-card">
+                            <CreditCard className="w-5 h-5 mb-2 text-primary" />
+                            <p className="text-sm font-semibold text-foreground">Accounts</p>
                         </Card>
                     </Link>
                 </div>

@@ -44,31 +44,31 @@ export default async function WalletDetailsPage({ params }: { params: Promise<{ 
     <div className="max-w-6xl mx-auto space-y-5 pb-20">
       {/* Header & Back Link */}
       <section className="space-y-6">
-        <Link href="/admin/wallets" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors text-xs font-semibold   group px-1">
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            Return to Portfolio List
+        <Link href="/admin/wallets" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors text-sm font-semibold px-1">
+            <ArrowLeft className="w-4 h-4" />
+            Back to accounts
         </Link>
 
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
-            <div className="flex items-center gap-6">
-                <div className="w-20 h-20 bg-primary/10 border border-primary/20 rounded-lg flex items-center justify-center text-primary ">
-                    <CreditCard className="w-10 h-10" />
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+            <div className="flex items-center gap-4 min-w-0 max-w-full">
+                <div className="w-14 h-14 bg-primary/10 border border-primary/20 rounded-lg flex items-center justify-center text-primary shrink-0">
+                    <CreditCard className="w-7 h-7" />
                 </div>
                  <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-3 min-w-0">
                          <RenameWalletForm walletId={id} currentName={wallet.name} />
                          <DeleteWalletButton id={id} />
                       </div>
-                      <p className="text-muted-foreground text-xs  font-semibold  mt-2 block ">Portfolio ID: {wallet.id.toUpperCase()}</p>
+                      <p className="text-muted-foreground text-xs font-medium mt-1 truncate">Account ID: {wallet.id.toUpperCase()}</p>
                  </div>
             </div>
             
-            <div className="w-full lg:w-auto bg-card border border-border px-10 py-8 rounded-lg flex flex-col items-end  relative overflow-hidden">
-                <p className="text-xs text-muted-foreground font-semibold   mb-2 relative z-10 ">Account Balance</p>
-                <p className="text-5xl font-semibold text-foreground tracking-tight tabular-nums relative z-10">
+            <div className="w-full lg:w-auto bg-card border border-border px-6 py-5 rounded-lg flex flex-col items-start lg:items-end">
+                <p className="text-xs text-muted-foreground font-semibold mb-1">Account Balance</p>
+                <p className="text-3xl sm:text-4xl font-semibold text-foreground tracking-tight tabular-nums">
                     ${Number(balanceData?.balance || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                 </p>
-                <div className="relative z-10 mt-4 w-full">
+                <div className="mt-3 w-full">
                     <BalanceCorrectionForm walletId={wallet.id} currentBalance={Number(balanceData?.balance || 0)} />
                 </div>
             </div>
@@ -92,54 +92,59 @@ export default async function WalletDetailsPage({ params }: { params: Promise<{ 
 
             <div className="bg-card border border-border rounded-lg overflow-hidden ">
                 <div className="divide-y divide-border">
-                    {transactions?.map((tx) => (
-                        <div key={tx.id} className="p-6 md:p-8 flex flex-row items-center justify-between hover:bg-primary/[0.02] transition-colors group gap-4">
-                            <div className="flex items-center gap-4 md:gap-6 min-w-0">
-                                <div className={`w-12 h-12 md:w-14 md:h-14 rounded-lg flex items-center justify-center border border-border transition-transform  shrink-0 ${tx.type === 'credit' ? 'bg-primary/10 text-primary' : 'bg-secondary text-muted-foreground'}`}>
-                                    {tx.type === 'credit' ? <ArrowDownLeft className="w-6 h-6 md:w-7 md:h-7" /> : <ArrowUpRight className="w-6 h-6 md:w-7 md:h-7" />}
+                    {transactions?.map((tx) => {
+                        let txName = tx.source || 'Transfer'
+                        try { txName = JSON.parse(txName).name || txName } catch { /* plain text */ }
+                        return (
+                        <div key={tx.id} className="p-4 sm:p-5 flex flex-row items-center justify-between hover:bg-muted/50 transition-colors group gap-3">
+                            <div className="flex items-center gap-3.5 min-w-0">
+                                <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${tx.type === 'credit' ? 'bg-success/10 text-success' : 'bg-muted text-foreground'}`}>
+                                    {tx.type === 'credit' ? <ArrowDownLeft className="w-5 h-5" /> : <ArrowUpRight className="w-5 h-5" />}
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="text-foreground text-sm md:text-lg font-semibold tracking-tight truncate group-hover:text-primary transition-colors">{tx.source || 'Authorized Transfer'}</p>
-                                    <div className="flex items-center gap-3 text-xs md:text-xs text-muted-foreground font-semibold   mt-1.5  flex-wrap">
+                                    <p className="text-foreground text-sm md:text-base font-semibold tracking-tight truncate">{txName}</p>
+                                    <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5 flex-wrap">
                                         <span>{new Date(tx.transaction_date).toLocaleDateString()}</span>
-                                        <span className="w-1 md:w-1.5 h-1 md:h-1.5 bg-border rounded-full" />
-                                        <span className={tx.status === 'completed' ? 'text-primary' : ''}>{tx.status}</span>
+                                        <span className="w-1 h-1 bg-border rounded-full" />
+                                        <span className="capitalize">{tx.status}</span>
                                     </div>
                                 </div>
                             </div>
-                            <div className="flex items-center gap-4 shrink-0">
-                                <p className={`text-lg md:text-2xl font-semibold tabular-nums text-right ${tx.type === 'credit' ? 'text-primary' : 'text-foreground'}`}>
-                                    {tx.type === 'credit' ? '+' : '-'}${Number(tx.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                            <div className="flex items-center gap-3 shrink-0">
+                                <p className={`text-base md:text-lg font-semibold tabular-nums text-right ${tx.type === 'credit' ? 'text-success' : 'text-foreground'}`}>
+                                    {tx.type === 'credit' ? '+' : '−'}${Number(tx.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                 </p>
-                                <div className="hidden md:flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div className="hidden md:flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                     <Link 
                                         href={`/admin/wallets/${wallet.id}/transactions/${tx.id}/edit`}
-                                        className="p-3 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-all"
+                                        className="p-2 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-md transition-colors"
+                                        aria-label="Edit transaction"
                                     >
-                                        <FileText className="w-5 h-5" />
+                                        <FileText className="w-4 h-4" />
                                     </Link>
                                     <form action={deleteTransaction}>
                                         <input type="hidden" name="id" value={tx.id} />
                                         <input type="hidden" name="wallet_id" value={wallet.id} />
-                                        <button type="submit" className="p-3 text-muted-foreground hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-all">
-                                            <Trash2 className="w-5 h-5" />
+                                        <button type="submit" aria-label="Delete transaction" className="p-2 min-h-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-md transition-colors">
+                                            <Trash2 className="w-4 h-4" />
                                         </button>
                                     </form>
                                 </div>
                             </div>
                         </div>
-                    ))}
+                        )
+                    })}
                     {transactions && transactions.length > 0 && (
                         <Link 
                             href={`/admin/wallets/${wallet.id}/history`}
-                            className="block p-6 text-center text-xs font-semibold   text-muted-foreground hover:text-primary hover:bg-primary/[0.02] transition-all border-t border-border"
+                            className="block p-4 text-center text-sm font-semibold text-primary hover:bg-muted transition-colors border-t border-border"
                         >
-                            View Entire Audit History
+                            View all transactions
                         </Link>
                     )}
                     {(!transactions || transactions.length === 0) && (
-                        <div className="py-8 text-center text-muted-foreground  font-semibold   text-xs">
-                            Ledger is currently empty.
+                        <div className="py-8 text-center text-muted-foreground text-sm">
+                            No transactions yet.
                         </div>
                     )}
                 </div>
@@ -148,30 +153,30 @@ export default async function WalletDetailsPage({ params }: { params: Promise<{ 
 
         {/* Sidebar - Members */}
         <div className="space-y-5">
-            <h2 className="text-xl font-semibold text-foreground flex items-center gap-3 px-2  tracking-wide">
+            <h2 className="text-xl font-semibold text-foreground flex items-center gap-2.5 px-1">
                 <Shield className="w-5 h-5 text-primary" />
-                Authorization
+                Members
             </h2>
             
-            <div className="bg-card border border-border rounded-lg p-5  relative overflow-hidden">
+            <div className="bg-card border border-border rounded-lg p-5">
                 <div className="relative z-10">
                     <AddMemberForm walletId={wallet.id} />
                 </div>
 
-                <div className="space-y-4 mt-6">
-                    <p className="text-xs text-muted-foreground font-semibold   mb-4 ">Customers</p>
+                <div className="space-y-3 mt-6">
+                    <p className="text-xs text-muted-foreground font-semibold">Current members</p>
                     {members?.map((member: any) => (
-                        <div key={member.user_id} className="flex items-center justify-between p-4 bg-secondary border border-border rounded-lg group transition-all">
+                        <div key={member.user_id} className="flex items-center justify-between p-3.5 bg-secondary border border-border rounded-lg gap-3">
                             <div className="flex items-center gap-3 min-w-0">
-                                <div className="w-10 h-10 bg-card border border-border rounded-lg flex items-center justify-center text-primary shrink-0">
-                                    <UserPlus className="w-5 h-5" />
+                                <div className="w-9 h-9 bg-card border border-border rounded-lg flex items-center justify-center text-primary shrink-0">
+                                    <UserPlus className="w-4 h-4" />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                    <p className="text-sm font-semibold text-primary truncate leading-tight">
-                                      {member.profiles?.email || 'PENDING SYNC'}
+                                    <p className="text-sm font-semibold text-foreground truncate leading-tight">
+                                      {member.profiles?.email || 'Pending email'}
                                     </p>
-                                    <p className="text-xs text-muted-foreground font-semibold   leading-none mt-1.5 ">
-                                      {member.profiles?.role} Access
+                                    <p className="text-xs text-muted-foreground capitalize mt-0.5">
+                                      {member.profiles?.role === 'admin' ? 'Admin' : 'Member'}
                                     </p>
                                 </div>
                             </div>
