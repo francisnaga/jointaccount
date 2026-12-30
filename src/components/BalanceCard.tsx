@@ -35,12 +35,18 @@ export function BalanceCard({
   balance,
   walletId,
   isAdmin,
+  hideBalance: controlledHide,
+  onToggleHide,
 }: {
   balance: number
   walletId: string
   isAdmin: boolean
+  hideBalance?: boolean
+  onToggleHide?: () => void
 }) {
-  const [hideBalance, setHideBalance] = useState(false)
+  const [internalHide, setInternalHide] = useState(false)
+  const hideBalance = controlledHide !== undefined ? controlledHide : internalHide
+  const toggleHide = onToggleHide ?? (() => setInternalHide((prev) => !prev))
   const [copied, setCopied] = useState(false)
 
   const shortId = walletId ? walletId.split('-')[0].toUpperCase() : 'UNKNOWN'
@@ -110,7 +116,8 @@ export function BalanceCard({
           <span className="text-sm text-muted-foreground">Available balance</span>
           <button
             type="button"
-            onClick={() => setHideBalance(!hideBalance)}
+            onClick={toggleHide}
+            aria-pressed={hideBalance}
             className="text-sm font-semibold text-primary px-2 rounded-md hover:bg-primary/5"
           >
             {hideBalance ? 'Show' : 'Hide'}

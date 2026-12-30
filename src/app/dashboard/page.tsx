@@ -3,8 +3,7 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { Plus, WalletCards } from '@/components/icons'
 import { cookies } from 'next/headers'
-import { BalanceCard } from '@/components/BalanceCard'
-import { formatCurrency } from '@/lib/utils'
+import { AccountOverview, type RecentTxItem } from '@/components/AccountOverview'
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -55,46 +54,32 @@ export default async function DashboardPage() {
   }
 
   let running = computedBalance
+  const formattedRecent: RecentTxItem[] = recentTransactions.map(tx => {
+    const isCredit = tx.type === 'credit'
+    const balanceAfter = running
+    running -= isCredit ? Number(tx.amount) : -Number(tx.amount)
+    let name = String(tx.source || 'Transaction')
+    try { name = JSON.parse(name).name || name } catch { /* plain text */ }
+    const date = new Date(String(tx.transaction_date)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    return {
+      id: String(tx.id),
+      name,
+      date,
+      isCredit,
+      amount: Number(tx.amount),
+      balanceAfter,
+    }
+  })
 
   return (
     <div className="space-y-5">
       <h1>Accounts</h1>
-      <BalanceCard balance={computedBalance} walletId={wallet.id} isAdmin={isAdmin} />
-
-      <section className="bg-card border border-border rounded-lg">
-        <div className="flex items-center justify-between px-5 py-3 border-b border-border">
-          <h2>Recent transactions</h2>
-          <Link href="/dashboard/transactions" className="text-sm font-semibold text-primary">See all activity</Link>
-        </div>
-        {recentTransactions.length === 0 ? (
-          <p className="px-5 py-6 text-muted-foreground">No transactions on this account yet.</p>
-        ) : (
-          <ul className="divide-y divide-border">
-            {recentTransactions.map(tx => {
-              const isCredit = tx.type === 'credit'
-              const after = running
-              running -= isCredit ? Number(tx.amount) : -Number(tx.amount)
-              let name = String(tx.source || 'Transaction')
-              try { name = JSON.parse(name).name || name } catch { /* plain text */ }
-              const date = new Date(String(tx.transaction_date)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-              return (
-                <li key={String(tx.id)}>
-                  <Link href={`/dashboard/transactions/${tx.id}`} className="flex justify-between gap-4 px-5 py-3 hover:bg-muted">
-                    <div className="min-w-0">
-                      <p className="truncate">{name}</p>
-                      <p className="text-sm text-muted-foreground">{date}</p>
-                    </div>
-                    <div className="text-right tabular-nums shrink-0">
-                      <p className={`font-semibold ${isCredit ? 'text-success' : ''}`}>{isCredit ? '+' : '−'}{formatCurrency(Math.abs(Number(tx.amount)))}</p>
-                      <p className="text-sm text-muted-foreground">Balance {formatCurrency(after)}</p>
-                    </div>
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        )}
-      </section>
+      <AccountOverview
+        balance={computedBalance}
+        walletId={wallet.id}
+        isAdmin={isAdmin}
+        recentTransactions={formattedRecent}
+      />
 
       <section className="bg-card border border-border rounded-lg divide-y divide-border">
         <h2 className="px-5 py-3">Account services</h2>

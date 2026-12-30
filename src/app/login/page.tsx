@@ -3,6 +3,7 @@ import { createClient } from '@/utils/supabase/client'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { Loader2, Eye, EyeOff } from '@/components/icons'
+import { LogoMark } from '@/components/Logo'
 import Link from 'next/link'
 
 export default function LoginPage() {
@@ -39,7 +40,12 @@ export default function LoginPage() {
       <div className="relative z-10 w-full max-w-[400px]">
         
         <div className="mb-6">
-          <p className="text-2xl font-semibold text-primary mb-4">Joint Bank</p>
+          <div className="inline-flex items-center gap-2.5 mb-4">
+            <span className="w-10 h-10 rounded-lg bg-[#0A2F5C] dark:bg-[#1C1C1E] border border-transparent dark:border-border inline-flex items-center justify-center shrink-0">
+              <LogoMark size={18} color="#FFFFFF" accent="#5AA2E6" />
+            </span>
+            <span className="text-2xl font-semibold text-foreground tracking-tight">Joint Bank</span>
+          </div>
           <h1>Sign in</h1>
         </div>
 

@@ -14,10 +14,14 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Joint Bank",
+    title: "Joint Account",
   },
   icons: {
-    apple: "/icon512_maskable.png",
+    icon: [
+      { url: "/icon192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
 };
 
@@ -25,6 +29,10 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#0A2F5C" },
+    { media: "(prefers-color-scheme: dark)", color: "#1C1C1E" },
+  ],
 };
 
 import { ThemeProvider } from "@/components/ThemeProvider";

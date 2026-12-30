@@ -28,7 +28,15 @@ export function ReceiptSheet({ tx, accountName }: { tx: Tx; accountName?: string
   return (
     <div style={{ background: '#FFFFFF', color: ink, border: `1px solid ${line}`, borderRadius: 8, overflow: 'hidden' }}>
       <div style={{ background: navy, color: '#FFFFFF', padding: '20px 28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
-        <span style={{ fontSize: 22, fontWeight: 600 }}>Joint Bank</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="33" height="22" viewBox="0 0 60 40" fill="none" aria-hidden="true">
+            <circle cx="21" cy="20" r="13.5" stroke="#FFFFFF" strokeWidth="4.5" />
+            <circle cx="39" cy="20" r="13.5" stroke="#FFFFFF" strokeWidth="4.5" />
+            <path d="M 30 9.94 A 13.5 13.5 0 0 1 30 30.06" stroke="#5AA2E6" strokeWidth="4.5" />
+            <path d="M 30 9.94 A 13.5 13.5 0 0 0 30 30.06" stroke="#5AA2E6" strokeWidth="4.5" />
+          </svg>
+          <span style={{ fontSize: 22, fontWeight: 600 }}>Joint Bank</span>
+        </span>
         <span style={{ fontSize: 14 }}>Transaction receipt</span>
       </div>
 

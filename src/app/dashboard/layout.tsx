@@ -6,6 +6,7 @@ import { MobileLink, DesktopNavLink } from '@/components/Navigation'
 import { WalletDropdown } from '@/components/WalletDropdown'
 import { CookieSync } from '@/components/CookieSync'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { Logo } from '@/components/Logo'
 import { cookies } from 'next/headers'
 
 export default async function DashboardLayout({
@@ -56,7 +57,9 @@ export default async function DashboardLayout({
 
       <header className="bg-[#0A2F5C] dark:bg-[#1C1C1E] text-white pt-[env(safe-area-inset-top)] print:hidden">
         <div className="max-w-5xl mx-auto h-16 px-4 flex items-center justify-between gap-3">
-          <Link href="/dashboard" className="text-xl font-semibold whitespace-nowrap shrink-0">Joint Bank</Link>
+          <Link href="/dashboard" className="shrink-0">
+            <Logo size={22} textClassName="text-xl font-semibold tracking-tight text-white" />
+          </Link>
           <div className="flex items-center gap-2 min-w-0">
             <span className="hidden md:inline text-sm text-white/80 truncate">{user.email}</span>
             <ThemeToggle variant="header" />
